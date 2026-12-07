@@ -1,40 +1,35 @@
 # CMS Kecamatan Kabupaten Sinjai
 
-Platform portal resmi dan layanan administrasi terpadu berbasis multi-tenant untuk 9 kecamatan di Kabupaten Sinjai. Dibangun menggunakan Laravel 12 dan Filament v4 dengan isolasi data per domain kecamatan dalam satu basis data `cms_kecamatan`.
+Platform portal resmi dan layanan administrasi terpadu PATEN kecamatan multi-tenant berbasis Laravel 12 dan Filament v4.
+
+## Fitur Utama
+
+- **Arsitektur Multi-Tenant**: Satu basis kode dan satu basis data untuk banyak subdomain kecamatan dengan isolasi data, berkas, dan cache per kecamatan.
+- **Profil dan Wilayah**: Sejarah, visi misi, karakteristik wilayah, direktori desa dan kelurahan binaan, aparatur kecamatan dengan bagan organisasi, lembaga, dan potensi kecamatan.
+- **Informasi Publik**: Berita, pengumuman, galeri foto dan video, serta arsip dokumen dengan filter jenis, klasifikasi informasi, dan tahun.
+- **Transparansi dan Statistik**: Statistik indikator kecamatan per tahun, Open Data, serta publikasi data.
+- **Layanan Masyarakat PATEN**: Pengajuan surat dan rekomendasi kecamatan dengan tanda tangan elektronik BSrE, pelacakan tiket, verifikasi QR surat, register surat, pengaduan warga, buku tamu, dan halaman kontak.
+- **Peta Spasial**: Peta interaktif sebaran fasilitas umum serta informasi desa dan kelurahan.
+- **Panel Admin**: Pengelolaan konten, sinkronisasi aparatur dari SIMPEG, log audit, serta pencadangan basis data.
 
 ## Prasyarat Sistem
 
-- PHP 8.2 atau lebih baru dengan ekstensi `gd`, `mbstring`, `pdo_mysql`, `sqlite3`, `xml`, dan `zip`
+- PHP 8.2 atau lebih baru
 - Composer 2.x
 - Node.js 20+ dan npm
-- MySQL atau MariaDB untuk lingkungan produksi
+- SQLite untuk pengembangan lokal, atau MySQL 8.0+ / MariaDB 10.6+
 
-## Instalasi
+## Instalasi Lokal
 
 ```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
+composer setup
+php artisan migrate:fresh --seed
 php artisan kecamatan:init --all
-npm run build
+composer dev
 ```
 
-## Konfigurasi Lingkungan Penting
-
-- `DB_DATABASE=cms_kecamatan` — Basis data tunggal multi-tenant kecamatan
-- `BSRE_MOCK=true` — Aktifkan simulasi TTE BSrE di lingkungan lokal dan nonaktifkan di produksi
-- `SIMPEG_BASE_URL` — Endpoint API SIMPEG Pemkab Sinjai untuk sinkronisasi aparatur kecamatan
-- `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` — Notifikasi audit dan pemantauan sistem
-
-## Perintah Operasional Utama
+Pengujian otomatis:
 
 ```bash
-composer dev                                   # Jalankan server, queue, log, dan Vite secara bersamaan
-php artisan kecamatan:init --all               # Inisialisasi pengaturan dan 16 layanan standar 9 kecamatan
-php artisan simpeg:sync                        # Sinkronkan aparatur kantor kecamatan dari API SIMPEG
-./vendor/bin/pint                              # Format kode PHP sesuai standar Laravel Pint
-php -d memory_limit=512M vendor/bin/phpunit    # Jalankan seluruh rangkaian pengujian PHPUnit
-npm run build                                  # Kompilasi aset CSS dan JS produksi
+composer test
 ```
