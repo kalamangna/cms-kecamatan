@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.12] - 2026-12-08
+
+### Diperbaiki
+- **Responsivitas Modal, Navigasi Mobile, Peta, & Format Tanggal (`potensi.blade.php`, `institutions/index.blade.php`, `layanan.blade.php`, `peta.blade.php`, `layouts/app.blade.php`, `statistics/index.blade.php`, serta pemanggilan `translatedFormat`)**: Memperbaiki responsivitas modal (`max-h-[90dvh]`, `min-h-0`, `break-words`, tombol tutup `w-11 h-11`), menghapus sorotan aktif pada tombol induk menu mobile, memperbarui label `Pimpinan Wilayah` di `peta.blade.php`, menghapus header ganda di luar card grafik `/statistik`, serta menambahkan `->locale('id')` pada seluruh pemformatan tanggal Indonesia.
+
 ## [1.0.11] - 2026-12-08
 
 ### Ditambahkan

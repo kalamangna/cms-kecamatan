@@ -208,7 +208,7 @@
                     {{-- Stats grid, initially hidden --}}
                     <div id="infoStatsGrid" class="hidden grid grid-cols-1 gap-3 pl-2">
                         <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                            <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Kepala Lingkungan</p>
+                            <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Pimpinan Wilayah</p>
                             <p class="text-slate-800 dark:text-slate-200 font-bold text-sm" id="infoHead">-</p>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
