@@ -41,8 +41,8 @@
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 max-w-2xl mx-auto">
                 <x-empty-state
                     icon="fa-solid fa-users-slash"
-                    title="Data Kependudukan Belum Tersedia"
-                    description="Tambahkan data statistik atau wilayah binaan melalui panel admin untuk mengaktifkan statistik."
+                    title="Data Statistik Belum Tersedia"
+                    description="Tambahkan data statistik melalui panel admin."
                 />
             </div>
         @else
@@ -92,7 +92,7 @@
                 {{-- Wilayah Binaan --}}
                 <div class="bg-slate-900 rounded-2xl p-4 sm:p-6 text-white flex flex-col justify-between min-h-[112px] sm:min-h-[120px] shadow-lg shadow-slate-900/40">
                     <span class="text-slate-400 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot text-primary-400 text-xs"></i> Wilayah Binaan
+                        <i class="fa-solid fa-location-dot text-primary-400 text-xs"></i> Wilayah Administratif
                     </span>
                     <div>
                         <span class="text-base sm:text-xl font-black tracking-tight block leading-snug break-words">{{ number_format($summaryCards['total_wilayah'] ?? 0, 0, ',', '.') }} Wilayah</span>

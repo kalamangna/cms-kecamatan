@@ -116,15 +116,11 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make()
                     ->label('Profil'),
                 NavigationGroup::make()
-                    ->label('Wilayah'),
-                NavigationGroup::make()
                     ->label('Informasi'),
                 NavigationGroup::make()
                     ->label('Transparansi'),
                 NavigationGroup::make()
                     ->label('Layanan'),
-                NavigationGroup::make()
-                    ->label('Peta'),
                 NavigationGroup::make()
                     ->label('Master'),
                 NavigationGroup::make()

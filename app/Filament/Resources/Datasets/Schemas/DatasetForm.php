@@ -27,7 +27,7 @@ class DatasetForm
                             ->placeholder('Pilih Sumber Data')
                             ->helperText('Pilih asal basis data.')
                             ->options([
-                                'village_directories' => 'Daftar Desa dan Kelurahan Binaan',
+                                'village_directories' => 'Daftar Desa dan Kelurahan',
                                 'manual' => 'Upload Berkas Manual',
                             ])
                             ->default('village_directories')
@@ -36,7 +36,7 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('title')->label('Judul Dataset')
-                            ->placeholder('Daftar Desa dan Kelurahan Binaan Kecamatan')
+                            ->placeholder('Daftar Desa dan Kelurahan Kecamatan')
                             ->helperText('Nama resmi kelompok data terbuka.')
                             ->required()
                             ->columnSpanFull(),
@@ -65,7 +65,7 @@ class DatasetForm
                     ]),
 
                 Section::make('Pilih Kolom Data yang Ingin Dipublikasikan')
-                    ->description('Pilih kolom data wilayah binaan yang dipublikasikan.')
+                    ->description('Pilih kolom data desa dan kelurahan yang dipublikasikan.')
                     ->columnSpanFull()
                     ->columns(12)
                     ->visible(fn ($get) => $get('source_table') === 'village_directories')

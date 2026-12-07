@@ -17,7 +17,7 @@ class VillageDirectoryResource extends Resource
 {
     protected static ?string $model = VillageDirectory::class;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Wilayah';
+    protected static string|\UnitEnum|null $navigationGroup = 'Master';
 
     protected static ?int $navigationSort = 1;
 
@@ -25,7 +25,7 @@ class VillageDirectoryResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return 'Desa / Kelurahan Binaan';
+        return 'Desa / Kelurahan';
     }
 
     public static function getPluralModelLabel(): string

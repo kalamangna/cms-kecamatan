@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.10] - 2026-12-08
+
+### Ditambahkan
+- **Pengelolaan Indikator & Data Tahunan Statistik (`IndicatorsRelationManager`, `StatisticCategoryResource`)**: Menambahkan `IndicatorsRelationManager` untuk mengelola `StatisticIndicator` dan `StatisticData` tahunan langsung pada `Kategori Statistik`.
+
+### Diubah
+- **Penataan Grup Menu Admin (`VillageDirectoryResource`, `PublicFacilityResource`, `AdminPanelProvider`)**: Memindahkan `Desa / Kelurahan` dan `Fasilitas Umum` ke grup `Master` serta menghapus grup tunggal `Wilayah` dan `Peta`.
+- **Penyederhanaan Form Kategori Statistik (`StatisticCategoryForm`, `StatisticCategoriesTable`)**: Menghapus opsi pemetaan `citizens` dan `families` yang tidak tersedia pada `cms-kecamatan`.
+
+### Diperbaiki
+- **Konsistensi Teks, Empty State, & Hero (`home.blade.php`, `layouts/app.blade.php`, `components/page-header.blade.php`, view publik, & form Filament)**: Memperbarui deskripsi footer agar seragam dengan `meta_description`, menyelaraskan styling section `Akses Layanan Cepat` dan grafik `Statistik Wilayah`, menghapus kata `binaan` dan subjudul empty state yang mengulang judul, memperlebar kontainer judul hero (`max-w-5xl`), menyamakan `meta_description` subhalaman dengan subjudul hero, serta memperbaiki sisa label dan placeholder `Kelurahan` menjadi `Kecamatan` (`Aparatur`, `Lembaga`, `Publikasi`, `Fasilitas Umum`, `Buku Tamu`, `Pengumuman`, `Kategori`, `Galeri`, `LetterRegisterExportService`, dan `SEOTest`).
+
 ## [1.0.9] - 2026-12-08
 
 ### Diubah

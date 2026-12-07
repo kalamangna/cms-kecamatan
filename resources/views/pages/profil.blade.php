@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Profil lengkap sejarah pembentukan, letak geografis, visi dan misi Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Visi, misi, sejarah, dan gambaran umum wilayah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -27,7 +27,6 @@
                 <x-empty-state 
                     icon="fa-solid fa-clock-rotate-left" 
                     title="Sejarah Belum Tersedia" 
-                    description="Informasi sejarah kecamatan belum diisi oleh pengelola." 
                 />
             @endif
         </div>
@@ -69,7 +68,6 @@
             <x-empty-state 
                 icon="fa-solid fa-eye" 
                 title="Visi Belum Tersedia" 
-                description="Informasi visi kecamatan belum diisi oleh pengelola." 
             />
         </div>
         @endif
@@ -89,7 +87,6 @@
                     <x-empty-state 
                         icon="fa-solid fa-list-check" 
                         title="Misi Belum Tersedia" 
-                        description="Informasi misi kecamatan belum diisi oleh pengelola." 
                     />
                 @endif
             </div>
@@ -130,7 +127,7 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-map-pin"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Wilayah Binaan</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Wilayah Administratif</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalWilayah ?? 0, 0, ',', '.') }}</p>
                 @php
                     $wilayahBreakdown = collect([

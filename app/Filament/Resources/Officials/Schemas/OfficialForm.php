@@ -16,7 +16,7 @@ class OfficialForm
     {
         return $schema
             ->components([
-                Section::make('Informasi Aparatur Kelurahan')
+                Section::make('Informasi Aparatur Kecamatan')
                     ->schema([
                         Grid::make(2)
                             ->schema([

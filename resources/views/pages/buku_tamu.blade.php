@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Buku Tamu | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Formulir pencatatan kunjungan resmi dan tamu umum pada Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Pencatatan kunjungan resmi dan tamu umum Kantor Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')

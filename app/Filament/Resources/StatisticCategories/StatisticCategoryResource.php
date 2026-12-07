@@ -5,6 +5,7 @@ namespace App\Filament\Resources\StatisticCategories;
 use App\Filament\Resources\StatisticCategories\Pages\CreateStatisticCategory;
 use App\Filament\Resources\StatisticCategories\Pages\EditStatisticCategory;
 use App\Filament\Resources\StatisticCategories\Pages\ListStatisticCategories;
+use App\Filament\Resources\StatisticCategories\RelationManagers\IndicatorsRelationManager;
 use App\Filament\Resources\StatisticCategories\Schemas\StatisticCategoryForm;
 use App\Filament\Resources\StatisticCategories\Tables\StatisticCategoriesTable;
 use App\Models\StatisticCategory;
@@ -41,6 +42,13 @@ class StatisticCategoryResource extends Resource
     public static function table(Table $table): Table
     {
         return StatisticCategoriesTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            IndicatorsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

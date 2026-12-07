@@ -22,7 +22,7 @@ class InstitutionForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Lembaga')
-                                    ->placeholder('Lembaga Pemberdayaan Masyarakat Kelurahan')
+                                    ->placeholder('TP-PKK Kecamatan')
                                     ->helperText('Nama resmi lembaga kemasyarakatan kelurahan.')
                                     ->required(),
                                 FileUpload::make('logo')

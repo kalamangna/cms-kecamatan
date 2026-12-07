@@ -125,11 +125,11 @@ class LetterRegisterExportService
         $records = $this->queryRecords($filters);
         $summary = $this->buildSummary($records);
 
-        $kelurahan = $this->tenantContext->get();
+        $kecamatan = $this->tenantContext->get();
         $settings = Setting::pluck('value', 'key')->all();
 
-        $kelurahanName = $kelurahan?->name ?: trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', (string) ($settings['village_name'] ?? 'Kelurahan')));
-        $districtName = $kelurahan?->district_name ?: trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', (string) ($settings['district_name'] ?? '')));
+        $kelurahanName = $kecamatan?->name ?: trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', (string) ($settings['village_name'] ?? 'Kecamatan')));
+        $districtName = $kecamatan?->district_name ?: trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', (string) ($settings['district_name'] ?? '')));
         $regencyName = trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', (string) ($settings['regency_name'] ?? 'Sinjai')));
 
         $periodLabel = $this->formatPeriodLabel($filters);

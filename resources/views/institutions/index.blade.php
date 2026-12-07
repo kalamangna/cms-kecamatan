@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Lembaga Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Profil dan daftar lembaga kemasyarakatan mitra Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Daftar lembaga kemasyarakatan mitra pembangunan Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -60,7 +60,6 @@
     <x-empty-state
         icon="fa-solid fa-building-columns"
         title="Data Lembaga Belum Diisi"
-        description="Belum ada data lembaga yang diinput."
     />
     @else
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">

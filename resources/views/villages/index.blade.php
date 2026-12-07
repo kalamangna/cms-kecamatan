@@ -5,9 +5,9 @@
     $hasDesa = ($totalDesa ?? 0) > 0;
     $hasKelurahan = ($totalKelurahan ?? 0) > 0;
     $directoryTitle = match (true) {
-        $hasDesa && ! $hasKelurahan => 'Daftar Desa Binaan',
-        ! $hasDesa && $hasKelurahan => 'Daftar Kelurahan Binaan',
-        default => 'Daftar Desa dan Kelurahan Binaan',
+        $hasDesa && ! $hasKelurahan => 'Daftar Desa',
+        ! $hasDesa && $hasKelurahan => 'Daftar Kelurahan',
+        default => 'Daftar Desa dan Kelurahan',
     };
     $directoryNoun = match (true) {
         $hasDesa && ! $hasKelurahan => 'desa',
@@ -57,7 +57,7 @@
 
         @if($villages->isEmpty())
             <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-10 text-center">
-                <p class="text-slate-600 dark:text-slate-300">Belum ada data desa atau kelurahan binaan.</p>
+                <p class="text-slate-600 dark:text-slate-300">Belum ada data desa atau kelurahan.</p>
             </div>
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

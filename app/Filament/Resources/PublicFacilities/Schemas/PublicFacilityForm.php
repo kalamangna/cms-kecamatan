@@ -20,8 +20,8 @@ class PublicFacilityForm
                         Grid::make(2)
                             ->schema([
                                 TextInput::make('name')->label('Nama Fasilitas')
-                                    ->placeholder('Puskesmas Pembantu Lingkungan Selatan')
-                                    ->helperText('Nama resmi fasilitas umum kelurahan.')
+                                    ->placeholder('Puskesmas Sinjai Utara')
+                                    ->helperText('Nama resmi fasilitas umum kecamatan.')
                                     ->required(),
                                 Select::make('type')->label('Kategori Fasilitas')
                                     ->placeholder('Pilih Kategori')

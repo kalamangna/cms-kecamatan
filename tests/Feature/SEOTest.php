@@ -42,16 +42,16 @@ class SEOTest extends TestCase
 
     public function test_homepage_meta_tags_normalize_region_names_when_settings_configured(): void
     {
-        Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Alenangka']);
-        Setting::updateOrCreate(['key' => 'district_name'], ['value' => 'Sinjai Selatan']);
+        Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Sinjai Utara']);
+        Setting::updateOrCreate(['key' => 'district_name'], ['value' => 'Sinjai Utara']);
         Setting::updateOrCreate(['key' => 'regency_name'], ['value' => 'Kabupaten Sinjai']);
         Setting::updateOrCreate(['key' => 'province_name'], ['value' => 'Sulawesi Selatan']);
         View::share('site_settings', Setting::pluck('value', 'key')->toArray());
 
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('<title>Kecamatan Alenangka | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kecamatan Alenangka, Kabupaten Sinjai, Provinsi Sulawesi Selatan.">', false);
+        $response->assertSee('<title>Kecamatan Sinjai Utara | Kabupaten Sinjai</title>', false);
+        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kecamatan Sinjai Utara, Kabupaten Sinjai, Provinsi Sulawesi Selatan.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 
@@ -64,13 +64,13 @@ class SEOTest extends TestCase
         $emptyResponse->assertDontSee('pemerintahan Pemerintah', false);
         $emptyResponse->assertDontSee('Pemerintah Kecamatan .', false);
 
-        Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Kecamatan Alenangka']);
+        Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Kecamatan Sinjai Utara']);
         View::share('site_settings', Setting::pluck('value', 'key')->toArray());
 
         $filledResponse = $this->get('/profil');
         $filledResponse->assertStatus(200);
-        $filledResponse->assertSee('<title>Profil Kecamatan | Kecamatan Alenangka</title>', false);
-        $filledResponse->assertSee('<meta name="description" content="Profil lengkap sejarah pembentukan, letak geografis, visi dan misi Kecamatan Alenangka.">', false);
-        $filledResponse->assertSee('<meta property="og:title" content="Profil Kecamatan | Kecamatan Alenangka">', false);
+        $filledResponse->assertSee('<title>Profil Kecamatan | Kecamatan Sinjai Utara</title>', false);
+        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, dan gambaran umum wilayah Kecamatan Sinjai Utara.">', false);
+        $filledResponse->assertSee('<meta property="og:title" content="Profil Kecamatan | Kecamatan Sinjai Utara">', false);
     }
 }

@@ -52,7 +52,7 @@ class DatasetController extends Controller
 
         $sourceTable = $dataset?->source_table ?? 'village_directories';
         $selectedColumns = $dataset?->selected_columns;
-        $datasetTitle = $dataset?->title ?? 'Daftar Desa dan Kelurahan Binaan Kecamatan';
+        $datasetTitle = $dataset?->title ?? 'Daftar Desa dan Kelurahan Kecamatan';
 
         if ($sourceTable === 'manual' && $dataset) {
             $filePath = $format === 'xlsx' ? $dataset->file_xlsx : ($dataset->file_csv ?: $dataset->file_pdf);
@@ -127,7 +127,7 @@ class DatasetController extends Controller
 
         $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle('Data Wilayah Binaan');
+        $sheet->setTitle('Data Wilayah');
 
         $sheet->setCellValue('A1', strtoupper($datasetTitle));
         $sheet->setCellValue('A2', 'Pemerintah Kecamatan '.ucwords($villageName).' Kabupaten Sinjai');

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Publikasi Data | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Katalog berkas publikasi resmi, laporan berkala, dan dokumen infografis dari Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Dokumen laporan berkala dan publikasi statistik Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -121,7 +121,6 @@
                 <x-empty-state
                     icon="fa-solid fa-book-open"
                     title="Belum Ada Dokumen Publikasi"
-                    description="Belum ada dokumen publikasi yang tersedia."
                 />
             </div>
             @endforelse

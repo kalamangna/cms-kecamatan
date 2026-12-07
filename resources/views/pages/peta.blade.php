@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Peta Spasial | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Peta interaktif batas wilayah dan sebaran fasilitas publik Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Peta interaktif batas wilayah dan fasilitas umum Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -107,11 +107,11 @@
                                 :class="activeTab === 'wilayah' ? 'border-primary-600 dark:border-primary-500 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 font-semibold'"
                                 class="flex-1 py-3 min-h-11 px-2 whitespace-nowrap text-center border-b-2 text-xs transition-all duration-200 flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer">
                             <i class="fa-solid fa-map-location-dot"></i>
-                            Wilayah Binaan
+                            Desa dan Kelurahan
                         </button>
                     </div>
 
-                    <!-- Tab Content: Wilayah Binaan -->
+                    <!-- Tab Content: Desa dan Kelurahan -->
                     <div x-show="activeTab === 'wilayah'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
                         <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
                             @forelse($villageDirectories as $village)

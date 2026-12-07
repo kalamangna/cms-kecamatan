@@ -271,7 +271,7 @@
                     <i class="fa-solid fa-house-chimney text-lg xl:text-xl"></i>
                 </div>
                 <div class="min-w-0 w-full">
-                    <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Desa Binaan</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Desa</p>
                     <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalDesa ?? 0, 0, ',', '.') }}</p>
                     <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Pemerintahan Desa</p>
                 </div>
@@ -308,10 +308,15 @@
 </div>
 
 {{-- 2.5 MENU LAYANAN CEPAT --}}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 md:mt-20">
-    <div class="text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-heading font-extrabold text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
-        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 font-medium">Pilih layanan yang Anda butuhkan di bawah ini</p>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-24">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 lg:mb-16 gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="h-px w-8 bg-primary-600"></div>
+                <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Layanan Publik</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Akses <span class="text-primary-700 dark:text-primary-400">Layanan Cepat</span></h2>
+        </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <a href="/layanan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
@@ -423,7 +428,9 @@
                 <div class="h-px w-8 bg-primary-600"></div>
             </div>
             <div class="prose prose-slate prose-p:mb-6 prose-p:last:mb-0 text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed italic mb-12 max-w-3xl text-center mx-auto font-medium">
-                {!! \App\Support\HtmlSanitizer::sanitize($site_settings['village_head_greeting'] ?? 'Selamat datang di portal resmi Kecamatan ' . ($site_settings['village_name'] ?? '') . '.') !!}
+                {!! filled(trim(strip_tags((string) ($site_settings['village_head_greeting'] ?? ''))))
+                    ? \App\Support\HtmlSanitizer::sanitize($site_settings['village_head_greeting'])
+                    : 'Selamat datang di portal resmi Kecamatan.' !!}
             </div>
             <div class="flex flex-col items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 shadow-xs">
@@ -456,7 +463,7 @@
             <div class="lg:col-span-12 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden">
                 <div class="p-5 sm:p-8 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <h3 class="font-heading font-black tracking-tight text-xl sm:text-2xl text-slate-900 dark:text-slate-100" id="chartCardTitle">Komposisi Wilayah Binaan</h3>
+                        <h3 class="font-heading font-black tracking-tight text-xl sm:text-2xl text-slate-900 dark:text-slate-100" id="chartCardTitle">Komposisi Wilayah</h3>
                         @php
                             $wilayahNoun = match (true) {
                                 $hasDesa && ! $hasKelurahan => 'desa',
@@ -464,9 +471,9 @@
                                 default => 'desa dan kelurahan',
                             };
                             $wilayahHighlight = match (true) {
-                                $hasDesa && ! $hasKelurahan => 'Desa Binaan',
-                                ! $hasDesa && $hasKelurahan => 'Kelurahan Binaan',
-                                default => 'Desa dan Kelurahan Binaan',
+                                $hasDesa && ! $hasKelurahan => 'Desa',
+                                ! $hasDesa && $hasKelurahan => 'Kelurahan',
+                                default => 'Desa dan Kelurahan',
                             };
                         @endphp
                         <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium" id="chartCardSubtitle">Sebaran {{ $wilayahNoun }} di wilayah kecamatan</p>
@@ -482,7 +489,7 @@
                             <x-empty-state
                                 icon="fa-solid fa-chart-pie"
                                 title="Data Belum Tersedia"
-                                description="Belum ada data desa dan kelurahan binaan."
+                                description="Belum ada data desa dan kelurahan."
                                 :compact="true"
                             />
                         </div>
@@ -931,18 +938,23 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentPopChart = null;
 
 
-    // Data komposisi wilayah binaan dari server
-    const genderData = [
-        @if(($totalDesa ?? 0) > 0)
-            { label: 'Desa Binaan', value: {{ (int)($totalDesa ?? 0) }} },
-        @endif
-        @if(($totalKelurahan ?? 0) > 0)
-            { label: 'Kelurahan', value: {{ (int)($totalKelurahan ?? 0) }} },
-        @endif
-    ];
+    @php
+        $populationChartItems = ($villageDirectories ?? collect())
+            ->filter(fn ($v) => (int) ($v->population_count ?? 0) > 0)
+            ->map(fn ($v) => [
+                'label' => ucfirst($v->type) . ' ' . $v->name,
+                'value' => (int) $v->population_count,
+            ])
+            ->values();
 
-    const jobData = [];
-    const eduData = [];
+        $wilayahCompositionItems = collect([
+            ($totalDesa ?? 0) > 0 ? ['label' => 'Desa', 'value' => (int) $totalDesa, 'color' => '#10b981'] : null,
+            ($totalKelurahan ?? 0) > 0 ? ['label' => 'Kelurahan', 'value' => (int) $totalKelurahan, 'color' => '#6366f1'] : null,
+        ])->filter()->values();
+    @endphp
+
+    const populationChartData = @json($populationChartItems);
+    const wilayahCompositionData = @json($wilayahCompositionItems);
 
     function loadApexCharts(callback) {
         if (window.ApexCharts) {
@@ -961,13 +973,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function initCharts() {
         loadApexCharts(function() {
-            renderDemografiChart('gender');
-
+            renderDemografiChart();
         });
     }
 
     // Lazy load charts using IntersectionObserver
-    const chartTarget = document.getElementById('populationChart') || document.getElementById('budgetChart');
+    const chartTarget = document.getElementById('populationChart');
     if (chartTarget) {
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries, obs) => {
@@ -984,11 +995,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Urutkan data descending
-    jobData.sort((a, b) => b.value - a.value);
-    eduData.sort((a, b) => b.value - a.value);
-
-    function renderDemografiChart(type) {
+    function renderDemografiChart() {
         const elPop = document.getElementById('populationChart');
         if (!elPop) return;
 
@@ -1000,37 +1007,26 @@ document.addEventListener('DOMContentLoaded', function () {
         const titleEl = document.getElementById('chartCardTitle');
         const subtitleEl = document.getElementById('chartCardSubtitle');
 
-        let series, labels, colors;
+        const hasPopulationData = populationChartData.length > 0;
+        const sourceData = hasPopulationData ? populationChartData : wilayahCompositionData;
 
-        if (type === 'gender') {
-            if (titleEl) titleEl.innerText = 'Komposisi Wilayah Binaan';
-            if (subtitleEl) subtitleEl.innerText = 'Sebaran {{ $wilayahNoun }} di wilayah kecamatan';
-
-            series = genderData.map(d => d.value);
-            labels = genderData.map(d => d.label);
-            colors = ['#10b981', '#6366f1'];
-        } else {
-            const isJob = type === 'job';
-            if (titleEl) titleEl.innerText = isJob ? 'Status Pekerjaan' : 'Pendidikan Penduduk';
-            if (subtitleEl) subtitleEl.innerText = isJob ? 'Distribusi warga aktif berdasarkan kedudukan pekerjaan' : 'Distribusi warga aktif berdasarkan tingkat pendidikan';
-
-            let rawData = isJob ? jobData : eduData;
-            // Limit data untuk efisiensi visual (top 7 + Lainnya)
-            let displayData = [...rawData];
-            if (displayData.length > 8) {
-                const top = displayData.slice(0, 7);
-                const rest = displayData.slice(7);
-                const othersVal = rest.reduce((sum, item) => sum + item.value, 0);
-                if (othersVal > 0) {
-                    top.push({ label: 'Lainnya', value: othersVal });
-                }
-                displayData = top;
-            }
-
-            series = displayData.map(d => d.value);
-            labels = displayData.map(d => d.label);
-            colors = ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#f43f5e', '#06b6d4', '#14b8a6', '#f97316', '#3b82f6'];
+        if (titleEl) {
+            titleEl.innerText = hasPopulationData ? 'Sebaran Penduduk per Wilayah' : 'Komposisi Wilayah';
         }
+        if (subtitleEl) {
+            subtitleEl.innerText = hasPopulationData
+                ? 'Distribusi jumlah penduduk per {{ $wilayahNoun }}'
+                : 'Sebaran {{ $wilayahNoun }} di wilayah kecamatan';
+        }
+
+        const series = sourceData.map(d => d.value);
+        const labels = sourceData.map(d => d.label);
+        const defaultPalette = ['#6366f1', '#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899', '#f43f5e', '#06b6d4', '#14b8a6', '#f97316'];
+        const colors = hasPopulationData
+            ? defaultPalette
+            : sourceData.map(d => d.color || '#6366f1');
+        const totalLabel = hasPopulationData ? 'Total Penduduk' : 'Total Wilayah';
+        const unitSuffix = hasPopulationData ? ' Jiwa' : ' Wilayah';
 
         const elEmpty = document.getElementById('populationEmptyState');
         const totalValue = series.reduce((sum, v) => sum + v, 0);
@@ -1038,12 +1034,6 @@ document.addEventListener('DOMContentLoaded', function () {
             elPop.classList.add('hidden');
             if (elEmpty) {
                 elEmpty.classList.remove('hidden');
-                const desc = elEmpty.querySelector('p');
-                if (desc) {
-                    desc.innerText = type === 'job'
-                        ? 'Belum ada data status pekerjaan warga yang tercatat.'
-                        : (type === 'education' ? 'Belum ada data tingkat pendidikan warga yang tercatat.' : 'Belum ada data demografi aktif.');
-                }
             }
             return;
         }
@@ -1091,7 +1081,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             },
                             total: {
                                 show: series.length > 0,
-                                label: 'Total Warga',
+                                label: totalLabel,
                                 fontFamily: 'Poppins, sans-serif',
                                 fontWeight: 700,
                                 fontSize: '10px',
@@ -1116,7 +1106,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 theme: isDark ? 'dark' : 'light',
                 y: {
                     formatter: function(val) {
-                        return val.toLocaleString('id-ID') + ' Jiwa';
+                        return val.toLocaleString('id-ID') + unitSuffix;
                     }
                 }
             }
