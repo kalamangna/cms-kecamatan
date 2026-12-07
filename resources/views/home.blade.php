@@ -12,8 +12,7 @@
     };
 
     $locationParts = array_values(array_filter([
-        $homeVillage !== '' ? "Kecamatan {$homeVillage}" : null,
-        $homeDistrict !== '' ? "Kecamatan {$homeDistrict}" : null,
+        $homeVillage !== '' ? "Kecamatan {$homeVillage}" : ($homeDistrict !== '' ? "Kecamatan {$homeDistrict}" : null),
         $homeRegency !== '' ? "Kabupaten {$homeRegency}" : null,
     ]));
     $homeLocation = $locationParts !== [] ? implode(', ', $locationParts) : 'Pemerintah Kecamatan';
@@ -179,8 +178,6 @@
                     <span class="block">Kecamatan</span><span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">{{ $homeVillage !== '' ? $homeVillage : ($site_settings['village_name'] ?? '') }}</span>
                 </h1>
                 <div class="flex flex-wrap items-center gap-2 text-slate-400 text-sm md:text-base font-medium tracking-wide mb-10">
-                    Kec. {{ \Illuminate\Support\Str::title(preg_replace('/^Kecamatan\s+/i', '', $site_settings['district_name'] ?? '...')) }} 
-                    <span class="text-slate-600 px-1.5">•</span> 
                     Kab. {{ \Illuminate\Support\Str::title(preg_replace('/^(Kabupaten|Kota)\s+/i', '', $site_settings['regency_name'] ?? '...')) }}
                     <span class="text-slate-600 px-1.5">•</span> 
                     Prov. {{ \Illuminate\Support\Str::title(preg_replace('/^Provinsi\s+/i', '', $site_settings['province_name'] ?? '...')) }}

@@ -21,12 +21,14 @@ class KecamatanPotential extends Model
         'category',
         'description',
         'image',
+        'is_active',
         'location',
         'contact',
         'is_featured',
     ];
 
     protected $casts = [
+        'is_active' => 'boolean',
         'is_featured' => 'boolean',
     ];
 }

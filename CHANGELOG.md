@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.8] - 2026-12-07
+
+### Diperbaiki
+- **Halaman Potensi Kecamatan (`KecamatanPotential`, migrasi `add_deleted_at_to_kecamatan_potentials_table`)**: Menambahkan kolom `deleted_at` yang dibutuhkan oleh `SoftDeletes` pada `kecamatan_potentials` untuk mengatasi error `500` di `/potensi`, serta menambahkan `is_active` ke `$fillable` dan `$casts`.
+- **Hero Beranda & Meta Description (`home.blade.php`)**: Menghapus duplikasi nama kecamatan (`Kec. ...`) pada subjudul hero dan `$locationParts`.
+
 ## [1.0.7] - 2026-12-07
 
 ### Diperbaiki
