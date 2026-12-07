@@ -4,6 +4,7 @@
     $homeVillage = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
     $homeDistrict = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))));
     $homeRegency = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))));
+    $homeProvince = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Provinsi|Prov\.)\s+/iu', '', trim((string) ($site_settings['province_name'] ?? '')))));
 
     $homeTitle = match (true) {
         $homeVillage !== '' && $homeRegency !== '' => "Kecamatan {$homeVillage} | Kabupaten {$homeRegency}",
@@ -14,9 +15,10 @@
     $locationParts = array_values(array_filter([
         $homeVillage !== '' ? "Kecamatan {$homeVillage}" : ($homeDistrict !== '' ? "Kecamatan {$homeDistrict}" : null),
         $homeRegency !== '' ? "Kabupaten {$homeRegency}" : null,
+        $homeProvince !== '' ? "Provinsi {$homeProvince}" : null,
     ]));
     $homeLocation = $locationParts !== [] ? implode(', ', $locationParts) : 'Pemerintah Kecamatan';
-    $homeDescription = "Website resmi {$homeLocation}. Akses layanan mandiri, statistik, dan berita kecamatan.";
+    $homeDescription = "Portal Informasi dan Layanan Digital {$homeLocation}.";
 @endphp
 
 @section('title', $homeTitle)

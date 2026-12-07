@@ -33,7 +33,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Pemerintah Kecamatan</title>', false);
-        $response->assertSee('<meta name="description" content="Website resmi Pemerintah Kecamatan. Akses layanan mandiri, statistik, dan berita kecamatan.">', false);
+        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Pemerintah Kecamatan.">', false);
         $response->assertSee('<meta property="og:title" content="Pemerintah Kecamatan">', false);
         $response->assertDontSee('&amp;amp;', false);
         $response->assertDontSee('Kecamatan  |', false);
@@ -45,12 +45,13 @@ class SEOTest extends TestCase
         Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Alenangka']);
         Setting::updateOrCreate(['key' => 'district_name'], ['value' => 'Sinjai Selatan']);
         Setting::updateOrCreate(['key' => 'regency_name'], ['value' => 'Kabupaten Sinjai']);
+        Setting::updateOrCreate(['key' => 'province_name'], ['value' => 'Sulawesi Selatan']);
         View::share('site_settings', Setting::pluck('value', 'key')->toArray());
 
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Kecamatan Alenangka | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Website resmi Kecamatan Alenangka, Kecamatan Sinjai Selatan, Kabupaten Sinjai. Akses layanan mandiri, statistik, dan berita kecamatan.">', false);
+        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kecamatan Alenangka, Kabupaten Sinjai, Provinsi Sulawesi Selatan.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 

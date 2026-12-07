@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.9] - 2026-12-08
+
+### Diubah
+- **Meta Description Beranda (`home.blade.php`, `SEOTest`)**: Mengubah `meta_description` beranda menjadi `Portal Informasi dan Layanan Digital Kecamatan ..., Kabupaten ..., Provinsi ....` serta memperbarui cakupan pengujian `SEOTest`.
+
 ## [1.0.8] - 2026-12-07
 
 ### Diperbaiki
