@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Helpers;
+
+use App\Models\Kecamatan;
+use App\Services\TenantContext;
+use Filament\Facades\Filament;
+use Illuminate\Support\Str;
+
+class TelegramHelper
+{
+    /**
+     * Mengambil nama kecamatan aktif atau nama aplikasi untuk footer notifikasi Telegram.
+     */
+    public static function getAppName(): string
+    {
+        try {
+            $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
+            if ($tenant instanceof Kecamatan && filled($tenant->name)) {
+                return 'Kecamatan '.Str::title($tenant->name);
+            }
+        } catch (\Throwable $e) {
+        }
+
+        return 'CMS Kecamatan';
+    }
+
+    /**
+     * Build the standard footer line.
+     */
+    public static function footer(): string
+    {
+        $appName = self::getAppName();
+        $date = now()->setTimezone('Asia/Makassar')->locale('id')->translatedFormat('d M Y, H:i').' WITA';
+
+        return "\n\n🏢 {$appName}\n<i>🕒 {$date}</i>";
+    }
+}

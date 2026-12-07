@@ -1,0 +1,38 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Setting;
+use App\Services\LetterNumberService;
+use Illuminate\Database\Seeder;
+
+class SettingSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $this->command->info('Menyiapkan pengaturan dasar netral untuk website kecamatan baru...');
+
+        $settings = [
+            // Wilayah administratif dasar
+            ['key' => 'province_name', 'value' => 'Sulawesi Selatan'],
+            ['key' => 'regency_name', 'value' => 'Kabupaten Sinjai'],
+            ['key' => 'village_area_unit', 'value' => 'Km²'],
+
+            // Tampilan bawaan
+            ['key' => 'primary_color', 'value' => '#6366f1'],
+
+            // Pengaturan awal surat dan TTE
+            ['key' => 'tte_village_code', 'value' => 'KEC'],
+            ['key' => 'tte_letter_number_format', 'value' => LetterNumberService::DEFAULT_FORMAT],
+        ];
+
+        foreach ($settings as $setting) {
+            Setting::firstOrCreate(
+                ['key' => $setting['key']],
+                ['value' => $setting['value']]
+            );
+        }
+
+        $this->command->info('Berhasil menyiapkan '.count($settings).' pengaturan dasar website kecamatan.');
+    }
+}

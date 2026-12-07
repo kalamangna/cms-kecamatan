@@ -1,0 +1,20 @@
+# Catatan Perubahan
+
+Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-07
+
+### Ditambahkan
+- **Arsitektur Multi-Tenant 9 Kecamatan**: Tabel `kecamatans`, `KecamatanSeeder` untuk 9 kecamatan Kabupaten Sinjai (`sinjai-utara`, `sinjai-timur`, `sinjai-tengah`, `sinjai-barat`, `sinjai-selatan`, `sinjai-borong`, `tellulimpoe`, `bulupoddo`, `pulausembilan`), middleware `ResolveKecamatan`, `TenantContext`, trait `BelongsToKecamatan`, dan integrasi Filament Tenancy untuk `super_admin` serta `admin_kecamatan`.
+- **Direktori Desa dan Kelurahan Binaan**: Modul `VillageDirectory` beserta resource Filament (`VillageDirectoryResource`), seeder 80 desa dan kelurahan binaan Kabupaten Sinjai (`VillageDirectorySeeder`), serta halaman publik `/wilayah` dengan filter jenis wilayah dan tautan portal resmi masing-masing desa atau kelurahan.
+- **Potensi dan Dokumen Kecamatan**: Model `KecamatanPotential`, resource Filament `KecamatanPotentialResource`, serta kategori dokumen kecamatan pada `Document` (`Keputusan Camat`, `Surat Edaran Camat`, `Standar Pelayanan`, `Dokumen Perencanaan`, `Laporan Penyelenggaraan`).
+- **Sinkronisasi SIMPEG Kantor Kecamatan**: `SimpegService::filterForKecamatan()` yang menyaring pegawai per `simpeg_unit_id` kecamatan dengan mengecualikan pegawai kelurahan serta memetakan hierarki `Camat` dan `Sekretaris Kecamatan`, beserta perintah `php artisan simpeg:sync`.
+- **Inisialisasi Tenant**: Perintah `php artisan kecamatan:init` untuk menyiapkan pengaturan awal, kategori berita, dan 16 layanan PATEN standar per kecamatan.
+- **Tema Default Indigo**: Pengaturan tema warna utama bawaan `#6366f1` (`Indigo`) pada panel admin Filament dan frontend Tailwind CSS v4 dengan opsi pemilih tema pada `ManageSettings`.
+
+### Diubah
+- **Layanan PATEN dan TTE BSrE**: Pengajuan layanan `/layanan`, penerbitan draf PDF, penomoran surat otomatis, dan verifikasi tanda tangan elektronik `/verifikasi/{token}` kini menerima input identitas pemohon secara langsung tanpa ketergantungan tabel kependudukan mikro.
+- **Statistik dan Dataset Terbuka**: Halaman `/statistik` dan `/dataset` kini berfokus pada indikator statistik kecamatan (`StatisticCategory`, `StatisticIndicator`, `StatisticData`) serta ekspor CSV dan XLSX direktori desa dan kelurahan binaan.
+
+### Dihapus
+- Menghapus seluruh modul, model, migrasi, kebijakan, dan tampilan kependudukan mikro (`Citizen`, `Family`, `Lingkungan`) yang tidak digunakan pada level kecamatan.
