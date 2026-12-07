@@ -206,7 +206,7 @@
                     <div class="relative w-64 h-72 sm:w-72 sm:h-80 xl:w-80 xl:h-[400px] rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl">
                         <img src="{{ ($villageHead && $villageHead->photo) ? asset('storage/' . $villageHead->photo) : asset('img/meta.webp') }}"
                              class="w-full h-full object-cover object-top"
-                             alt="Foto {{ $villageHead?->name ?? 'Lurah' }}"
+                             alt="Foto {{ $villageHead?->name ?? 'Camat' }}"
                              width="384"
                              height="480"
                              loading="eager"
@@ -220,7 +220,7 @@
                     {{-- Badge nama kepala kecamatan --}}
                     <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-4 text-center shadow-xl">
                         <p class="text-white font-heading font-bold text-base leading-tight">
-                            {{ $villageHead?->name ?? 'Lurah' }}
+                            {{ $villageHead?->name ?? 'Camat' }}
                         </p>
                         <p class="text-primary-400 text-xs font-bold uppercase tracking-widest mt-1">
                             Camat {{ $site_settings['village_name'] ?? '' }}
@@ -488,8 +488,7 @@
                         <div id="populationEmptyState" class="{{ (($totalDesa ?? 0) == 0 && ($totalKelurahan ?? 0) == 0) ? '' : 'hidden' }} w-full">
                             <x-empty-state
                                 icon="fa-solid fa-chart-pie"
-                                title="Data Belum Tersedia"
-                                description="Belum ada data desa dan kelurahan."
+                                title="Data Wilayah Belum Tersedia"
                                 :compact="true"
                             />
                         </div>

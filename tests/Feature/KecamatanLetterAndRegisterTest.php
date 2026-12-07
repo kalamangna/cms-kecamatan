@@ -88,7 +88,7 @@ class KecamatanLetterAndRegisterTest extends TestCase
         $docService = app(LetterDocumentService::class);
         $html = $docService->renderHtml($request, true, 'verify-token-123', '400.12.2/001/SMR/2026');
 
-        $this->assertStringContainsString('KELURAHAN SAMAENRE', $html);
+        $this->assertStringContainsString('KECAMATAN SAMAENRE', $html);
         $this->assertStringNotContainsString('PEMERINTAH DESA', $html);
         $this->assertStringContainsString('a.n. Lurah Samaenre', $html);
         $this->assertStringContainsString('Penata, III/c', $html);

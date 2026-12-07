@@ -634,7 +634,7 @@ class ServiceRequestTteTest extends TestCase
         $this->assertStringContainsString('data:image/png;base64,', $htmlWithoutCitizen);
         $this->assertStringContainsString('PEMERINTAH KABUPATEN SINJAI', $htmlWithoutCitizen);
         $this->assertStringContainsString('KECAMATAN BULUPODDO', $htmlWithoutCitizen);
-        $this->assertStringContainsString('KELURAHAN TOMPOBULU', $htmlWithoutCitizen);
+        $this->assertStringContainsString('KECAMATAN TOMPOBULU', $htmlWithoutCitizen);
         $this->assertStringNotContainsString('Kabupaten Kabupaten', $htmlWithoutCitizen);
         $this->assertStringNotContainsString('Kecamatan Kecamatan', $htmlWithoutCitizen);
         $this->assertStringNotContainsString('Desa Desa', $htmlWithoutCitizen);

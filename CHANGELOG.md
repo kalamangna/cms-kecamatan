@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.11] - 2026-12-08
+
+### Ditambahkan
+- **Tab Identitas Kecamatan (`ManageSettings`)**: Menampilkan kembali tab `Identitas Kecamatan` dengan kolom `Nama Kecamatan`, `Provinsi`, dan `Kabupaten atau Kota` serta sinkronisasi otomatis `district_name` saat disimpan.
+
+### Diperbaiki
+- **Layanan Surat, Fallback Camat, & Dropdown Dokumen (`LetterDocumentService`, `home.blade.php`, `documents/index.blade.php`, `pengaduan.blade.php`, `buku_tamu.blade.php`)**: Memperbaiki fallback penanda tangan `'Lurah'` menjadi `'Camat'` dan strip prefix `'Kecamatan'` pada surat, mengganti fallback `'Lurah'` menjadi `'Camat'` di beranda, menghapus deskripsi empty state statistik wilayah yang mengulang judul, memperbaiki panah dropdown `/dokumen`, serta menyeragamkan placeholder umum.
+
 ## [1.0.10] - 2026-12-08
 
 ### Ditambahkan

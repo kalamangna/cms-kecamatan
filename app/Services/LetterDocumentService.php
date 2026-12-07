@@ -108,13 +108,13 @@ class LetterDocumentService
 
         $letterDate = $request->letter_date ? Carbon::parse($request->letter_date) : now();
         $defaultSigner = $this->resolveDefaultSigner();
-        $signerName = $request->signer_name ?: ($defaultSigner?->name ?? 'Lurah');
-        $signerPosition = $request->signer_position ?: ($defaultSigner?->position ?? 'Lurah');
+        $signerName = $request->signer_name ?: ($defaultSigner?->name ?? 'Camat');
+        $signerPosition = $request->signer_position ?: ($defaultSigner?->position ?? 'Camat');
         $signerNip = $this->formatNip($request->signer_nip ?: $request->signerOfficial?->nip ?: $defaultSigner?->nip);
         $signerRank = trim((string) ($request->signer_rank ?: $request->signerOfficial?->rank ?: $defaultSigner?->rank ?: '')) ?: null;
         $signerMandate = trim((string) ($request->signer_mandate ?: '')) ?: null;
 
-        $villageName = $this->stripAdminPrefix((string) ($settings['village_name'] ?? 'Kelurahan'), ['Desa', 'Kelurahan']);
+        $villageName = $this->stripAdminPrefix((string) ($settings['village_name'] ?? 'Kecamatan'), ['Desa', 'Kelurahan', 'Kecamatan', 'Kec\.']);
         if ($villageName === '') {
             $villageName = 'Kecamatan';
         }
