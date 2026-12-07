@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Lembaga Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Profil dan daftar lembaga kemasyarakatan mitra Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Lembaga Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Profil dan daftar lembaga kemasyarakatan mitra Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -12,7 +12,7 @@
         {
             "@type": "GovernmentOrganization",
             "@id": "{{ url('/lembaga') }}#organization",
-            "name": "Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }}",
+            "name": "Pemerintah Kecamatan {{ $site_settings['village_name'] ?? '' }}",
             "url": "{{ url('/') }}",
             "logo": "{{ asset('img/sinjai.webp') }}",
             "subOrganization": [
@@ -34,10 +34,10 @@
 
 {{-- ===================== HERO ===================== --}}
 <x-page-header
-    breadcrumb="Lembaga Kelurahan"
+    breadcrumb="Lembaga Kecamatan"
     title="Lembaga"
-    highlight="Kelurahan"
-    :description="'Daftar lembaga kemasyarakatan mitra pembangunan Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    highlight="Kecamatan"
+    :description="'Daftar lembaga kemasyarakatan mitra pembangunan Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ===================== INSTITUTIONS GRID ===================== --}}

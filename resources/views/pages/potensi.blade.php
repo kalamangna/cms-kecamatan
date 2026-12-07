@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Potensi Kelurahan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Katalog potensi unggulan, komoditas, kebudayaan, dan pariwisata pada Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Potensi Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Katalog potensi unggulan, komoditas, kebudayaan, dan pariwisata pada Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -19,7 +19,7 @@
             "image": "{{ $pot->image ? asset('storage/' . $pot->image) : asset('img/meta.webp') }}",
             "location": {
                 "@@type": "Place",
-                "name": "Kelurahan {{ $site_settings['village_name'] ?? '' }}"
+                "name": "Kecamatan {{ $site_settings['village_name'] ?? '' }}"
             }
         }@if(!$loop->last),@endif
         @endforeach
@@ -33,10 +33,10 @@
 
 {{-- ===================== HERO ===================== --}}
 <x-page-header
-    breadcrumb="Potensi Kelurahan"
+    breadcrumb="Potensi Kecamatan"
     title="Potensi"
-    highlight="Kelurahan"
-    :description="'Sektor unggulan, komoditas lokal, pariwisata, dan budaya Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    highlight="Kecamatan"
+    :description="'Sektor unggulan, komoditas lokal, pariwisata, dan budaya Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ===================== GRID SECTION (With Alpine.js Filters) ===================== --}}
@@ -125,7 +125,7 @@
             <div class="col-span-full">
                 <x-empty-state
                     icon="fa-solid fa-box-open"
-                    title="Belum Ada Potensi Kelurahan"
+                    title="Belum Ada Potensi Kecamatan"
                     description="Belum ada data potensi yang diinput."
                 />
             </div>

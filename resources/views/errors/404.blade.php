@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Halaman Tidak Ditemukan | Kelurahan ' . ($site_settings['village_name'] ?? ''))
+@section('title', 'Halaman Tidak Ditemukan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
 
 @section('content')
 <div class="bg-slate-50 dark:bg-slate-950 min-h-[70vh] flex items-center py-16 md:py-24">
@@ -19,7 +19,7 @@
             Halaman Tidak Ditemukan
         </h1>
         <p class="text-slate-500 dark:text-slate-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-10 font-medium">
-            Halaman yang Anda tuju tidak tersedia atau telah dipindahkan. Kembali ke beranda atau pilih menu utama Kelurahan {{ $site_settings['village_name'] ?? '' }}.
+            Halaman yang Anda tuju tidak tersedia atau telah dipindahkan. Kembali ke beranda atau pilih menu utama Kecamatan {{ $site_settings['village_name'] ?? '' }}.
         </p>
 
         {{-- Action Buttons --}}
@@ -32,7 +32,7 @@
             <a href="/berita" 
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-bold px-8 py-4 rounded-2xl transition duration-300 shadow-sm active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
                 <i class="fa-solid fa-newspaper text-sm text-primary-600 dark:text-primary-400"></i>
-                Baca Berita Kelurahan
+                Baca Berita Kecamatan
             </a>
             <a href="/kontak"
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-bold px-8 py-4 rounded-2xl transition duration-300 shadow-sm active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">

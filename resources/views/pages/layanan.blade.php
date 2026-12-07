@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan Mandiri | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Panduan prosedur, persyaratan berkas, dan pengajuan layanan administrasi pada Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Layanan Mandiri | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Panduan prosedur, persyaratan berkas, dan pengajuan layanan administrasi pada Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -18,12 +18,12 @@
             "description": {!! json_encode(strip_tags($service->description)) !!},
             "serviceOperator": {
                 "@@type": "GovernmentOrganization",
-                "name": "Pemerintah Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}",
+                "name": "Pemerintah Kecamatan {{ $site_settings['village_name'] ?? 'Website Kecamatan' }}",
                 "url": "{{ url('/') }}"
             },
             "provider": {
                 "@@type": "GovernmentOffice",
-                "name": "Kantor Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}",
+                "name": "Kantor Kecamatan {{ $site_settings['village_name'] ?? 'Website Kecamatan' }}",
                 "url": "{{ url('/kontak') }}"
             }
         }{{ $idx < count($services) - 1 ? ',' : '' }}
@@ -202,7 +202,7 @@
         breadcrumb="Layanan"
         title="Layanan"
         highlight="Mandiri"
-        :description="'Panduan persyaratan dan pengajuan surat administrasi warga Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+        :description="'Panduan persyaratan dan pengajuan surat administrasi warga Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
     />
 
     {{-- ===================== SERVICES GRID ===================== --}}
@@ -348,7 +348,7 @@
                     <x-empty-state
                         icon="fa-solid fa-clipboard-list"
                         title="Belum ada layanan tersedia"
-                        description="Hubungi petugas kelurahan untuk informasi layanan."
+                        description="Hubungi petugas kecamatan untuk informasi layanan."
                         action-label="Hubungi Kami"
                         action-href="/kontak"
                     />
@@ -493,7 +493,7 @@
                                 <div class="border-t border-slate-100 dark:border-slate-800 pt-5 flex flex-wrap items-center justify-between gap-2">
                                     <div>
                                         <h5 class="text-sm font-bold text-rose-700 dark:text-rose-400">Surat Elektronik Dicabut</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Keabsahan surat untuk permohonan ini telah dicabut oleh Pemerintah Kelurahan.</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Keabsahan surat untuk permohonan ini telah dicabut oleh Pemerintah Kecamatan.</p>
                                     </div>
                                     <template x-if="result.verification_url">
                                         <a :href="result.verification_url" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline">
@@ -506,7 +506,7 @@
                             <template x-if="result.status === 'Selesai' && !result.can_download_letter && result.tte_status !== 'revoked'">
                                 <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
                                     <h5 class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Pengajuan Selesai Diproses</h5>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dokumen fisik dapat diambil di Kantor Kelurahan pada jam kerja dengan membawa berkas asli terkait.</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dokumen fisik dapat diambil di Kantor Kecamatan pada jam kerja dengan membawa berkas asli terkait.</p>
                                 </div>
                             </template>
                         </div>

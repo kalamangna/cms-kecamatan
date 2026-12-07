@@ -6,29 +6,32 @@
 <div class="bg-slate-50 dark:bg-slate-900/50 py-10 md:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-8">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 mb-3">
                 Wilayah Administratif
             </span>
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
                 Daftar Desa dan Kelurahan Binaan
             </h1>
+            @php
+                $cleanKecamatan = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
+            @endphp
             <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                Direktori resmi desa dan kelurahan di wilayah {{ $site_settings['village_name'] ?? 'Kecamatan' }} beserta tautan portal layanan masing-masing wilayah.
+                Direktori resmi desa dan kelurahan di wilayah {{ $cleanKecamatan !== '' ? 'Kecamatan ' . $cleanKecamatan : 'Kecamatan' }} beserta tautan portal layanan masing-masing wilayah.
             </p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('villages.index') }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                     Semua Wilayah
                 </a>
                 <a href="{{ route('villages.index', ['jenis' => 'desa']) }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                     Desa
                 </a>
                 <a href="{{ route('villages.index', ['jenis' => 'kelurahan']) }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                     Kelurahan
                 </a>
             </div>
@@ -89,7 +92,7 @@
                             <a href="{{ $village->website_url }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-primary text-white text-sm font-medium hover:opacity-90 transition">
+                               class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium transition">
                                 Kunjungi Portal Wilayah
                             </a>
                         @endif

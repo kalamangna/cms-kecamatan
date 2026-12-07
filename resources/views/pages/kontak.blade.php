@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak Kami | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Informasi kontak pelayanan publik dan alamat kantor sekretariat Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . ' untuk pengaduan dan koordinasi.')
+@section('title', 'Kontak Kami | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Informasi kontak pelayanan publik dan alamat kantor sekretariat Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . ' untuk pengaduan dan koordinasi.')
 @section('meta_image', asset('img/meta.webp'))
 
 @push('head')
@@ -10,14 +10,14 @@
     "@@context": "https://schema.org",
     "@@type": "GovernmentOffice",
     "@@id": "{{ url('/kontak') }}#governmentoffice",
-    "name": "Kantor Kelurahan {{ $site_settings['village_name'] ?? 'Website Kelurahan' }}",
+    "name": "Kantor Kecamatan {{ $site_settings['village_name'] ?? 'Website Kecamatan' }}",
     "url": "{{ url('/kontak') }}",
     "logo": {
         "@@type": "ImageObject",
         "url": "{{ asset('img/sinjai.webp') }}"
     },
     "image": "{{ asset('img/meta.webp') }}",
-    "description": "Kantor pelayanan publik dan administrasi Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }}.",
+    "description": "Kantor pelayanan publik dan administrasi Pemerintah Kecamatan {{ $site_settings['village_name'] ?? '' }}.",
     "telephone": {!! json_encode($site_settings['village_phone'] ?? '') !!},
     "email": {!! json_encode($site_settings['village_email'] ?? '') !!},
     "address": {
@@ -45,7 +45,7 @@
     breadcrumb="Kontak"
     title="Kontak"
     highlight="Kami"
-    :description="'Alamat kantor dan saluran komunikasi resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Alamat kantor dan saluran komunikasi resmi Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ===================== MAIN LAYOUT ===================== --}}
@@ -181,7 +181,7 @@
                     @if(!empty($site_settings['village_name']))
                     <iframe
                         class="w-full h-full absolute inset-0 z-0 border-0 transition-all duration-500 dark:invert dark:hue-rotate-180 dark:opacity-90"
-                        src="https://maps.google.com/maps?q=Kelurahan+{{ urlencode($site_settings['village_name']) }}+Kecamatan+{{ urlencode($site_settings['district_name'] ?? '') }}+Kabupaten+{{ urlencode($site_settings['regency_name'] ?? '') }}&z=12&output=embed"
+                        src="https://maps.google.com/maps?q=Kecamatan+{{ urlencode($site_settings['village_name']) }}+Kecamatan+{{ urlencode($site_settings['district_name'] ?? '') }}+Kabupaten+{{ urlencode($site_settings['regency_name'] ?? '') }}&z=12&output=embed"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
@@ -190,7 +190,7 @@
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-300 dark:text-slate-600 p-6 text-center">
                         <i class="fa-solid fa-map-location-dot text-7xl mb-4 opacity-30"></i>
                         <p class="font-bold text-slate-400 dark:text-slate-500">Peta belum dikonfigurasi</p>
-                        <p class="text-sm text-slate-300 dark:text-slate-600 mt-1">Tambahkan nama kelurahan di pengaturan untuk mengaktifkan peta.</p>
+                        <p class="text-sm text-slate-300 dark:text-slate-600 mt-1">Tambahkan nama kecamatan di pengaturan untuk mengaktifkan peta.</p>
                     </div>
                     @endif
                 </div>

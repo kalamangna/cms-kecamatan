@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Verifikasi Surat | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Verifikasi keaslian surat elektronik Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Verifikasi Surat | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Verifikasi keaslian surat elektronik Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 
 @section('content')
 @php
@@ -21,7 +21,7 @@
                             {{ $isValid ? 'Dokumen Terverifikasi' : 'Dokumen Dicabut' }}
                         </h1>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                            Pemerintah Kelurahan {{ $site_settings['village_name'] ?? '' }}
+                            Pemerintah Kecamatan {{ $site_settings['village_name'] ?? '' }}
                         </p>
                     </div>
                 </div>

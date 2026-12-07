@@ -227,7 +227,7 @@
                 @if(!empty($resolvedDistrict))
                     <p class="gov-line">KECAMATAN {{ strtoupper($resolvedDistrict) }}</p>
                 @endif
-                <p class="village-line">KELURAHAN {{ strtoupper($resolvedVillage ?: 'KELURAHAN') }}</p>
+                <p class="village-line">KECAMATAN {{ strtoupper($resolvedVillage ?: 'KECAMATAN') }}</p>
                 @if($headerContacts !== [])
                     <p class="address-line">{{ implode(' • ', $headerContacts) }}</p>
                 @endif

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Buku Tamu | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Formulir pencatatan kunjungan resmi dan tamu umum pada Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Buku Tamu | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Formulir pencatatan kunjungan resmi dan tamu umum pada Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -10,7 +10,7 @@
     breadcrumb="Buku Tamu"
     title="Buku"
     highlight="Tamu"
-    :description="'Pencatatan kunjungan resmi dan tamu umum Kantor Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Pencatatan kunjungan resmi dan tamu umum Kantor Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ===================== FORM SECTION ===================== --}}
@@ -71,7 +71,7 @@
 
                 <div>
                     <label for="purpose" class="block text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2.5 ml-1">Keperluan Kunjungan</label>
-                    <textarea id="purpose" name="purpose" rows="5" placeholder="Koordinasi pengelolaan website kelurahan" required
+                    <textarea id="purpose" name="purpose" rows="5" placeholder="Koordinasi pengelolaan website kecamatan" required
                               class="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border @error('purpose') border-rose-500 dark:border-rose-500 focus:ring-rose-500 @else border-slate-200 dark:border-slate-700 focus:ring-primary-500 @enderror focus:outline-none focus:ring-2 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none transition resize-none text-base sm:text-sm">{{ old('purpose') }}</textarea>
                     @error('purpose')
                         <p class="mt-1.5 ml-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>

@@ -1072,7 +1072,7 @@ function exportTableCSV(tableId, categoryName, villageName) {
     const lines = [];
 
     if (villageName) {
-        lines.push(escape('PEMERINTAH KELURAHAN ' + villageName.toUpperCase()));
+        lines.push(escape('PEMERINTAH KECAMATAN ' + villageName.toUpperCase()));
     }
     lines.push(escape('TABEL STATISTIK ' + (categoryName || '').toUpperCase()));
     lines.push(escape('Diekspor: ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })));
@@ -1101,7 +1101,7 @@ async function exportTableExcel(tableId, categoryName, villageName) {
     const headerRows = [];
 
     if (villageName) {
-        headerRows.push(['PEMERINTAH KELURAHAN ' + villageName.toUpperCase()]);
+        headerRows.push(['PEMERINTAH KECAMATAN ' + villageName.toUpperCase()]);
     }
     headerRows.push(['TABEL STATISTIK ' + (categoryName || '').toUpperCase()]);
     headerRows.push(['Diekspor: ' + new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })]);
@@ -1140,7 +1140,7 @@ async function exportTablePDF(tableId, categoryName, villageName) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(100, 116, 139);
-        doc.text('PEMERINTAH KELURAHAN ' + villageName.toUpperCase(), 14, currentY);
+        doc.text('PEMERINTAH KECAMATAN ' + villageName.toUpperCase(), 14, currentY);
         currentY += 6;
     }
 

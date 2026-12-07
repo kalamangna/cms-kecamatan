@@ -70,7 +70,7 @@ class DefaultDataSeeder extends Seeder
         // 2. Default Theme Color Setup
         Setting::firstOrCreate(
             ['key' => 'primary_color'],
-            ['value' => '#3b82f6']
+            ['value' => '#6366f1']
         );
     }
 }

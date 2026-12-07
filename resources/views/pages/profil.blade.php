@@ -10,15 +10,15 @@
 <x-page-header
     breadcrumb="Profil"
     title="Profil"
-    highlight="Kelurahan"
+    highlight="Kecamatan"
     :description="'Visi, misi, sejarah, dan gambaran umum wilayah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
-{{-- ===================== SECTION 1: SEJARAH KELURAHAN ===================== --}}
+{{-- ===================== SECTION 1: SEJARAH KECAMATAN ===================== --}}
 <section class="bg-white dark:bg-slate-900 py-16 md:py-20 lg:py-28">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-            <h2 class="text-3xl md:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Sejarah Kelurahan</h2>
+            <h2 class="text-3xl md:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Sejarah Kecamatan</h2>
         </div>
         <div class="prose prose-slate dark:prose-invert max-w-prose text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
             @if(!empty(trim(strip_tags($site_settings['village_history'] ?? ''))))

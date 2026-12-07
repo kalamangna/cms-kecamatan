@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-07
+
+### Diperbaiki
+- **Warna Tema & Pengaturan Warna Primer (`DefaultDataSeeder`, `ManageSettings`)**: Menyetel default `primary_color` ke `#6366f1` (Indigo) pada `DefaultDataSeeder` dan menempatkan opsi Indigo di urutan paling atas pada pengaturan warna primer.
+- **Label Wilayah Kecamatan pada Halaman Publik (`home.blade.php`, `resources/views/*`)**: Mengganti sisa label `"Kelurahan"` menjadi `"Kecamatan"` pada beranda, profil, potensi, layanan, berita, pengumuman, galeri, publikasi, dataset, aparatur, lembaga, statistik, buku tamu, kontak, kebijakan privasi, PDF surat, dan halaman `404`.
+- **Tampilan Direktori Desa dan Kelurahan Binaan (`villages/index.blade.php`)**: Memperbaiki kelas utilitas tombol dan badge dari `bg-primary`/`text-primary` menjadi `bg-primary-600`/`bg-primary-50`/`text-primary-600` serta menambahkan prefix `Kecamatan` pada subjudul halaman.
+
 ## [1.0.3] - 2026-12-07
 
 ### Diperbaiki
