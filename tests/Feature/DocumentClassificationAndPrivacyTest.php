@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Documents\Pages\CreateDocument;
 use App\Models\Document;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Livewire\Livewire;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class DocumentClassificationAndPrivacyTest extends TestCase
@@ -25,10 +29,10 @@ class DocumentClassificationAndPrivacyTest extends TestCase
         ]);
 
         Document::create([
-            'title' => 'Keputusan Lurah tentang Satgas Bencana',
+            'title' => 'Keputusan Camat tentang Satgas Bencana',
             'file' => 'documents/sk-satgas-2025.pdf',
             'description' => 'Penetapan tim tanggap darurat bencana kecamatan.',
-            'category' => 'sk_lurah',
+            'category' => 'sk_camat',
             'information_classification' => 'serta_merta',
             'document_number' => '12 Tahun 2025',
             'year' => 2025,
@@ -41,22 +45,22 @@ class DocumentClassificationAndPrivacyTest extends TestCase
         $byCategory->assertSee('Standar Pelayanan');
         $byCategory->assertSee('Informasi Berkala');
         $byCategory->assertSee('Nomor 03 Tahun 2026');
-        $byCategory->assertDontSee('Keputusan Lurah tentang Satgas Bencana');
+        $byCategory->assertDontSee('Keputusan Camat tentang Satgas Bencana');
 
         $byClassification = $this->get('/dokumen?classification=serta_merta');
         $byClassification->assertStatus(200);
-        $byClassification->assertSee('Keputusan Lurah tentang Satgas Bencana');
+        $byClassification->assertSee('Keputusan Camat tentang Satgas Bencana');
         $byClassification->assertDontSee('Standar Pelayanan Kecamatan 2026');
 
         $byYear = $this->get('/dokumen?year=2025');
         $byYear->assertStatus(200);
-        $byYear->assertSee('Keputusan Lurah tentang Satgas Bencana');
+        $byYear->assertSee('Keputusan Camat tentang Satgas Bencana');
         $byYear->assertDontSee('Standar Pelayanan Kecamatan 2026');
 
         $byNumber = $this->get('/dokumen?search=03+Tahun+2026');
         $byNumber->assertStatus(200);
         $byNumber->assertSee('Standar Pelayanan Kecamatan 2026');
-        $byNumber->assertDontSee('Keputusan Lurah tentang Satgas Bencana');
+        $byNumber->assertDontSee('Keputusan Camat tentang Satgas Bencana');
     }
 
     public function test_documents_filter_ignores_invalid_parameters_safely(): void
@@ -94,5 +98,21 @@ class DocumentClassificationAndPrivacyTest extends TestCase
         $response = $this->get('/sitemap.xml');
         $response->assertStatus(200);
         $response->assertSee(url('/kebijakan-privasi'), false);
+    }
+
+    public function test_document_form_auto_selects_information_classification_from_category(): void
+    {
+        Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
+        $superAdmin = User::factory()->create();
+        $superAdmin->assignRole('super_admin');
+
+        $this->actingAs($superAdmin);
+
+        Livewire::test(CreateDocument::class)
+            ->assertFormSet(['information_classification' => 'setiap_saat'])
+            ->fillForm(['category' => 'perencanaan'])
+            ->assertFormSet(['information_classification' => 'berkala'])
+            ->fillForm(['category' => 'sk_camat'])
+            ->assertFormSet(['information_classification' => 'setiap_saat']);
     }
 }

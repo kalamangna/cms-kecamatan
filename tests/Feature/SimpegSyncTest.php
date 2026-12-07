@@ -42,6 +42,7 @@ class SimpegSyncTest extends TestCase
             'nip' => '197501012000011099',
             'name' => 'Camat Lama',
             'position' => 'Camat',
+            'rank' => 'Pembina Utama Muda, IV/c',
             'photo' => 'officials/existing-camat.webp',
             'level' => 1,
             'order' => 1,
@@ -91,6 +92,18 @@ class SimpegSyncTest extends TestCase
                     'pangkat_nama' => 'Penata',
                     'pangkat_golruang' => 'III/c',
                 ],
+                // Jabatan Plt untuk NIP yang sama tidak boleh menimpa jabatan definitif
+                [
+                    'nip' => '199001012015011003',
+                    'nik' => '7307050101900003',
+                    'nama' => 'Budi Kasi, S.IP',
+                    'jabatan_nama' => 'Plt. Kepala Sub Bagian Program dan Keuangan',
+                    'jabatan_grup' => 'Sub Bagian Program dan Keuangan',
+                    'jabatan_jenis_eselon' => 'IV.b',
+                    'jabatan_status_id' => 2,
+                    'jabatan_id' => '102',
+                    'jabatan_atasan_id' => '99',
+                ],
                 // Pegawai kelurahan harus dikecualikan
                 [
                     'nip' => '198001012005011001',
@@ -133,7 +146,14 @@ class SimpegSyncTest extends TestCase
         $this->assertSame('Sekretaris Kecamatan', $sekcam->position);
         $this->assertSame(2, $sekcam->level);
         $this->assertSame('Kepala Seksi Pemerintahan', $kasi->position);
+        $this->assertFalse($kasi->is_plt);
         $this->assertSame(3, $kasi->level);
+
+        $simpegService = app(SimpegService::class);
+        $this->assertSame('Penelaah Teknis Kebijakan', $simpegService->normalizePosition('Penelaah tehnis Kebijakan'));
+        $this->assertSame('Pengolah Data dan Informasi', $simpegService->normalizePosition('Pengelolah data dan informasi'));
+        $this->assertSame('Pembina Utama Muda, IV/c', $camat->rank);
+        $this->assertNull($sekcam->rank);
         $this->assertSame('officials/existing-camat.webp', $camat->photo);
         $this->assertNull(DB::table('officials')->where('id', $camat->id)->value('nik'));
 

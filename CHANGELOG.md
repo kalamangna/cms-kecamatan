@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-07
+
+### Ditambahkan
+- **Pemindahan Pegawai ke Kelurahan (`OfficialTransferService`, `OfficialsTable`, `ListOfficials`, `SimpegService`)**: Menambahkan aksi `Pindahkan ke Kelurahan`, `Pindahkan ke Kelurahan Lain`, dan `Kembalikan ke Kecamatan` via API internal terautentikasi serta pengecualian otomatis dari sinkronisasi SIMPEG.
+- **Pengaman Klasifikasi Informasi Publik (`DocumentForm`, `documents/index.blade.php`)**: Mengisi otomatis `information_classification` berdasarkan `category`, menetapkan default `setiap_saat`, menampilkan panduan dinamis, dan merapikan label kecamatan pada tampilan arsip dokumen.
+
+### Diperbaiki
+- **Tenant Default Login Super Admin (`User`)**: Mengimplementasikan `HasDefaultTenant` agar `super_admin` diarahkan ke tenant sesuai subdomain yang dibuka.
+- **Sinkronisasi SIMPEG (`SimpegService`)**: Mengecualikan pangkat dan golongan (`rank`) dari sinkronisasi SIMPEG, memprioritaskan jabatan definitif atas `Plt.`/`Plh.` saat NIP ganda, dan menormalisasi typo jabatan (`Tehnis`, `Pengelolah`, `Kesejahtraan`, `Ketentraman`).
+
 ## [1.0.1] - 2026-12-07
 
 ### Diubah

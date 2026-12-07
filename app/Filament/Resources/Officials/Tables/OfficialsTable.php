@@ -2,13 +2,20 @@
 
 namespace App\Filament\Resources\Officials\Tables;
 
+use App\Models\Official;
+use App\Models\VillageDirectory;
+use App\Services\OfficialTransferService;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use RuntimeException;
 
 class OfficialsTable
 {
@@ -58,6 +65,54 @@ class OfficialsTable
                 //
             ])
             ->recordActions([
+                Action::make('transferToKelurahan')
+                    ->label('Pindahkan ke Kelurahan')
+                    ->icon('heroicon-o-arrow-right-circle')
+                    ->color('warning')
+                    ->visible(fn (Official $record): bool => filled($record->nip)
+                        && VillageDirectory::where('type', 'kelurahan')
+                            ->where('is_active', true)
+                            ->whereNotNull('website_url')
+                            ->exists())
+                    ->form([
+                        Select::make('village_directory_id')
+                            ->label('Kelurahan Tujuan')
+                            ->options(fn (): array => VillageDirectory::query()
+                                ->where('type', 'kelurahan')
+                                ->where('is_active', true)
+                                ->whereNotNull('website_url')
+                                ->orderBy('name')
+                                ->pluck('name', 'id')
+                                ->all())
+                            ->required()
+                            ->searchable(),
+                    ])
+                    ->requiresConfirmation()
+                    ->modalHeading('Pindahkan Pegawai ke Kelurahan')
+                    ->modalDescription('Data pegawai akan dikirim ke portal kelurahan tujuan dan dikeluarkan dari daftar aparatur kecamatan.')
+                    ->action(function (Official $record, array $data, OfficialTransferService $transferService): void {
+                        $kelurahan = VillageDirectory::find($data['village_directory_id'] ?? null);
+                        if (! $kelurahan) {
+                            Notification::make()->danger()->title('Kelurahan tujuan tidak ditemukan')->send();
+
+                            return;
+                        }
+
+                        try {
+                            $transferService->transferToKelurahan($record, $kelurahan);
+                            Notification::make()
+                                ->success()
+                                ->title('Pegawai berhasil dipindahkan')
+                                ->body("{$record->name} telah dipindahkan ke Kelurahan {$kelurahan->name}.")
+                                ->send();
+                        } catch (RuntimeException $e) {
+                            Notification::make()
+                                ->danger()
+                                ->title('Pemindahan pegawai gagal')
+                                ->body($e->getMessage())
+                                ->send();
+                        }
+                    }),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

@@ -9,6 +9,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
 class DocumentForm
@@ -20,18 +22,36 @@ class DocumentForm
                 Section::make('Informasi Dokumen')
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Keputusan Lurah Nomor 3 Tahun 2026 tentang Standar Pelayanan')
-                            ->helperText('Nama resmi dokumen arsip kelurahan.')
+                            ->placeholder('Keputusan Camat Nomor 3 Tahun 2026 tentang Standar Pelayanan')
+                            ->helperText('Nama resmi dokumen arsip kecamatan.')
                             ->required()
                             ->columnSpanFull(),
                         Select::make('category')->label('Jenis Dokumen')
                             ->options(Document::CATEGORY_OPTIONS)
                             ->placeholder('Pilih jenis dokumen')
-                            ->helperText('Kategori produk hukum atau arsip administrasi kelurahan.'),
+                            ->helperText('Kategori produk hukum atau arsip administrasi kecamatan.')
+                            ->live()
+                            ->afterStateUpdated(function (?string $state, Set $set): void {
+                                if (blank($state)) {
+                                    return;
+                                }
+
+                                $set(
+                                    'information_classification',
+                                    in_array($state, ['perencanaan', 'laporan'], true) ? 'berkala' : 'setiap_saat'
+                                );
+                            }),
                         Select::make('information_classification')->label('Klasifikasi Informasi Publik')
                             ->options(Document::INFORMATION_CLASSIFICATION_OPTIONS)
                             ->placeholder('Pilih klasifikasi informasi')
-                            ->helperText('Klasifikasi keterbukaan informasi publik sesuai prinsip PPID Kelurahan.'),
+                            ->default('setiap_saat')
+                            ->live()
+                            ->helperText(fn (Get $get): string => match ($get('information_classification')) {
+                                'berkala' => 'Informasi rutin yang diumumkan berkala tanpa permohonan, seperti dokumen perencanaan, laporan tahunan, dan ringkasan anggaran.',
+                                'serta_merta' => 'Informasi mendesak yang wajib diumumkan segera karena menyangkut hajat hidup orang banyak, seperti peringatan bencana, wabah, atau gangguan layanan.',
+                                'setiap_saat' => 'Informasi arsip yang tersedia kapan saja saat diminta warga, seperti keputusan camat, surat edaran, dan standar pelayanan.',
+                                default => 'Pilih klasifikasi sesuai sifat pengumuman dokumen publik.',
+                            }),
                         TextInput::make('document_number')->label('Nomor Dokumen')
                             ->placeholder('03 Tahun 2026')
                             ->maxLength(100),
@@ -53,7 +73,7 @@ class DocumentForm
                             ->required()
                             ->columnSpanFull(),
                         Textarea::make('description')->label('Deskripsi')
-                            ->placeholder('Ringkasan pokok aturan atau isi dokumen resmi kelurahan')
+                            ->placeholder('Ringkasan pokok aturan atau isi dokumen resmi kecamatan')
                             ->helperText('Ringkasan isi dokumen publik ini.')
                             ->columnSpanFull(),
                     ])

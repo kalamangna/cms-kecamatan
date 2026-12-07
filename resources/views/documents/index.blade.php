@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Arsip Dokumen | Kelurahan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Arsip dokumen hukum, peraturan kelurahan, dan informasi publik resmi Pemerintah Kelurahan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('title', 'Arsip Dokumen | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Arsip dokumen hukum, peraturan kecamatan, dan informasi publik resmi Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -16,7 +16,7 @@
     breadcrumb="Dokumen"
     title="Arsip"
     highlight="Dokumen"
-    :description="'Produk hukum, peraturan, keputusan, dan informasi publik Kelurahan ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Produk hukum, peraturan, keputusan, dan informasi publik Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ═══════════════════════════════════════════════════════════════════ --}}
@@ -48,7 +48,7 @@
                            type="text"
                            name="search"
                            value="{{ $search }}"
-                           placeholder="Keputusan Lurah Tahun 2026"
+                           placeholder="Keputusan Camat Tahun 2026"
                            class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent font-medium text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm transition">
                 </div>
 

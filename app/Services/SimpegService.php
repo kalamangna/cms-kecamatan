@@ -100,7 +100,7 @@ class SimpegService
      */
     public function filterForKecamatan(array $rows, ?string $keyword = null): array
     {
-        $filtered = [];
+        $filteredByNip = [];
 
         foreach ($rows as $row) {
             $jabatanNama = trim((string) ($row['jabatan_nama'] ?? $row['jabatan'] ?? ''));
@@ -137,7 +137,7 @@ class SimpegService
                 (string) ($row['pangkat_golruang'] ?? '')
             );
 
-            $filtered[] = [
+            $candidate = [
                 'nip' => $nip,
                 'name' => $name,
                 'position' => $position,
@@ -147,7 +147,22 @@ class SimpegService
                 'simpeg_jabatan_id' => isset($row['jabatan_id']) ? (string) $row['jabatan_id'] : null,
                 'simpeg_atasan_id' => isset($row['jabatan_atasan_id']) ? (string) $row['jabatan_atasan_id'] : null,
             ];
+
+            // Prioritaskan jabatan definitif dibanding Plt/Plh jika NIP muncul ganda
+            if (isset($filteredByNip[$nip])) {
+                $existing = $filteredByNip[$nip];
+                if (! $existing['is_plt'] && $candidate['is_plt']) {
+                    continue;
+                }
+                if ($existing['is_plt'] === $candidate['is_plt'] && $existing['level'] <= $candidate['level']) {
+                    continue;
+                }
+            }
+
+            $filteredByNip[$nip] = $candidate;
         }
+
+        $filtered = array_values($filteredByNip);
 
         usort($filtered, fn (array $a, array $b) => [$a['level'], $a['name']] <=> [$b['level'], $b['name']]);
 
@@ -199,6 +214,14 @@ class SimpegService
         $unitRows = $prefetchedUnitRows ?? $this->fetchByUnit($unitId);
         $items = $this->filterForKecamatan($unitRows, $keyword);
 
+        $transferredNips = app(OfficialTransferService::class)->getTransferredNips($kecamatan->id);
+        if ($transferredNips !== []) {
+            $items = array_values(array_filter(
+                $items,
+                fn (array $item): bool => ! isset($transferredNips[$item['nip']])
+            ));
+        }
+
         $previousTenant = $this->tenantContext->get();
         $this->tenantContext->set($kecamatan);
 
@@ -221,7 +244,6 @@ class SimpegService
                     'nip' => $item['nip'],
                     'name' => $item['name'],
                     'position' => $item['position'],
-                    'rank' => $item['rank'],
                     'is_plt' => $item['is_plt'],
                     'level' => $item['level'],
                     'order' => $order++,
@@ -361,8 +383,8 @@ class SimpegService
             return mb_strtolower($matches[1]);
         }, $titled);
         $titled = str_replace(
-            ['Pemberdayan', 'Pelayanaan', 'Pembengunan'],
-            ['Pemberdayaan', 'Pelayanan', 'Pembangunan'],
+            ['Pemberdayan', 'Pelayanaan', 'Pembengunan', 'Tehnis', 'Pengelolah', 'Kesejahtraan', 'Ketentraman'],
+            ['Pemberdayaan', 'Pelayanan', 'Pembangunan', 'Teknis', 'Pengolah', 'Kesejahteraan', 'Ketenteraman'],
             $titled
         );
         $titled = str_replace(

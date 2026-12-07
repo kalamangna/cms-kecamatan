@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class KelurahanLetterAndRegisterTest extends TestCase
+class KecamatanLetterAndRegisterTest extends TestCase
 {
     use RefreshDatabase;
 

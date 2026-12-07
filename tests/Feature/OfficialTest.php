@@ -14,12 +14,12 @@ class OfficialTest extends TestCase
     {
         $official = Official::create([
             'name' => 'Budi Santoso',
-            'position' => 'Kepala Desa',
+            'position' => 'Camat',
         ]);
 
         $this->assertDatabaseHas('officials', [
             'name' => 'Budi Santoso',
-            'position' => 'Kepala Desa',
+            'position' => 'Camat',
         ]);
     }
 
@@ -27,7 +27,7 @@ class OfficialTest extends TestCase
     {
         $official = Official::create([
             'name' => 'Budi Santoso',
-            'position' => 'Kepala Desa',
+            'position' => 'Camat',
         ]);
 
         $official->delete();
