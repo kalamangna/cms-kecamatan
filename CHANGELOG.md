@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.13] - 2026-12-08
+
+### Diperbaiki
+- **Normalisasi Nama, Gelar, dan Jabatan SIMPEG (`SimpegService`)**: Mengubah format nama aparatur dari huruf kapital semua menjadi Title Case, menambahkan pemetaan gelar baku `S.Ak.`, `S.AN.`, `S.Kom.I.`, `S.I.Pust.`, dan `S.Tr.P.`, serta menyeragamkan singkatan `Sub Bag` menjadi `Sub Bagian`.
+
 ## [1.0.12] - 2026-12-08
 
 ### Diperbaiki

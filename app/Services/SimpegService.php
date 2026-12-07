@@ -367,6 +367,7 @@ class SimpegService
         } elseif (preg_match('/^Sekretaris\s+(?:Camat|Kecamatan|Kec\.?)\b/iu', $clean)) {
             $clean = 'Sekretaris Kecamatan';
         } else {
+            $clean = (string) preg_replace('/\bSub\s*Bag\.?\b/iu', 'Sub Bagian', $clean);
             $clean = trim((string) preg_replace('/\s+(?:Pada\s+)?(?:Kantor\s+)?(?:Kec\.?|Kecamatan)\b.*$/iu', '', $clean));
 
             $keyword = trim((string) $kecamatanKeyword);
@@ -432,7 +433,7 @@ class SimpegService
                     $word = $match[1];
                 }
             }
-            $normalizedWords[] = mb_strtoupper($word);
+            $normalizedWords[] = $this->formatNameWord($word);
         }
         $formattedName = implode(' ', array_filter($normalizedWords, fn (string $w): bool => $w !== ''));
 
@@ -461,6 +462,11 @@ class SimpegService
             'spi' => 'S.Pi.',
             'spt' => 'S.Pt.',
             'ssi' => 'S.Si.',
+            'sak' => 'S.Ak.',
+            'san' => 'S.AN.',
+            'skomi' => 'S.Kom.I.',
+            'sipust' => 'S.I.Pust.',
+            'strp' => 'S.Tr.P.',
             'strip' => 'S.Tr.IP.',
             'mm' => 'M.M.',
             'msi' => 'M.Si.',
@@ -485,6 +491,22 @@ class SimpegService
         }
 
         return $formattedName.', '.implode(', ', $formattedDegrees);
+    }
+
+    private function formatNameWord(string $word): string
+    {
+        if ($word === '') {
+            return '';
+        }
+
+        // Pertahankan inisial murni tanpa vokal seperti "GS"
+        if (preg_match('/^[A-Z]{2,3}$/', $word) && ! preg_match('/[AEIOU]/', $word)) {
+            return $word;
+        }
+
+        $lower = mb_strtolower($word);
+
+        return mb_strtoupper(mb_substr($lower, 0, 1)).mb_substr($lower, 1);
     }
 
     /**
