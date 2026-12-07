@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-07
+
+### Diperbaiki
+- **Pengaman Kata Sandi Seeder Production (`DefaultDataSeeder`)**: Mewajibkan `SEED_ADMIN_PASSWORD` pada `.env` saat membuat akun `super_admin` baru di lingkungan `production` agar tidak menggunakan kata sandi acak yang tidak terduga.
+- **Pesan Error Gagal Login (`Login`)**: Memperbarui pesan error kegagalan autentikasi menjadi `Username atau kata sandi salah.` karena key translasi `filament-panels::pages/auth/login.messages.failed` tidak tersedia di Filament v4.
+
 ## [1.0.2] - 2026-12-07
 
 ### Ditambahkan
