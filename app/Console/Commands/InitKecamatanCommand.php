@@ -17,7 +17,7 @@ class InitKecamatanCommand extends Command
         {slug? : Slug kecamatan tertentu yang akan diinisialisasi}
         {--all : Inisialisasi seluruh kecamatan aktif}';
 
-    protected $description = 'Menyiapkan pengaturan dasar, kategori berita, dan 16 layanan standar untuk kecamatan';
+    protected $description = 'Menyiapkan pengaturan dasar, kategori berita, dan 12 layanan standar PATEN untuk kecamatan';
 
     public function handle(
         TenantContext $tenantContext,

@@ -73,24 +73,24 @@ class ServiceStandardizationTest extends TestCase
         $result = app(ServiceStandardizationService::class)->standardize();
 
         $this->assertSame(6, $result['updated']);
-        $this->assertSame(10, $result['created']);
+        $this->assertSame(6, $result['created']);
         $this->assertSame(2, $result['preserved_custom']);
-        $this->assertSame(18, Service::count());
+        $this->assertSame(14, Service::count());
 
         $domisili->refresh();
-        $this->assertSame('Surat Keterangan Domisili', $domisili->title);
-        $this->assertSame('Kependudukan', $domisili->category);
-        $this->assertSame(1, $domisili->sort_order);
+        $this->assertSame('Rekomendasi Domisili Usaha atau Lembaga', $domisili->title);
+        $this->assertSame('Ekonomi dan Usaha', $domisili->category);
+        $this->assertSame(9, $domisili->sort_order);
         $this->assertTrue($domisili->is_tte_enabled);
         $this->assertTrue($domisili->is_active);
         // Deskripsi, panduan, dan berkas persyaratan diseragamkan ke katalog standar
         $this->assertSame(
-            'Surat keterangan resmi yang menyatakan alamat tempat tinggal warga di wilayah kecamatan.',
+            'Surat keterangan atau rekomendasi domisili usaha, yayasan, koperasi, atau lembaga di wilayah kecamatan.',
             $domisili->description
         );
-        $this->assertStringContainsString('KTP asli pemohon', (string) $domisili->requirements);
+        $this->assertStringContainsString('KTP penanggung jawab', (string) $domisili->requirements);
         $this->assertSame(2, $domisili->requirementItems()->count());
-        $this->assertSame('Foto KTP Pemohon', $domisili->requirementItems()->first()->name);
+        $this->assertSame('Surat Keterangan Domisili Desa atau Kelurahan', $domisili->requirementItems()->first()->name);
         // Template surat kustom desa tetap terjaga
         $this->assertSame('<p>Template kustom desa</p>', $domisili->letter_template);
 
@@ -107,9 +107,9 @@ class ServiceStandardizationTest extends TestCase
 
         // Idempotent saat dijalankan ulang
         $secondRun = app(ServiceStandardizationService::class)->standardize();
-        $this->assertSame(16, $secondRun['updated']);
+        $this->assertSame(12, $secondRun['updated']);
         $this->assertSame(0, $secondRun['created']);
-        $this->assertSame(18, Service::count());
+        $this->assertSame(14, Service::count());
     }
 
     public function test_artisan_command_standardizes_empty_database(): void
@@ -117,16 +117,16 @@ class ServiceStandardizationTest extends TestCase
         $this->artisan('app:standardize-services')
             ->assertSuccessful();
 
-        $this->assertSame(16, Service::count());
-        $this->assertSame(16, Service::where('is_tte_enabled', true)->count());
-        $this->assertSame(16, Service::where('is_active', true)->count());
+        $this->assertSame(12, Service::count());
+        $this->assertSame(12, Service::where('is_tte_enabled', true)->count());
+        $this->assertSame(12, Service::where('is_active', true)->count());
     }
 
     public function test_inactive_services_are_hidden_from_layanan_and_rejected_on_submission(): void
     {
         $active = Service::create([
-            'title' => 'Surat Keterangan Domisili',
-            'category' => 'Kependudukan',
+            'title' => 'Rekomendasi Domisili Usaha atau Lembaga',
+            'category' => 'Ekonomi dan Usaha',
             'sort_order' => 1,
             'description' => 'Layanan aktif.',
             'is_active' => true,

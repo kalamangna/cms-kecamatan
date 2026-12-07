@@ -25,12 +25,12 @@ class OfficialForm
                                     ->helperText('Nama lengkap aparatur beserta gelar resmi.')
                                     ->required(),
                                 TextInput::make('position')->label('Jabatan')
-                                    ->placeholder('Lurah')
-                                    ->helperText('Nama jabatan resmi dalam struktur kelurahan.')
+                                    ->placeholder('Camat')
+                                    ->helperText('Nama jabatan resmi dalam struktur kecamatan.')
                                     ->required(),
                                 TextInput::make('nip')->label('NIP')
                                     ->placeholder('198001012005011001')
-                                    ->helperText('18 digit NIP untuk ASN kelurahan.')
+                                    ->helperText('18 digit NIP untuk ASN kecamatan.')
                                     ->maxLength(30)
                                     ->extraInputAttributes(['inputmode' => 'numeric']),
                                 TextInput::make('rank')->label('Pangkat dan Golongan')
@@ -59,11 +59,10 @@ class OfficialForm
                                     ->placeholder('Pilih Tingkat Jabatan')
                                     ->helperText('Tingkat hierarki jabatan dalam struktur organisasi.')
                                     ->options([
-                                        1 => 'Tingkat 1 - Lurah',
-                                        2 => 'Tingkat 2 - Sekretaris Kelurahan',
-                                        3 => 'Tingkat 3 - Kepala Seksi',
-                                        4 => 'Tingkat 4 - Kepala Lingkungan',
-                                        5 => 'Tingkat 5 - Staf Kelurahan',
+                                        1 => 'Tingkat 1 - Camat',
+                                        2 => 'Tingkat 2 - Sekretaris Kecamatan',
+                                        3 => 'Tingkat 3 - Kepala Seksi atau Kepala Subbagian',
+                                        4 => 'Tingkat 4 - Staf Kecamatan',
                                     ])
                                     ->default(4)
                                     ->required(),

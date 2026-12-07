@@ -35,11 +35,10 @@ class OfficialsTable
                     ->sortable(),
                 TextColumn::make('level')->label('Tingkat')
                     ->formatStateUsing(fn ($state) => match ((int) $state) {
-                        1 => 'Lurah',
-                        2 => 'Sekretaris Kelurahan',
-                        3 => 'Kepala Seksi',
-                        4 => 'Kepala Lingkungan',
-                        5 => 'Staf Kelurahan',
+                        1 => 'Camat',
+                        2 => 'Sekretaris Kecamatan',
+                        3 => 'Kepala Seksi atau Kasubag',
+                        4 => 'Staf Kecamatan',
                         default => 'Lainnya',
                     })
                     ->sortable(),

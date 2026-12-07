@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-07
+
+### Diubah
+- **Katalog 12 Layanan Standar PATEN Kecamatan (`LetterTemplatePresets`, `InitKecamatanCommand`, `ServiceSeeder`)**: Menyelaraskan daftar layanan standar kecamatan ke layanan PATEN (Legalisasi Dokumen, Pengesahan Ahli Waris, Rekomendasi Dispensasi Nikah, Penelitian/KKN, Proposal/Bansos, SKTM, Izin Keramaian, IUMK, Domisili Usaha/Lembaga, Pindah Penduduk, Pertanahan, dan Beda Identitas).
+
+### Diperbaiki
+- **Tingkat Jabatan Aparatur Kecamatan (`OfficialForm`, `OfficialsTable`)**: Mengganti label dropdown dan tabel tingkat jabatan dari label kelurahan menjadi `Camat`, `Sekretaris Kecamatan`, `Kepala Seksi atau Kepala Subbagian`, dan `Staf Kecamatan`.
+- **Perataan Bagan SOTK (`officials/index.blade.php`)**: Mengubah `.sotk-zoom-wrapper` ke `display: flex`, `.sotk-zoom-content` ke `margin: auto` dengan `transform-origin: top center`, serta memusatkan posisi gulir horizontal saat modal bagan struktur organisasi dibuka.
+
 ## [1.0.0] - 2026-12-07
 
 ### Ditambahkan

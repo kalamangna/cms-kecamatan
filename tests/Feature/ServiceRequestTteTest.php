@@ -78,7 +78,7 @@ class ServiceRequestTteTest extends TestCase
             'service_id' => $service->id,
             'form_data' => [
                 'nama_usaha' => 'Warung Berkah',
-                'bidang_usaha' => 'Perdagangan',
+                'jenis_usaha' => 'Perdagangan',
                 'alamat_usaha' => 'Dusun Mattirowalie',
                 'keperluan' => 'Pengajuan kredit usaha',
             ],
@@ -110,7 +110,11 @@ class ServiceRequestTteTest extends TestCase
             'name' => 'Siti Aminah',
             'phone' => '081234567890',
             'service_id' => $service->id,
-            'form_data' => ['keperluan' => 'Administrasi bank'],
+            'form_data' => [
+                'nama_lembaga' => 'CV Maju Bersama',
+                'alamat_lembaga' => 'Jl. Persatuan Raya No. 10',
+                'keperluan' => 'Administrasi bank',
+            ],
             'letter_payload' => [
                 'place_of_birth' => 'Sinjai',
                 'village_name_detail' => 'Mattirowalie',
@@ -725,7 +729,11 @@ class ServiceRequestTteTest extends TestCase
             'name' => 'Hasanuddin',
             'phone' => '081234567891',
             'service_id' => $service->id,
-            'form_data' => ['keperluan' => 'Administrasi bank'],
+            'form_data' => [
+                'nama_lembaga' => 'CV Maju Bersama',
+                'alamat_lembaga' => 'Jl. Persatuan Raya No. 10',
+                'keperluan' => 'Administrasi bank',
+            ],
         ]);
 
         $this->actingAs($superAdmin);
@@ -990,10 +998,10 @@ class ServiceRequestTteTest extends TestCase
         $superAdmin = User::factory()->create();
         $superAdmin->assignRole('super_admin');
 
-        $preset = LetterTemplatePresets::get('domisili');
+        $preset = LetterTemplatePresets::get('tidak_mampu');
         $service = Service::create([
-            'title' => 'Surat Keterangan Domisili',
-            'description' => 'Domisili',
+            'title' => 'Rekomendasi Keterangan Tidak Mampu',
+            'description' => 'SKTM',
             'letter_code' => $preset['letter_code'],
             'letter_title' => $preset['letter_title'],
             'letter_template' => $preset['letter_template'],

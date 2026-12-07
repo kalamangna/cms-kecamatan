@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 class ServiceStandardizationService
 {
     /**
-     * Menyeragamkan katalog 10 layanan standar inti desa secara idempotent tanpa menghapus layanan kustom atau riwayat permohonan.
+     * Menyeragamkan katalog 12 layanan standar PATEN kecamatan secara idempotent tanpa menghapus layanan kustom atau riwayat permohonan.
      *
      * @return array{updated: int, created: int, preserved_custom: int}
      */

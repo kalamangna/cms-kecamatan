@@ -36,7 +36,7 @@ class InitKecamatanCommandTest extends TestCase
         $this->assertSame('Sinjai Utara', Setting::where('key', 'district_name')->value('value'));
         $this->assertSame('#6366f1', Setting::where('key', 'primary_color')->value('value'));
         $this->assertSame(2, Category::count());
-        $this->assertSame(16, Service::count());
+        $this->assertSame(12, Service::count());
 
         $tenantContext->set($sinjaiTengah);
         $this->assertNull(Setting::where('key', 'village_name')->value('value'));
@@ -54,7 +54,7 @@ class InitKecamatanCommandTest extends TestCase
         $this->artisan('kecamatan:init', ['--all' => true])
             ->assertSuccessful();
 
-        $this->assertSame(9 * 16, Service::withoutGlobalScope('kecamatan')->whereNotNull('kecamatan_id')->count());
+        $this->assertSame(9 * 12, Service::withoutGlobalScope('kecamatan')->whereNotNull('kecamatan_id')->count());
         $this->assertSame(9 * 2, Category::withoutGlobalScope('kecamatan')->whereNotNull('kecamatan_id')->count());
     }
 }
