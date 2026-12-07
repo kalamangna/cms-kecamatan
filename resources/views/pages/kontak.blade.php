@@ -179,9 +179,15 @@
             <div class="lg:sticky lg:top-24 self-start">
                 <div class="rounded-3xl overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 h-[340px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100vh-8rem))] relative bg-slate-100 dark:bg-slate-800">
                     @if(!empty($site_settings['village_name']))
+                    @php
+                        $mapKecamatan = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
+                        $mapKabupaten = trim((string) preg_replace('/^(?:Kabupaten|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? 'Sinjai'))));
+                        $mapQuery = 'Kecamatan ' . $mapKecamatan . ', Kabupaten ' . $mapKabupaten;
+                    @endphp
                     <iframe
+                        title="Peta Lokasi Kecamatan {{ $mapKecamatan }}"
                         class="w-full h-full absolute inset-0 z-0 border-0 transition-all duration-500 dark:invert dark:hue-rotate-180 dark:opacity-90"
-                        src="https://maps.google.com/maps?q=Kecamatan+{{ urlencode($site_settings['village_name']) }}+Kecamatan+{{ urlencode($site_settings['district_name'] ?? '') }}+Kabupaten+{{ urlencode($site_settings['regency_name'] ?? '') }}&z=12&output=embed"
+                        src="https://maps.google.com/maps?q={{ urlencode($mapQuery) }}&z=13&output=embed"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"

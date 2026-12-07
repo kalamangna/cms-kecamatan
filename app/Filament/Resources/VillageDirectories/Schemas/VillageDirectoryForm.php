@@ -21,7 +21,7 @@ class VillageDirectoryForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Wilayah')
-                                    ->placeholder('Contoh: Bongki')
+                                    ->placeholder('Bongki')
                                     ->required()
                                     ->maxLength(255),
                                 Select::make('type')
@@ -34,7 +34,7 @@ class VillageDirectoryForm
                                     ->required(),
                                 TextInput::make('head_name')
                                     ->label('Kepala Desa atau Lurah')
-                                    ->placeholder('Nama lengkap pejabat wilayah')
+                                    ->placeholder('Andi Ahmad, S.Sos')
                                     ->maxLength(255)
                                     ->nullable(),
                                 TextInput::make('website_url')

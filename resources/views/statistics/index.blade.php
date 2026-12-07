@@ -42,7 +42,7 @@
                 <x-empty-state
                     icon="fa-solid fa-users-slash"
                     title="Data Kependudukan Belum Tersedia"
-                    description="Impor data warga via panel admin untuk mengaktifkan statistik."
+                    description="Tambahkan data statistik atau wilayah binaan melalui panel admin untuk mengaktifkan statistik."
                 />
             </div>
         @else
@@ -65,7 +65,7 @@
                         <i class="fa-solid fa-chart-line text-primary-600 text-xs"></i> Pertumbuhan YoY
                     </span>
                     <div>
-                        @if(!is_null($summaryCards['yoy_growth']))
+                        @if(!is_null($summaryCards['yoy_growth'] ?? null))
                             @php $yoy = $summaryCards['yoy_growth']; @endphp
                             <span class="text-2xl sm:text-3xl font-black tracking-tight block leading-none break-words {{ $yoy >= 0 ? 'text-primary-700' : 'text-rose-600' }}">
                                 {{ $yoy >= 0 ? '+' : '' }}{{ number_format($yoy, 2, ',', '.') }}%
@@ -1066,7 +1066,7 @@ function generateExportFilename(categoryName, villageName, ext) {
     
     let filename = 'statistik_' + cName;
     if (vName) {
-        filename = 'desa_' + vName + '_' + filename;
+        filename = 'kecamatan_' + vName + '_' + filename;
     }
     filename += '_' + year + '.' + ext;
     return filename;

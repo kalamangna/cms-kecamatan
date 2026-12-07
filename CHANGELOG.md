@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-07
+
+### Diperbaiki
+- **Halaman Statistik Kecamatan (`StatisticService`, `statistics/index.blade.php`)**: Menambahkan key `yoy_growth` pada `StatisticService::buildSummaryCards()` serta pengecekan null aman untuk mengatasi error `500` (`Undefined array key "yoy_growth"`), sekaligus merapikan teks empty state dan prefix berkas ekspor `kecamatan_`.
+- **Tampilan Wilayah Binaan di Beranda (`home.blade.php`)**: Menyelaraskan section `#wilayah-binaan` sebagai section mandiri dengan gaya heading, kartu, dan tombol yang konsisten dengan section lain di beranda.
+- **Embed Google Maps Kontak (`pages/kontak.blade.php`)**: Menghapus duplikasi nama kecamatan pada query embed Google Maps serta menambahkan atribut `title` pada iframe.
+- **Pengaturan, Profil Admin, & Format Nomor Surat (`ManageSettings`, `ManageProfile`, `LetterNumberService`, `VillageDirectoryForm`)**: Menghapus tab `Identitas Kecamatan` yang redundan, menambahkan placeholder `Isi Sambutan Camat`, memperbarui label `Profil Kecamatan`, memperbaiki dukungan token `{kode_kecamatan}` dan `DEFAULT_FORMAT` pada `LetterNumberService`, serta merapikan placeholder `VillageDirectoryForm`.
+
 ## [1.0.5] - 2026-12-07
 
 ### Diubah

@@ -464,10 +464,10 @@
                                 ! $hasDesa && $hasKelurahan => 'kelurahan',
                                 default => 'desa dan kelurahan',
                             };
-                            $wilayahDirectoryHeading = match (true) {
-                                $hasDesa && ! $hasKelurahan => 'Daftar Desa Binaan',
-                                ! $hasDesa && $hasKelurahan => 'Daftar Kelurahan Binaan',
-                                default => 'Daftar Desa dan Kelurahan Binaan',
+                            $wilayahHighlight = match (true) {
+                                $hasDesa && ! $hasKelurahan => 'Desa Binaan',
+                                ! $hasDesa && $hasKelurahan => 'Kelurahan Binaan',
+                                default => 'Desa dan Kelurahan Binaan',
                             };
                         @endphp
                         <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium" id="chartCardSubtitle">Sebaran {{ $wilayahNoun }} di wilayah kecamatan</p>
@@ -491,86 +491,98 @@
                 </div>
             </div>
         </div>
-
-        {{-- Daftar Desa / Kelurahan Binaan di Beranda --}}
-        @if(($villageDirectories ?? collect())->isNotEmpty())
-            <div id="wilayah-binaan" class="mt-12 scroll-mt-24" x-data="{ filterType: 'all' }">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <h3 class="font-heading font-black tracking-tight text-2xl sm:text-3xl text-slate-900 dark:text-slate-100">{{ $wilayahDirectoryHeading }}</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium">Direktori resmi {{ $wilayahNoun }} beserta tautan portal layanan masing-masing wilayah.</p>
-                    </div>
-                    @if($hasDesa && $hasKelurahan)
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" @click="filterType = 'all'"
-                                :class="filterType === 'all' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
-                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
-                                Semua
-                            </button>
-                            <button type="button" @click="filterType = 'desa'"
-                                :class="filterType === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
-                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
-                                Desa
-                            </button>
-                            <button type="button" @click="filterType = 'kelurahan'"
-                                :class="filterType === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
-                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
-                                Kelurahan
-                            </button>
-                        </div>
-                    @endif
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($villageDirectories as $village)
-                        <div x-show="filterType === 'all' || filterType === '{{ $village->type }}'"
-                            class="bg-white/90 dark:bg-slate-900/90 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-lg shadow-slate-200/40 dark:shadow-slate-950/40 flex flex-col justify-between gap-4">
-                            <div>
-                                <div class="flex items-start justify-between gap-3 mb-3">
-                                    <h4 class="text-lg font-heading font-black text-slate-900 dark:text-slate-100">
-                                        {{ ucfirst($village->type) }} {{ $village->name }}
-                                    </h4>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 {{ $village->type === 'kelurahan' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' }}">
-                                        {{ ucfirst($village->type) }}
-                                    </span>
-                                </div>
-                                <dl class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
-                                    @if(filled($village->head_name))
-                                        <div class="flex justify-between gap-2">
-                                            <dt class="text-slate-500 dark:text-slate-400">{{ $village->type === 'kelurahan' ? 'Lurah' : 'Kepala Desa' }}</dt>
-                                            <dd class="font-semibold text-slate-900 dark:text-slate-100 text-right">{{ $village->head_name }}</dd>
-                                        </div>
-                                    @endif
-                                    @if(! is_null($village->population_count))
-                                        <div class="flex justify-between gap-2">
-                                            <dt class="text-slate-500 dark:text-slate-400">Penduduk</dt>
-                                            <dd class="font-semibold text-slate-900 dark:text-slate-100">{{ number_format($village->population_count, 0, ',', '.') }} Jiwa</dd>
-                                        </div>
-                                    @endif
-                                    @if(! is_null($village->area_sq_km))
-                                        <div class="flex justify-between gap-2">
-                                            <dt class="text-slate-500 dark:text-slate-400">Luas Wilayah</dt>
-                                            <dd class="font-semibold text-slate-900 dark:text-slate-100">{{ number_format((float) $village->area_sq_km, 2, ',', '.') }} Km²</dd>
-                                        </div>
-                                    @endif
-                                </dl>
-                            </div>
-                            @if(filled($village->website_url))
-                                <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer"
-                                    class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition">
-                                    Kunjungi Portal <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                                </a>
-                            @endif
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @endif
     </div>
 </div>
 
+{{-- 4B. DAFTAR WILAYAH BINAAN --}}
+@if(($villageDirectories ?? collect())->isNotEmpty())
+<div id="wilayah-binaan" class="bg-white dark:bg-slate-950 py-16 md:py-20 lg:py-28 scroll-mt-20" x-data="{ filterType: 'all' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 lg:mb-16 gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="h-px w-8 bg-primary-600"></div>
+                    <span class="text-primary-700 dark:text-primary-400 font-black text-xs uppercase tracking-widest">Wilayah Administratif</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">Daftar <span class="text-primary-700 dark:text-primary-400">{{ $wilayahHighlight }}</span></h2>
+            </div>
+            @if($hasDesa && $hasKelurahan)
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" @click="filterType = 'all'"
+                        :class="filterType === 'all' ? 'bg-primary-600 text-white border-primary-600 shadow-lg shadow-primary-600/20' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                        class="inline-flex items-center h-10 px-4 rounded-2xl border text-sm font-bold transition-all duration-200 cursor-pointer">
+                        Semua
+                    </button>
+                    <button type="button" @click="filterType = 'desa'"
+                        :class="filterType === 'desa' ? 'bg-primary-600 text-white border-primary-600 shadow-lg shadow-primary-600/20' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                        class="inline-flex items-center h-10 px-4 rounded-2xl border text-sm font-bold transition-all duration-200 cursor-pointer">
+                        Desa
+                    </button>
+                    <button type="button" @click="filterType = 'kelurahan'"
+                        :class="filterType === 'kelurahan' ? 'bg-primary-600 text-white border-primary-600 shadow-lg shadow-primary-600/20' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                        class="inline-flex items-center h-10 px-4 rounded-2xl border text-sm font-bold transition-all duration-200 cursor-pointer">
+                        Kelurahan
+                    </button>
+                </div>
+            @endif
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+            @foreach($villageDirectories as $village)
+                <div x-show="filterType === 'all' || filterType === '{{ $village->type }}'"
+                    class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 xl:p-7 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:border-primary-200 dark:hover:border-primary-900/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-building-flag text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-primary-700 dark:text-primary-400">{{ ucfirst($village->type) }}</p>
+                                    <h3 class="text-lg xl:text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 truncate">
+                                        {{ $village->name }}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <dl class="space-y-2 text-sm text-slate-600 dark:text-slate-300 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            @if(filled($village->head_name))
+                                <div class="flex justify-between gap-3">
+                                    <dt class="text-slate-500 dark:text-slate-400 font-medium">{{ $village->type === 'kelurahan' ? 'Lurah' : 'Kepala Desa' }}</dt>
+                                    <dd class="font-bold text-slate-900 dark:text-slate-100 text-right">{{ $village->head_name }}</dd>
+                                </div>
+                            @endif
+                            @if(! is_null($village->population_count))
+                                <div class="flex justify-between gap-3">
+                                    <dt class="text-slate-500 dark:text-slate-400 font-medium">Penduduk</dt>
+                                    <dd class="font-bold text-slate-900 dark:text-slate-100">{{ number_format($village->population_count, 0, ',', '.') }} Jiwa</dd>
+                                </div>
+                            @endif
+                            @if(! is_null($village->area_sq_km))
+                                <div class="flex justify-between gap-3">
+                                    <dt class="text-slate-500 dark:text-slate-400 font-medium">Luas Wilayah</dt>
+                                    <dd class="font-bold text-slate-900 dark:text-slate-100">{{ number_format((float) $village->area_sq_km, 2, ',', '.') }} Km²</dd>
+                                </div>
+                            @endif
+                        </dl>
+                    </div>
+
+                    @if(filled($village->website_url))
+                        <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200">
+                            Kunjungi Portal <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+@endif
+
 {{-- 5. BERITA & PENGUMUMAN --}}
-<div class="bg-white dark:bg-slate-950 py-16 md:py-20 lg:py-28">
+<div class="bg-slate-50 dark:bg-slate-900 py-16 md:py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 lg:mb-16 gap-6">
             <div>

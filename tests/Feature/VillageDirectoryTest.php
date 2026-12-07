@@ -36,9 +36,9 @@ class VillageDirectoryTest extends TestCase
 
         $this->get('http://'.$sinjaiUtara->domain.'/')
             ->assertOk()
-            ->assertSee('Kelurahan Bongki')
-            ->assertSee('Kelurahan Biringere')
-            ->assertDontSee('Desa Arabika');
+            ->assertSee('Bongki')
+            ->assertSee('Biringere')
+            ->assertDontSee('Arabika');
 
         $this->get('http://'.$sinjaiUtara->domain.'/wilayah')
             ->assertRedirect('/#wilayah-binaan');

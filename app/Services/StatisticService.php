@@ -139,6 +139,7 @@ class StatisticService
             'total_desa' => $villageDirectories->where('type', 'desa')->count(),
             'total_kelurahan' => $villageDirectories->where('type', 'kelurahan')->count(),
             'total_penduduk' => $totalPenduduk,
+            'yoy_growth' => null,
             'latest_year' => $currentYear,
             'top_wilayah' => $topWilayah?->name ?? '-',
             'top_wilayah_count' => (int) ($topWilayah?->population_count ?? 0),

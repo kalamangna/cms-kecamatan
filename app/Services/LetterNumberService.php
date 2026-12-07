@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class LetterNumberService
 {
-    public const DEFAULT_FORMAT = '{kode_klasifikasi}/{nomor_urut}/{kode_kelurahan}/{tahun}';
+    public const DEFAULT_FORMAT = '{kode_klasifikasi}/{nomor_urut}/{kode_kecamatan}/{tahun}';
 
     /**
      * Menghasilkan nomor surat berikutnya secara atomik per tahun.
@@ -55,14 +55,15 @@ class LetterNumberService
     private function formatNumber(Service $service, int $sequenceNumber, Carbon $date): string
     {
         $format = Setting::where('key', 'tte_letter_number_format')->value('value') ?: self::DEFAULT_FORMAT;
-        $kelurahanCode = Setting::where('key', 'tte_village_code')->value('value') ?: 'KEL';
+        $kecamatanCode = Setting::where('key', 'tte_village_code')->value('value') ?: 'KEC';
         $classificationCode = $service->letter_code ?: '400.12.2';
 
         $replacements = [
             '{kode_klasifikasi}' => trim($classificationCode),
             '{nomor_urut}' => str_pad((string) $sequenceNumber, 3, '0', STR_PAD_LEFT),
-            '{kode_kelurahan}' => trim($kelurahanCode),
-            '{kode_desa}' => trim($kelurahanCode),
+            '{kode_kecamatan}' => trim($kecamatanCode),
+            '{kode_kelurahan}' => trim($kecamatanCode),
+            '{kode_desa}' => trim($kecamatanCode),
             '{bulan_romawi}' => $this->romanMonth((int) $date->month),
             '{tahun}' => (string) $date->year,
         ];
