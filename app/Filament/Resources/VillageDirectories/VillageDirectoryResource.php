@@ -25,7 +25,7 @@ class VillageDirectoryResource extends Resource
 
     public static function getModelLabel(): string
     {
-        return 'Desa dan Kelurahan Binaan';
+        return 'Desa / Kelurahan Binaan';
     }
 
     public static function getPluralModelLabel(): string
