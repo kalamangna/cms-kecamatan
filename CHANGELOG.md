@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.14] - 2026-12-08
+
+### Diperbaiki
+- **Badge Jabatan & Edge Case Normalisasi SIMPEG (`officials/index.blade.php`, `SimpegService`)**: Memperbaiki badge jabatan panjang agar rapi multi-baris (`rounded-xl`, `leading-snug`, `break-words`), menangani `Hj.` menempel, typo `Masayarakat`, gelar ganda bertitik/spasi tanpa koma, serta menambahkan `M.Adm.KP.` dan `AP.`.
+
 ## [1.0.13] - 2026-12-08
 
 ### Diperbaiki
