@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.15] - 2026-12-08
+
+### Diperbaiki
+- **Penyeragaman Picker Tanggal, Status Tayang, & Pengurutan Berita (`AppServiceProvider`, `DocumentForm`, `ServiceRequestForm`, `ListServiceRequests`, `PostsTable`, `AnnouncementsTable`, `HomeController`, `PostController`, `AnnouncementController`)**: Menyeragamkan seluruh komponen `DatePicker` dan `DateTimePicker` ke picker bawaan browser (`seconds(false)` pada `DateTimePicker`), menambahkan kolom badge status tayang (`Tayang`, `Terjadwal`, `Draft`) pada tabel berita dan pengumuman, serta mengurutkan penayangan publik berdasarkan `published_at`.
+
 ## [1.0.14] - 2026-12-08
 
 ### Diperbaiki
