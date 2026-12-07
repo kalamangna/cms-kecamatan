@@ -96,7 +96,13 @@
                     </span>
                     <div>
                         <span class="text-base sm:text-xl font-black tracking-tight block leading-snug break-words">{{ number_format($summaryCards['total_wilayah'] ?? 0, 0, ',', '.') }} Wilayah</span>
-                        <span class="text-slate-400 text-[10px] font-semibold mt-2 block">{{ $summaryCards['total_desa'] ?? 0 }} Desa, {{ $summaryCards['total_kelurahan'] ?? 0 }} Kelurahan</span>
+                        @php
+                            $statsBreakdown = collect([
+                                ($summaryCards['total_desa'] ?? 0) > 0 ? ($summaryCards['total_desa'] . ' Desa') : null,
+                                ($summaryCards['total_kelurahan'] ?? 0) > 0 ? ($summaryCards['total_kelurahan'] . ' Kelurahan') : null,
+                            ])->filter()->implode(', ');
+                        @endphp
+                        <span class="text-slate-400 text-[10px] font-semibold mt-2 block">{{ $statsBreakdown !== '' ? $statsBreakdown : 'Belum ada data' }}</span>
                     </div>
                 </div>
             </div>

@@ -13,7 +13,7 @@ class VillageDirectoryController extends Controller
     {
         $cacheKey = app(TenantContext::class)->cacheKey('village_directories_list');
 
-        $villages = Cache::remember($cacheKey, 1800, function () {
+        $allVillages = Cache::remember($cacheKey, 1800, function () {
             return VillageDirectory::query()
                 ->where('is_active', true)
                 ->orderBy('order')
@@ -21,13 +21,13 @@ class VillageDirectoryController extends Controller
                 ->get();
         });
 
-        $type = $request->query('jenis');
-        if (in_array($type, ['desa', 'kelurahan'], true)) {
-            $villages = $villages->where('type', $type)->values();
-        }
+        $totalDesa = $allVillages->where('type', 'desa')->count();
+        $totalKelurahan = $allVillages->where('type', 'kelurahan')->count();
 
-        $totalDesa = $villages->where('type', 'desa')->count();
-        $totalKelurahan = $villages->where('type', 'kelurahan')->count();
+        $type = $request->query('jenis');
+        $villages = in_array($type, ['desa', 'kelurahan'], true)
+            ? $allVillages->where('type', $type)->values()
+            : $allVillages;
 
         return view('villages.index', compact('villages', 'type', 'totalDesa', 'totalKelurahan'));
     }

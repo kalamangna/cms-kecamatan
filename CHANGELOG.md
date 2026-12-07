@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-07
+
+### Diubah
+- **Direktori Wilayah Binaan di Beranda (`home.blade.php`, `layouts/app.blade.php`, `pages/profil.blade.php`, `routes/web.php`)**: Memindahkan tampilan daftar desa dan kelurahan binaan langsung ke beranda (`#wilayah-binaan`), menghapus tautan menu `/wilayah` dan bagian duplikat di `/profil`, serta mengarahkan `/wilayah` ke `/#wilayah-binaan`.
+- **Penyesuaian Wilayah Nol pada Kecamatan (`home.blade.php`, `pages/profil.blade.php`, `statistics/index.blade.php`, `VillageDirectoryController`)**: Menyembunyikan kartu statistik, item grafik, dan tombol filter untuk jenis wilayah yang berjumlah `0` (seperti kecamatan tanpa desa atau tanpa kelurahan).
+
 ## [1.0.4] - 2026-12-07
 
 ### Diperbaiki

@@ -104,7 +104,7 @@
             <h2 class="text-3xl md:text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Karakteristik Wilayah</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {{-- Luas Wilayah --}}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
@@ -132,7 +132,13 @@
                 </div>
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Wilayah Binaan</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalWilayah ?? 0, 0, ',', '.') }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-xs mt-1">{{ number_format($totalDesa ?? 0, 0, ',', '.') }} Desa, {{ number_format($totalKelurahan ?? 0, 0, ',', '.') }} Kelurahan</p>
+                @php
+                    $wilayahBreakdown = collect([
+                        ($totalDesa ?? 0) > 0 ? number_format($totalDesa, 0, ',', '.') . ' Desa' : null,
+                        ($totalKelurahan ?? 0) > 0 ? number_format($totalKelurahan, 0, ',', '.') . ' Kelurahan' : null,
+                    ])->filter()->implode(', ');
+                @endphp
+                <p class="text-slate-400 dark:text-slate-500 font-bold text-xs mt-1">{{ $wilayahBreakdown !== '' ? $wilayahBreakdown : 'Belum ada data' }}</p>
             </div>
 
             {{-- Topografi --}}
@@ -144,55 +150,6 @@
                 <p class="text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2.5 line-clamp-2" title="{{ $site_settings['village_topography'] ?? '—' }}">{{ $site_settings['village_topography'] ?? '—' }}</p>
                 <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">Wilayah</p>
             </div>
-        </div>
-
-        {{-- Daftar Desa dan Kelurahan Binaan --}}
-        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
-            <div class="mb-8 text-center">
-                <h3 class="text-2xl md:text-3xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2">Daftar Desa dan Kelurahan Binaan</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Direktori wilayah administratif desa dan kelurahan di lingkungan kecamatan.</p>
-            </div>
-
-            @if(($villageDirectories ?? collect())->isNotEmpty())
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($villageDirectories as $village)
-                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between gap-4">
-                            <div>
-                                <div class="flex items-start justify-between gap-3 mb-4">
-                                    <div>
-                                        <p class="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400">{{ ucfirst($village->type) }}</p>
-                                        <h4 class="text-xl font-heading font-black text-slate-900 dark:text-slate-100">{{ $village->name }}</h4>
-                                    </div>
-                                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full shrink-0">
-                                        {{ ucfirst($village->type) }}
-                                    </span>
-                                </div>
-
-                                @if(filled($village->head_name))
-                                    <div class="space-y-1 text-sm">
-                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{{ $village->type === 'kelurahan' ? 'Lurah' : 'Kepala Desa' }}</p>
-                                        <p class="font-bold text-slate-800 dark:text-slate-100">{{ $village->head_name }}</p>
-                                    </div>
-                                @endif
-                            </div>
-
-                            @if(filled($village->website_url))
-                                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-                                    <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-primary-700 dark:text-primary-400 hover:underline">
-                                        Kunjungi Portal Wilayah <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    </a>
-                                </div>
-                            @endif
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <x-empty-state
-                    icon="fa-solid fa-map-pin"
-                    title="Belum ada data wilayah binaan"
-                    description="Data desa dan kelurahan binaan belum ditambahkan oleh pengelola."
-                />
-            @endif
         </div>
 
     </div>

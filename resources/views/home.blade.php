@@ -241,8 +241,17 @@
 </div>
 
 {{-- 2. STAT CARDS --}}
+@php
+    $hasDesa = ($totalDesa ?? 0) > 0;
+    $hasKelurahan = ($totalKelurahan ?? 0) > 0;
+    $statGridCols = match (2 + ($hasDesa ? 1 : 0) + ($hasKelurahan ? 1 : 0)) {
+        2 => 'lg:grid-cols-2',
+        3 => 'lg:grid-cols-3',
+        default => 'lg:grid-cols-4',
+    };
+@endphp
 <div class="relative z-20 mt-10 lg:-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 {{ $statGridCols }} gap-4 xl:gap-6">
 
         {{-- Penduduk --}}
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
@@ -256,29 +265,33 @@
             </div>
         </div>
 
-        {{-- Desa Binaan --}}
-        <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
-            <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                <i class="fa-solid fa-house-chimney text-lg xl:text-xl"></i>
+        @if($hasDesa)
+            {{-- Desa Binaan --}}
+            <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
+                <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
+                    <i class="fa-solid fa-house-chimney text-lg xl:text-xl"></i>
+                </div>
+                <div class="min-w-0 w-full">
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Desa Binaan</p>
+                    <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalDesa ?? 0, 0, ',', '.') }}</p>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Pemerintahan Desa</p>
+                </div>
             </div>
-            <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Desa Binaan</p>
-                <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalDesa ?? 0, 0, ',', '.') }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Pemerintahan Desa</p>
-            </div>
-        </div>
+        @endif
 
-        {{-- Kelurahan Binaan --}}
-        <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
-            <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                <i class="fa-solid fa-map-location-dot text-lg xl:text-xl"></i>
+        @if($hasKelurahan)
+            {{-- Kelurahan Binaan --}}
+            <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
+                <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
+                    <i class="fa-solid fa-map-location-dot text-lg xl:text-xl"></i>
+                </div>
+                <div class="min-w-0 w-full">
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Kelurahan</p>
+                    <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalKelurahan ?? 0, 0, ',', '.') }}</p>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Total {{ number_format($totalWilayah ?? 0, 0, ',', '.') }} Wilayah</p>
+                </div>
             </div>
-            <div class="min-w-0 w-full">
-                <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Kelurahan</p>
-                <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalKelurahan ?? 0, 0, ',', '.') }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Total {{ number_format($totalWilayah ?? 0, 0, ',', '.') }} Wilayah</p>
-            </div>
-        </div>
+        @endif
 
         {{-- Luas Wilayah --}}
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
@@ -445,7 +458,19 @@
                 <div class="p-5 sm:p-8 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h3 class="font-heading font-black tracking-tight text-xl sm:text-2xl text-slate-900 dark:text-slate-100" id="chartCardTitle">Komposisi Wilayah Binaan</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium" id="chartCardSubtitle">Sebaran desa dan kelurahan di wilayah kecamatan</p>
+                        @php
+                            $wilayahNoun = match (true) {
+                                $hasDesa && ! $hasKelurahan => 'desa',
+                                ! $hasDesa && $hasKelurahan => 'kelurahan',
+                                default => 'desa dan kelurahan',
+                            };
+                            $wilayahDirectoryHeading = match (true) {
+                                $hasDesa && ! $hasKelurahan => 'Daftar Desa Binaan',
+                                ! $hasDesa && $hasKelurahan => 'Daftar Kelurahan Binaan',
+                                default => 'Daftar Desa dan Kelurahan Binaan',
+                            };
+                        @endphp
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium" id="chartCardSubtitle">Sebaran {{ $wilayahNoun }} di wilayah kecamatan</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/40 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-900/50 shadow-xs">{{ date('Y') }}</span>
@@ -463,12 +488,84 @@
                             />
                         </div>
                     </div>
-                    <a href="/wilayah" class="mt-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 cursor-pointer">
-                        <i class="fa-solid fa-building-flag text-xs"></i> Lihat Wilayah Binaan
-                    </a>
                 </div>
             </div>
         </div>
+
+        {{-- Daftar Desa / Kelurahan Binaan di Beranda --}}
+        @if(($villageDirectories ?? collect())->isNotEmpty())
+            <div id="wilayah-binaan" class="mt-12 scroll-mt-24" x-data="{ filterType: 'all' }">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-heading font-black tracking-tight text-2xl sm:text-3xl text-slate-900 dark:text-slate-100">{{ $wilayahDirectoryHeading }}</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium">Direktori resmi {{ $wilayahNoun }} beserta tautan portal layanan masing-masing wilayah.</p>
+                    </div>
+                    @if($hasDesa && $hasKelurahan)
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" @click="filterType = 'all'"
+                                :class="filterType === 'all' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
+                                Semua
+                            </button>
+                            <button type="button" @click="filterType = 'desa'"
+                                :class="filterType === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
+                                Desa
+                            </button>
+                            <button type="button" @click="filterType = 'kelurahan'"
+                                :class="filterType === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'"
+                                class="inline-flex items-center h-10 px-4 rounded-xl text-sm font-semibold transition">
+                                Kelurahan
+                            </button>
+                        </div>
+                    @endif
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach($villageDirectories as $village)
+                        <div x-show="filterType === 'all' || filterType === '{{ $village->type }}'"
+                            class="bg-white/90 dark:bg-slate-900/90 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-lg shadow-slate-200/40 dark:shadow-slate-950/40 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <h4 class="text-lg font-heading font-black text-slate-900 dark:text-slate-100">
+                                        {{ ucfirst($village->type) }} {{ $village->name }}
+                                    </h4>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 {{ $village->type === 'kelurahan' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' }}">
+                                        {{ ucfirst($village->type) }}
+                                    </span>
+                                </div>
+                                <dl class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                                    @if(filled($village->head_name))
+                                        <div class="flex justify-between gap-2">
+                                            <dt class="text-slate-500 dark:text-slate-400">{{ $village->type === 'kelurahan' ? 'Lurah' : 'Kepala Desa' }}</dt>
+                                            <dd class="font-semibold text-slate-900 dark:text-slate-100 text-right">{{ $village->head_name }}</dd>
+                                        </div>
+                                    @endif
+                                    @if(! is_null($village->population_count))
+                                        <div class="flex justify-between gap-2">
+                                            <dt class="text-slate-500 dark:text-slate-400">Penduduk</dt>
+                                            <dd class="font-semibold text-slate-900 dark:text-slate-100">{{ number_format($village->population_count, 0, ',', '.') }} Jiwa</dd>
+                                        </div>
+                                    @endif
+                                    @if(! is_null($village->area_sq_km))
+                                        <div class="flex justify-between gap-2">
+                                            <dt class="text-slate-500 dark:text-slate-400">Luas Wilayah</dt>
+                                            <dd class="font-semibold text-slate-900 dark:text-slate-100">{{ number_format((float) $village->area_sq_km, 2, ',', '.') }} Km²</dd>
+                                        </div>
+                                    @endif
+                                </dl>
+                            </div>
+                            @if(filled($village->website_url))
+                                <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition">
+                                    Kunjungi Portal <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </div>
 
@@ -825,8 +922,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Data komposisi wilayah binaan dari server
     const genderData = [
-        { label: 'Desa Binaan', value: {{ (int)($totalDesa ?? 0) }} },
-        { label: 'Kelurahan', value: {{ (int)($totalKelurahan ?? 0) }} }
+        @if(($totalDesa ?? 0) > 0)
+            { label: 'Desa Binaan', value: {{ (int)($totalDesa ?? 0) }} },
+        @endif
+        @if(($totalKelurahan ?? 0) > 0)
+            { label: 'Kelurahan', value: {{ (int)($totalKelurahan ?? 0) }} },
+        @endif
     ];
 
     const jobData = [];
@@ -892,7 +993,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (type === 'gender') {
             if (titleEl) titleEl.innerText = 'Komposisi Wilayah Binaan';
-            if (subtitleEl) subtitleEl.innerText = 'Sebaran desa dan kelurahan di wilayah kecamatan';
+            if (subtitleEl) subtitleEl.innerText = 'Sebaran {{ $wilayahNoun }} di wilayah kecamatan';
 
             series = genderData.map(d => d.value);
             labels = genderData.map(d => d.label);

@@ -30,18 +30,17 @@ class VillageDirectoryTest extends TestCase
         $this->assertSame(80, $total);
     }
 
-    public function test_wilayah_page_displays_only_active_tenant_villages_and_supports_type_filter(): void
+    public function test_home_page_displays_only_active_tenant_villages(): void
     {
         $sinjaiUtara = Kecamatan::where('slug', 'sinjai-utara')->firstOrFail();
 
-        $this->get('http://'.$sinjaiUtara->domain.'/wilayah')
+        $this->get('http://'.$sinjaiUtara->domain.'/')
             ->assertOk()
             ->assertSee('Kelurahan Bongki')
             ->assertSee('Kelurahan Biringere')
             ->assertDontSee('Desa Arabika');
 
-        $this->get('http://'.$sinjaiUtara->domain.'/wilayah?jenis=kelurahan')
-            ->assertOk()
-            ->assertSee('Kelurahan Bongki');
+        $this->get('http://'.$sinjaiUtara->domain.'/wilayah')
+            ->assertRedirect('/#wilayah-binaan');
     }
 }

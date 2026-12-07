@@ -19,7 +19,6 @@ use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StatisticController;
-use App\Http\Controllers\VillageDirectoryController;
 use App\Services\TenantContext;
 use Filament\Http\Middleware\Authenticate as FilamentAuthenticate;
 use Illuminate\Support\Facades\Cache;
@@ -36,7 +35,7 @@ Route::get('/robots.txt', [SitemapController::class, 'robots']);
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/profil', [PageController::class, 'profil'])->name('profil');
-Route::get('/wilayah', [VillageDirectoryController::class, 'index'])->name('villages.index');
+Route::redirect('/wilayah', '/#wilayah-binaan')->name('villages.index');
 Route::get('/layanan', [PageController::class, 'layanan'])->name('layanan');
 Route::post('/layanan/ajukan', [ServiceRequestController::class, 'store'])
     ->name('service-requests.store')

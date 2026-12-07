@@ -1,6 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Desa dan Kelurahan Binaan')
+@php
+    $cleanKecamatan = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
+    $hasDesa = ($totalDesa ?? 0) > 0;
+    $hasKelurahan = ($totalKelurahan ?? 0) > 0;
+    $directoryTitle = match (true) {
+        $hasDesa && ! $hasKelurahan => 'Daftar Desa Binaan',
+        ! $hasDesa && $hasKelurahan => 'Daftar Kelurahan Binaan',
+        default => 'Daftar Desa dan Kelurahan Binaan',
+    };
+    $directoryNoun = match (true) {
+        $hasDesa && ! $hasKelurahan => 'desa',
+        ! $hasDesa && $hasKelurahan => 'kelurahan',
+        default => 'desa dan kelurahan',
+    };
+@endphp
+
+@section('title', $directoryTitle)
 
 @section('content')
 <div class="bg-slate-50 dark:bg-slate-900/50 py-10 md:py-14">
@@ -10,31 +26,30 @@
                 Wilayah Administratif
             </span>
             <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-                Daftar Desa dan Kelurahan Binaan
+                {{ $directoryTitle }}
             </h1>
-            @php
-                $cleanKecamatan = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
-            @endphp
             <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                Direktori resmi desa dan kelurahan di wilayah {{ $cleanKecamatan !== '' ? 'Kecamatan ' . $cleanKecamatan : 'Kecamatan' }} beserta tautan portal layanan masing-masing wilayah.
+                Direktori resmi {{ $directoryNoun }} di wilayah {{ $cleanKecamatan !== '' ? 'Kecamatan ' . $cleanKecamatan : 'Kecamatan' }} beserta tautan portal layanan masing-masing wilayah.
             </p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('villages.index') }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
-                    Semua Wilayah
-                </a>
-                <a href="{{ route('villages.index', ['jenis' => 'desa']) }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
-                    Desa
-                </a>
-                <a href="{{ route('villages.index', ['jenis' => 'kelurahan']) }}"
-                   class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
-                    Kelurahan
-                </a>
-            </div>
+            @if($hasDesa && $hasKelurahan)
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="{{ route('villages.index') }}"
+                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                        Semua Wilayah
+                    </a>
+                    <a href="{{ route('villages.index', ['jenis' => 'desa']) }}"
+                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                        Desa
+                    </a>
+                    <a href="{{ route('villages.index', ['jenis' => 'kelurahan']) }}"
+                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                        Kelurahan
+                    </a>
+                </div>
+            @endif
             <div class="text-sm text-slate-600 dark:text-slate-300">
                 Total: <span class="font-semibold text-slate-900 dark:text-white">{{ $villages->count() }}</span> wilayah
             </div>
