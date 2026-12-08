@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.16] - 2026-12-08
+
+### Diperbaiki
+- **Jabatan Kepala Wilayah Dinamis & Akses Sync SIMPEG (`home.blade.php`, `ListOfficials`)**: Menampilkan jabatan kepala kecamatan secara dinamis dari `Official->position` (seperti `Plt. Camat` pada Sinjai Selatan) di hero dan sambutan beranda, serta membatasi tombol `Sinkronkan SIMPEG` hanya untuk `super_admin`.
+
 ## [1.0.15] - 2026-12-08
 
 ### Diperbaiki

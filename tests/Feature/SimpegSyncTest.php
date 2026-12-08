@@ -169,7 +169,7 @@ class SimpegSyncTest extends TestCase
 
         $this->get('http://sinjaitengah.sinjaikab.go.id/aparatur')
             ->assertOk()
-            ->assertSee('ANDI CAMAT, S.STP.')
+            ->assertSee('Andi Camat, S.STP.')
             ->assertDontSee('7307050101750099');
     }
 
