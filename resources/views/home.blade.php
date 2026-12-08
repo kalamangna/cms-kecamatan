@@ -294,7 +294,7 @@
                 <div class="min-w-0 w-full">
                     <p class="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Kelurahan</p>
                     <p class="text-2xl xl:text-3xl font-heading font-black text-slate-900 dark:text-slate-100 leading-none tracking-tight">{{ number_format($totalKelurahan ?? 0, 0, ',', '.') }}</p>
-                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Total {{ number_format($totalWilayah ?? 0, 0, ',', '.') }} Wilayah</p>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Pemerintahan Kelurahan</p>
                 </div>
             </div>
         @endif

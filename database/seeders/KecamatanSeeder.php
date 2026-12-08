@@ -19,7 +19,7 @@ class KecamatanSeeder extends Seeder
             ['name' => 'Sinjai Selatan', 'slug' => 'sinjai-selatan', 'code' => 'SJS', 'domain' => 'sinjaiselatan.sinjaikab.go.id', 'simpeg_unit_id' => '730736'],
             ['name' => 'Sinjai Barat', 'slug' => 'sinjai-barat', 'code' => 'SJB', 'domain' => 'sinjaibarat.sinjaikab.go.id', 'simpeg_unit_id' => '730737'],
             ['name' => 'Sinjai Borong', 'slug' => 'sinjai-borong', 'code' => 'SJR', 'domain' => 'sinjaiborong.sinjaikab.go.id', 'simpeg_unit_id' => '730738'],
-            ['name' => 'Tellu Limpoe', 'slug' => 'tellu-limpoe', 'code' => 'TLP', 'domain' => 'tellulimpoe.sinjaikab.go.id', 'simpeg_unit_id' => '730739'],
+            ['name' => 'Tellulimpoe', 'slug' => 'tellu-limpoe', 'code' => 'TLP', 'domain' => 'tellulimpoe.sinjaikab.go.id', 'simpeg_unit_id' => '730739'],
             ['name' => 'Bulupoddo', 'slug' => 'bulupoddo', 'code' => 'BLP', 'domain' => 'bulupoddo.sinjaikab.go.id', 'simpeg_unit_id' => '730740'],
             ['name' => 'Pulau Sembilan', 'slug' => 'pulau-sembilan', 'code' => 'PLS', 'domain' => 'pulausembilan.sinjaikab.go.id', 'simpeg_unit_id' => '730741'],
         ];

@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.0.17] - 2026-12-08
+
+### Diperbaiki
+- **Subteks Kartu Kelurahan & Penulisan Tellulimpoe (`home.blade.php`, `KecamatanSeeder`)**: Menyamakan subteks kartu metrik Kelurahan di beranda menjadi `Pemerintahan Kelurahan` serta menyeragamkan penulisan `Tellulimpoe` pada seeder kecamatan.
+
 ## [1.0.16] - 2026-12-08
 
 ### Diperbaiki
