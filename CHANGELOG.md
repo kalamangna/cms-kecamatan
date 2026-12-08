@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-09
+
+### Diperbaiki
+- **Penanganan Pesan Error Request Panel Admin (`AdminPanelProvider`)**: Menambahkan notifikasi error khusus per kode status HTTP (`403`, `404`, `413`, `419`, `500`, `503`, serta fallback default) agar pesan kendala saat menyimpan atau memuat data Livewire lebih informatif dan solutif.
+
 ## [1.2.0] - 2026-12-08
 
 ### Diubah
