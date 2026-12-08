@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-08
+
+### Ditambahkan
+- **Pencarian Global, Sinergi Program, & Estimasi Waktu Layanan (`SearchController`, `cari.blade.php`, `home.blade.php`, `layanan.blade.php`, `Service`, `ServiceForm`, `ServicesTable`, migrasi `add_estimated_time_to_services_table`, `GlobalSearchAndComplianceTest`)**: Menambahkan halaman pencarian global `/cari` beserta tautan di navigasi, section `Sinergi Program` di beranda, kolom `estimated_time` pada layanan, penegasan layanan gratis, serta tabel **Waktu Penyelesaian Layanan** di `/layanan`.
+
 ## [1.0.17] - 2026-12-08
 
 ### Diperbaiki
