@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Kecamatan;
+use App\Models\KecamatanPotential;
 use App\Models\Post;
 use App\Models\Service;
 use App\Services\TenantContext;
@@ -91,5 +92,36 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertSee('Waktu Penyelesaian Layanan')
             ->assertSee('30 menit')
             ->assertSee('Gratis');
+    }
+
+    public function test_potensi_page_renders_standardized_categories(): void
+    {
+        $kecamatan = Kecamatan::create([
+            'name' => 'Sinjai Utara',
+            'slug' => 'sinjai-utara',
+            'code' => 'SUT',
+            'domain' => 'sinjaiutara.sinjaikab.go.id',
+            'is_active' => true,
+        ]);
+        app(TenantContext::class)->set($kecamatan);
+
+        KecamatanPotential::create([
+            'title' => 'Tambak Udang Vaname',
+            'category' => 'Perikanan & Kelautan',
+            'description' => 'Budidaya udang vaname pesisir.',
+            'is_active' => true,
+        ]);
+
+        KecamatanPotential::create([
+            'title' => 'Produksi Gula Aren',
+            'category' => 'UMKM & Ekonomi Kreatif',
+            'description' => 'Olahan gula aren khas kecamatan.',
+            'is_active' => true,
+        ]);
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/potensi')
+            ->assertOk()
+            ->assertSee('Perikanan & Kelautan')
+            ->assertSee('UMKM & Ekonomi Kreatif');
     }
 }

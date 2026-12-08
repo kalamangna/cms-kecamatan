@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-08
+
+### Diubah
+- **Standarisasi Kategori Potensi Kecamatan (`KecamatanPotential`, `KecamatanPotentialForm`, `potensi.blade.php`, migrasi `merge_umkm_potential_categories_in_kecamatan_potentials_table`)**: Menggabungkan kategori `UMKM` dan `Industri Kreatif` menjadi `UMKM & Ekonomi Kreatif`, menambahkan kategori `Perikanan & Kelautan`, serta menampilkan tab kategori secara dinamis berdasarkan data yang tersedia.
+- **Penghapusan Kolom Urutan Form (`ServiceForm`, `IndicatorsRelationManager`, `VillageDirectoryForm`)**: Menghapus kolom `sort_order` dan `order` yang tidak diperlukan pada form layanan, indikator statistik, dan direktori desa.
+
+### Diperbaiki
+- **Tautan Lihat Website Multi-Tenant & Aksi Pindah Kelurahan (`AdminPanelProvider`, `OfficialsTable`, `ListOfficials`, `FilamentAccessTest`)**: Menyesuaikan tautan `Lihat Website` pada panel admin agar mengarah ke domain tenant yang sedang aktif, serta merapikan tombol dan modal `Pindahkan ke Kelurahan` maupun `Kelola Pegawai Pindahan`.
+- **Placeholder Formulir Admin (`Login`, `PublicFacilityForm`, `EditServiceRequest`, `IndicatorsRelationManager`, `VillageDirectoryForm`)**: Menambahkan contoh placeholder riil pada form login, fasilitas umum, permohonan layanan, indikator statistik, dan direktori desa.
+
 ## [1.1.1] - 2026-12-08
 
 ### Diperbaiki

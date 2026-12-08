@@ -37,11 +37,6 @@ class IndicatorsRelationManager extends RelationManager
                     ->placeholder('Unit')
                     ->default('Unit')
                     ->maxLength(50),
-                TextInput::make('order')
-                    ->label('Urutan Tampil')
-                    ->numeric()
-                    ->default(0)
-                    ->minValue(0),
                 Toggle::make('is_active')
                     ->label('Status Aktif')
                     ->default(true)
@@ -52,6 +47,7 @@ class IndicatorsRelationManager extends RelationManager
                     ->schema([
                         TextInput::make('year')
                             ->label('Tahun')
+                            ->placeholder((string) date('Y'))
                             ->numeric()
                             ->default((int) date('Y'))
                             ->minValue(2000)
@@ -59,6 +55,7 @@ class IndicatorsRelationManager extends RelationManager
                             ->required(),
                         TextInput::make('value')
                             ->label('Nilai')
+                            ->placeholder('150')
                             ->numeric()
                             ->default(0)
                             ->minValue(0)

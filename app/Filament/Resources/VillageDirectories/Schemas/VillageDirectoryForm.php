@@ -45,20 +45,17 @@ class VillageDirectoryForm
                                     ->nullable(),
                                 TextInput::make('area_sq_km')
                                     ->label('Luas Wilayah dalam Km²')
+                                    ->placeholder('12.50')
                                     ->numeric()
                                     ->step('0.01')
                                     ->minValue(0)
                                     ->nullable(),
                                 TextInput::make('population_count')
                                     ->label('Jumlah Penduduk')
+                                    ->placeholder('2500')
                                     ->numeric()
                                     ->minValue(0)
                                     ->nullable(),
-                                TextInput::make('order')
-                                    ->label('Urutan Tampil')
-                                    ->numeric()
-                                    ->default(0)
-                                    ->minValue(0),
                                 Toggle::make('is_active')
                                     ->label('Status Aktif')
                                     ->default(true),

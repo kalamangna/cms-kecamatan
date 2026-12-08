@@ -78,6 +78,30 @@ class FilamentAccessTest extends TestCase
             ->assertRedirect('/admin/sinjai-tengah');
     }
 
+    public function test_lihat_website_button_points_to_active_tenant_domain(): void
+    {
+        $bulupoddo = Kecamatan::create([
+            'name' => 'Bulupoddo',
+            'slug' => 'bulupoddo',
+            'code' => 'BLP',
+            'domain' => 'bulupoddo.sinjaikab.go.id',
+            'is_active' => true,
+        ]);
+
+        $user = User::factory()->create([
+            'username' => 'superadmin_view_site',
+            'password' => Hash::make('password123'),
+        ]);
+        Role::firstOrCreate(['name' => 'super_admin']);
+        $user->assignRole('super_admin');
+
+        $this->actingAs($user)
+            ->get('http://sinjaitengah.sinjaikab.go.id/admin/'.$bulupoddo->slug)
+            ->assertOk()
+            ->assertSee('href="http://bulupoddo.sinjaikab.go.id/"', false)
+            ->assertSee('Lihat Website');
+    }
+
     public function test_home_page_is_accessible(): void
     {
         $response = $this->get('/');

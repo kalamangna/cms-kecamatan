@@ -69,14 +69,20 @@ class OfficialsTable
                     ->label('Pindahkan ke Kelurahan')
                     ->icon('heroicon-o-arrow-right-circle')
                     ->color('warning')
-                    ->visible(fn (Official $record): bool => filled($record->nip)
-                        && VillageDirectory::where('type', 'kelurahan')
+                    ->visible(function (Official $record): bool {
+                        if ((int) $record->level <= 1 || blank($record->nip)) {
+                            return false;
+                        }
+
+                        return once(fn (): bool => VillageDirectory::where('type', 'kelurahan')
                             ->where('is_active', true)
                             ->whereNotNull('website_url')
-                            ->exists())
+                            ->exists());
+                    })
                     ->form([
                         Select::make('village_directory_id')
                             ->label('Kelurahan Tujuan')
+                            ->placeholder('Pilih Kelurahan')
                             ->options(fn (): array => VillageDirectory::query()
                                 ->where('type', 'kelurahan')
                                 ->where('is_active', true)
@@ -90,6 +96,7 @@ class OfficialsTable
                     ->requiresConfirmation()
                     ->modalHeading('Pindahkan Pegawai ke Kelurahan')
                     ->modalDescription('Data pegawai akan dikirim ke portal kelurahan tujuan dan dikeluarkan dari daftar aparatur kecamatan.')
+                    ->modalSubmitActionLabel('Pindahkan Pegawai')
                     ->action(function (Official $record, array $data, OfficialTransferService $transferService): void {
                         $kelurahan = VillageDirectory::find($data['village_directory_id'] ?? null);
                         if (! $kelurahan) {

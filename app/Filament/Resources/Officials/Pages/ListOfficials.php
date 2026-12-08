@@ -66,6 +66,8 @@ class ListOfficials extends ListRecords
                 ->label('Pegawai Dipindahkan')
                 ->icon('heroicon-o-arrows-right-left')
                 ->color('warning')
+                ->modalHeading('Kelola Pegawai Dipindahkan')
+                ->modalSubmitActionLabel('Simpan Perubahan')
                 ->visible(function (OfficialTransferService $transferService): bool {
                     $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
 
@@ -75,6 +77,7 @@ class ListOfficials extends ListRecords
                 ->form([
                     Select::make('nip')
                         ->label('Pilih Pegawai')
+                        ->placeholder('Pilih Pegawai')
                         ->options(function (OfficialTransferService $transferService): array {
                             $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
                             if (! $tenant instanceof Kecamatan) {
@@ -100,6 +103,7 @@ class ListOfficials extends ListRecords
                         ->required(),
                     Select::make('target_village_directory_id')
                         ->label('Kelurahan Tujuan Baru')
+                        ->placeholder('Pilih Kelurahan Tujuan')
                         ->options(fn (): array => VillageDirectory::query()
                             ->where('type', 'kelurahan')
                             ->where('is_active', true)
