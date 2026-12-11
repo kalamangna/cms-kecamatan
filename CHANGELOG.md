@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-11
+
+### Ditambahkan
+- **Halaman Tanya Jawab, Peta Situs, RSS Feed, dan PPID Pelaksana (`FaqData`, `faq.blade.php`, `peta_situs.blade.php`, `feed.blade.php`, `ppid.blade.php`, `PageController`, `SearchController`, `SitemapController`, `AppServiceProvider`, `layouts/app.blade.php`, `sitemap.blade.php`, `GlobalSearchAndComplianceTest`)**: Menambahkan halaman `/faq` dengan skema `FAQPage` dan integrasi pencarian global `/cari`, halaman `/peta-situs` untuk navigasi pengunjung, endpoint `/feed` berformat RSS 2.0 per tenant, serta halaman `/ppid` untuk klasifikasi informasi publik dan alur permohonan informasi.
+
+### Dihapus
+- **Section Sinergi Program Beranda (`home.blade.php`, `GlobalSearchAndComplianceTest`)**: Menghapus section tautan eksternal `Sinergi Program` dari beranda portal kecamatan.
+
 ## [1.2.1] - 2026-12-09
 
 ### Diperbaiki

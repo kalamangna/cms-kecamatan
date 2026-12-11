@@ -82,9 +82,8 @@ class GlobalSearchAndComplianceTest extends TestCase
 
         $this->get('http://sinjaiutara.sinjaikab.go.id/')
             ->assertOk()
-            ->assertSee('Sinergi')
-            ->assertSee('Pemkab Sinjai')
-            ->assertSee('Cek DPT Online');
+            ->assertDontSee('Integrasi Layanan')
+            ->assertDontSee('Cek DPT Online');
 
         $this->get('http://sinjaiutara.sinjaikab.go.id/layanan')
             ->assertOk()
@@ -123,5 +122,72 @@ class GlobalSearchAndComplianceTest extends TestCase
             ->assertOk()
             ->assertSee('Perikanan & Kelautan')
             ->assertSee('UMKM & Ekonomi Kreatif');
+    }
+
+    public function test_faq_page_renders_with_schema_and_is_searchable(): void
+    {
+        $kecamatan = Kecamatan::firstOrCreate(
+            ['domain' => 'sinjaiutara.sinjaikab.go.id'],
+            [
+                'name' => 'Sinjai Utara',
+                'slug' => 'sinjai-utara',
+                'is_active' => true,
+            ]
+        );
+        app(TenantContext::class)->set($kecamatan);
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/faq')
+            ->assertOk()
+            ->assertSee('Tanya')
+            ->assertSee('FAQPage')
+            ->assertSee('Layanan Administrasi');
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/cari?q=tiket')
+            ->assertOk()
+            ->assertSee('Tanya Jawab')
+            ->assertSee('Bagaimana cara melacak status permohonan layanan yang sudah dikirim?');
+    }
+
+    public function test_peta_situs_and_rss_feed_render_properly(): void
+    {
+        $kecamatan = Kecamatan::firstOrCreate(
+            ['domain' => 'sinjaiutara.sinjaikab.go.id'],
+            [
+                'name' => 'Sinjai Utara',
+                'slug' => 'sinjai-utara',
+                'is_active' => true,
+            ]
+        );
+        app(TenantContext::class)->set($kecamatan);
+
+        $category = Category::create(['name' => 'Berita Kecamatan', 'slug' => 'berita-kecamatan']);
+
+        Post::create([
+            'category_id' => $category->id,
+            'title' => 'Rapat Koordinasi Kecamatan',
+            'slug' => 'rapat-koordinasi-kecamatan',
+            'content' => 'Kegiatan rapat koordinasi tingkat kecamatan.',
+            'published_at' => now()->subHour(),
+        ]);
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/peta-situs')
+            ->assertOk()
+            ->assertSee('Peta')
+            ->assertSee('Layanan Mandiri')
+            ->assertSee('Tanya Jawab');
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/feed')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
+            ->assertSee('<rss version="2.0"', false)
+            ->assertSee('Rapat Koordinasi Kecamatan');
+
+        $this->get('http://sinjaiutara.sinjaikab.go.id/ppid')
+            ->assertOk()
+            ->assertSee('PPID')
+            ->assertSee('Informasi Berkala')
+            ->assertSee('Informasi Serta-Merta')
+            ->assertSee('Informasi Setiap Saat')
+            ->assertSee('Informasi yang Dikecualikan');
     }
 }

@@ -6,7 +6,9 @@ use App\Models\KecamatanPotential;
 use App\Models\Service;
 use App\Models\VillageDirectory;
 use App\Services\TenantContext;
+use App\Support\FaqData;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\View;
 
 class PageController extends Controller
 {
@@ -49,6 +51,24 @@ class PageController extends Controller
     public function privacyPolicy()
     {
         return view('pages.kebijakan_privasi');
+    }
+
+    public function faq()
+    {
+        $siteSettings = View::shared('site_settings', []);
+        $faqs = FaqData::all(is_array($siteSettings) ? $siteSettings : []);
+
+        return view('pages.faq', compact('faqs'));
+    }
+
+    public function sitemap()
+    {
+        return view('pages.peta_situs');
+    }
+
+    public function ppid()
+    {
+        return view('pages.ppid');
     }
 
     public function potensi()
