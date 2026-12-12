@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.7] - 2026-12-12
+
+### Diperbaiki
+- **Tema Gelap Kontrol Peta (`peta.blade.php`)**: Menambahkan tema gelap untuk kontrol zoom/layer, attribution, dan tooltip Leaflet pada halaman `/peta`.
+
 ## [1.4.6] - 2026-12-12
 
 ### Diperbaiki

@@ -115,6 +115,42 @@
     html.dark .leaflet-popup-close-button:hover {
         color: #f8fafc !important;
     }
+    html.dark .leaflet-bar,
+    html.dark .leaflet-control-layers {
+        border-color: #334155;
+    }
+    html.dark .leaflet-bar a,
+    html.dark .leaflet-control-layers {
+        background-color: #0f172a;
+        color: #f1f5f9;
+        border-color: #334155;
+    }
+    html.dark .leaflet-bar a:hover {
+        background-color: #1e293b;
+    }
+    html.dark .leaflet-bar a.leaflet-disabled {
+        background-color: #0f172a;
+        color: #475569;
+    }
+    html.dark .leaflet-control-attribution {
+        background-color: rgba(15, 23, 42, 0.85);
+        color: #94a3b8;
+    }
+    html.dark .leaflet-control-attribution a {
+        color: #cbd5e1;
+    }
+    html.dark .leaflet-tooltip {
+        background-color: #0f172a;
+        color: #f1f5f9;
+        border-color: #334155;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    html.dark .leaflet-tooltip-top::before {
+        border-top-color: #0f172a;
+    }
+    html.dark .leaflet-tooltip-bottom::before {
+        border-bottom-color: #0f172a;
+    }
 </style>
 
 <script>
