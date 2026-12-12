@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.3] - 2026-12-12
+
+### Diperbaiki
+- **Halaman Peta Spasial (`peta.blade.php`)**: Menghapus kartu `Detail Wilayah` yang menduplikasi isi popup sehingga rincian kepala desa atau lurah, luas, dan penduduk hanya tampil di popup polygon, menambahkan auto-scroll daftar wilayah ke item yang dipilih, serta menyembunyikan kotak outline fokus pada polygon saat diklik.
+
 ## [1.4.2] - 2026-12-12
 
 ### Diperbaiki

@@ -13,11 +13,6 @@
         ! $hasDesa && $hasKelurahan => 'kelurahan',
         default => 'desa dan kelurahan',
     };
-    $directoryPrompt = match (true) {
-        $hasDesa && ! $hasKelurahan => 'desa',
-        ! $hasDesa && $hasKelurahan => 'kelurahan',
-        default => 'desa atau kelurahan',
-    };
 @endphp
 
 @section('title', 'Peta Spasial | Kecamatan ' . ($site_settings['village_name'] ?? ''))
@@ -46,8 +41,8 @@
                 </div>
             </div>
 
-            {{-- Sidebar (Wilayah List & Detail Card) --}}
-            <div class="lg:col-span-5 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-6 md:items-start lg:items-stretch">
+            {{-- Sidebar (Daftar Wilayah) --}}
+            <div class="lg:col-span-5 xl:col-span-4">
 
                 {{-- Daftar Desa dan Kelurahan --}}
                 <div class="w-full bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 xl:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4">
@@ -85,23 +80,6 @@
                     </div>
                 </div>
 
-                {{-- Detail Information Card --}}
-                @if($villageDirectories->isNotEmpty())
-                <div id="villageInfoCard" class="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4 transition-all duration-300 relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-2 h-full bg-slate-300" id="infoCardBorder"></div>
-
-                    <div class="pl-2">
-                        <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider mb-1.5" id="infoBadge">
-                            <i class="fa-solid fa-map-pin"></i> Info
-                        </span>
-                        <h4 class="text-base font-heading font-extrabold text-slate-900 dark:text-slate-100 leading-tight" id="infoTitle">Detail Wilayah</h4>
-                        <p class="text-slate-400 dark:text-slate-500 text-xs font-medium mt-0.5" id="infoSubtitle">Pilih {{ $directoryPrompt }} untuk melihat detail.</p>
-                    </div>
-
-                    <div id="infoStatsGrid" class="hidden grid grid-cols-1 gap-3 pl-2"></div>
-                </div>
-                @endif
-
             </div>
         </div>
     </div>
@@ -115,6 +93,10 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
 <style>
+    /* Polygon tidak dapat difokuskan lewat keyboard, jadi outline hanya muncul sebagai kotak pembatas saat diklik di Chrome */
+    .leaflet-container path.leaflet-interactive:focus {
+        outline: none;
+    }
     html.dark .leaflet-tile {
         filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
     }
@@ -199,7 +181,7 @@
 
                 layer.on('click', function () {
                     map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
-                    highlightVillageInfo(village);
+                    highlightVillageListItem(village.id);
                 });
 
                 villageLayers[village.id] = layer;
@@ -234,49 +216,20 @@
         }
     });
 
-    function highlightVillageInfo(village) {
-        const borderEl = document.getElementById('infoCardBorder');
-        const badgeEl = document.getElementById('infoBadge');
-        const titleEl = document.getElementById('infoTitle');
-        const subtitleEl = document.getElementById('infoSubtitle');
-        const statsEl = document.getElementById('infoStatsGrid');
-
-        const color = village._color || '#4f46e5';
-        const label = `${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'} ${village.name}`;
-
-        borderEl.style.backgroundColor = color;
-        badgeEl.style.backgroundColor = color + '15';
-        badgeEl.style.color = color;
-        badgeEl.innerHTML = `<i class="fa-solid fa-map-location-dot"></i> ${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'}`;
-
-        titleEl.textContent = label;
-        subtitleEl.classList.add('hidden');
-
-        statsEl.innerHTML = `
-            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}</p>
-                <p class="text-slate-800 dark:text-slate-200 font-bold text-sm">${village.head_name || '-'}</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Luas Wilayah</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${village.area_sq_km ? Number(village.area_sq_km).toLocaleString('id-ID') : '-'} <span class="text-slate-400 text-[10px] font-medium">Km²</span></p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${village.population_count ? Number(village.population_count).toLocaleString('id-ID') : '-'} <span class="text-slate-400 text-[10px] font-medium">Jiwa</span></p>
-                </div>
-            </div>
-        `;
-
-        statsEl.classList.remove('hidden');
-
+    function highlightVillageListItem(villageId) {
         document.querySelectorAll('[id^="btn-village-"]').forEach(btn => {
             btn.classList.remove('border-primary-500', 'bg-primary-50/30', 'dark:border-primary-500/80', 'dark:bg-primary-950/40');
         });
-        const currentVillageBtn = document.getElementById(`btn-village-${village.id}`);
+        const currentVillageBtn = document.getElementById(`btn-village-${villageId}`);
         if (currentVillageBtn) {
             currentVillageBtn.classList.add('border-primary-500', 'bg-primary-50/30', 'dark:border-primary-500/80', 'dark:bg-primary-950/40');
+
+            // Gulir hanya kontainer daftar, bukan halaman, agar posisi peta tidak bergeser
+            const listEl = currentVillageBtn.parentElement;
+            if (listEl) {
+                const top = currentVillageBtn.offsetTop - listEl.offsetTop - (listEl.clientHeight - currentVillageBtn.offsetHeight) / 2;
+                listEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
         }
     }
 
@@ -289,7 +242,7 @@
                 map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
                 layer.openPopup();
             }
-            highlightVillageInfo(village);
+            highlightVillageListItem(village.id);
 
             if (window.innerWidth < 1024) {
                 const mapEl = document.getElementById('spatialMap');
