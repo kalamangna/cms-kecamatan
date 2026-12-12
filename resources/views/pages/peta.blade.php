@@ -97,6 +97,9 @@
     .leaflet-container path.leaflet-interactive:focus {
         outline: none;
     }
+    .leaflet-popup-content {
+        margin: 10px 14px;
+    }
     html.dark .leaflet-tile {
         filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
     }
@@ -164,13 +167,13 @@
                 });
 
                 // Popup dibuka manual lewat selectVillage agar klik polygon dan klik sidebar memakai alur yang sama
-                villagePopups[village.id] = L.popup({ autoPan: false }).setContent(`
-                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
-                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${label}</h5>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
-                        ${village.area_sq_km ? `<p class="text-xs text-slate-500 dark:text-slate-400">Luas: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.area_sq_km).toLocaleString('id-ID')} Km²</span></p>` : ''}
-                        ${village.population_count ? `<p class="text-xs text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.population_count).toLocaleString('id-ID')} Jiwa</span></p>` : ''}
-                        ${village.website_url ? `<a href="${village.website_url}" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline">Buka Portal</a>` : ''}
+                villagePopups[village.id] = L.popup({ autoPan: false, maxWidth: 230 }).setContent(`
+                    <div class="text-slate-800 dark:text-slate-200 font-sans space-y-1">
+                        <h5 class="font-heading font-black text-xs text-slate-900 dark:text-slate-100">${label}</h5>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
+                        ${village.area_sq_km ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">Luas: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.area_sq_km).toLocaleString('id-ID')} Km²</span></p>` : ''}
+                        ${village.population_count ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.population_count).toLocaleString('id-ID')} Jiwa</span></p>` : ''}
+                        ${village.website_url ? `<a href="${village.website_url}" target="_blank" rel="noopener noreferrer" class="inline-block pt-0.5 text-[11px] font-bold text-primary-600 dark:text-primary-400 hover:underline">Buka Portal</a>` : ''}
                     </div>
                 `);
 
