@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.6] - 2026-12-12
+
+### Diperbaiki
+- **Proporsi Ukuran Popup Peta (`peta.blade.php`)**: Menyesuaikan ukuran popup peta desa/kelurahan (`maxWidth: 260`, `min-w-44`, margin `.leaflet-popup-content` `12px 16px`, judul `text-sm`, dan teks isi `text-xs`) agar nyaman dibaca.
+
 ## [1.4.5] - 2026-12-12
 
 ### Diperbaiki
