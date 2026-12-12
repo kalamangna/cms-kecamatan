@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.4] - 2026-12-12
+
+### Diperbaiki
+- **Penyatuan Logika Zoom Peta (`peta.blade.php`)**: Klik polygon dan klik daftar wilayah kini memakai satu fungsi `selectVillage()` dengan zoom, posisi popup di titik tengah polygon, dan penyorotan daftar yang sama, serta popup tidak lagi berebut dengan animasi zoom karena `autoPan` dinonaktifkan.
+
 ## [1.4.3] - 2026-12-12
 
 ### Diperbaiki

@@ -118,6 +118,7 @@
     let map;
     const villageDirectoryData = @json($villageDirectories);
     const villageLayers = {};
+    const villagePopups = {};
     const villageColors = ['#4f46e5', '#0284c7', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0d9488', '#db2777', '#2563eb'];
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -160,8 +161,10 @@
                     sticky: true,
                     direction: 'top',
                     className: 'font-sans text-xs font-bold'
-                })
-                .bindPopup(`
+                });
+
+                // Popup dibuka manual lewat selectVillage agar klik polygon dan klik sidebar memakai alur yang sama
+                villagePopups[village.id] = L.popup({ autoPan: false }).setContent(`
                     <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
                         <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${label}</h5>
                         <p class="text-xs text-slate-500 dark:text-slate-400">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
@@ -180,8 +183,7 @@
                 });
 
                 layer.on('click', function () {
-                    map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
-                    highlightVillageListItem(village.id);
+                    selectVillage(village.id);
                 });
 
                 villageLayers[village.id] = layer;
@@ -233,24 +235,25 @@
         }
     }
 
-    function focusVillageDirectory(villageId) {
+    function selectVillage(villageId, options = {}) {
         const layer = villageLayers[villageId];
-        const village = villageDirectoryData.find(v => v.id === villageId);
+        const popup = villagePopups[villageId];
+        if (!layer || !popup) return;
 
-        if (village) {
-            if (layer) {
-                map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
-                layer.openPopup();
-            }
-            highlightVillageListItem(village.id);
+        map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
+        popup.setLatLng(layer.getBounds().getCenter()).openOn(map);
+        highlightVillageListItem(villageId);
 
-            if (window.innerWidth < 1024) {
-                const mapEl = document.getElementById('spatialMap');
-                if (mapEl) {
-                    mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+        if (options.scrollToMap && window.innerWidth < 1024) {
+            const mapEl = document.getElementById('spatialMap');
+            if (mapEl) {
+                mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
+    }
+
+    function focusVillageDirectory(villageId) {
+        selectVillage(villageId, { scrollToMap: true });
     }
 </script>
 @endpush
