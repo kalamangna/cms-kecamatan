@@ -106,9 +106,6 @@
                 $distName = $cleanDistrict;
                 $regName  = $cleanRegency;
 
-                // Koordinat presisi kantor kecamatan (dari cache global AppServiceProvider)
-                $officeFacility = $office_facility ?? null;
-
                 $spellingVariants = [];
                 if ($vName !== '') {
                     // 1. Nama Asli
@@ -173,11 +170,11 @@
                     "{{ $site_settings['social_facebook'] ?? '' }}",
                     "{{ $site_settings['social_instagram'] ?? '' }}"
                 ],
-                "hasMap": "https://maps.google.com/maps?q={{ urlencode('Kecamatan ' . $vName . ' Kecamatan ' . $distName . ' Kabupaten ' . $regName) }}"@if($officeFacility),
+                "hasMap": "https://maps.google.com/maps?q={{ urlencode('Kecamatan ' . $vName . ' Kecamatan ' . $distName . ' Kabupaten ' . $regName) }}"@if(!empty($site_settings['village_latitude']) && !empty($site_settings['village_longitude'])),
                 "geo": {
                     "@type": "GeoCoordinates",
-                    "latitude": "{{ $officeFacility->latitude }}",
-                    "longitude": "{{ $officeFacility->longitude }}"
+                    "latitude": "{{ $site_settings['village_latitude'] }}",
+                    "longitude": "{{ $site_settings['village_longitude'] }}"
                 }
                 @endif
             },

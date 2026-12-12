@@ -42,6 +42,11 @@ class VillageDirectoriesTable
                     ->numeric()
                     ->placeholder('-')
                     ->sortable(),
+                TextColumn::make('geojson')
+                    ->label('Peta')
+                    ->badge()
+                    ->state(fn ($record): string => filled($record->geojson) ? 'Terpetakan' : 'Belum')
+                    ->color(fn (string $state): string => $state === 'Terpetakan' ? 'success' : 'gray'),
                 ToggleColumn::make('is_active')
                     ->label('Aktif')
                     ->sortable(),

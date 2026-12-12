@@ -89,11 +89,6 @@ class Kecamatan extends Model
         return $this->hasMany(KecamatanPotential::class);
     }
 
-    public function publicFacilities(): HasMany
-    {
-        return $this->hasMany(PublicFacility::class);
-    }
-
     public function villageDirectories(): HasMany
     {
         return $this->hasMany(VillageDirectory::class);

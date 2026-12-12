@@ -1,69 +1,28 @@
 @extends('layouts.app')
 
+@php
+    $hasDesa = $villageDirectories->where('type', 'desa')->isNotEmpty();
+    $hasKelurahan = $villageDirectories->where('type', 'kelurahan')->isNotEmpty();
+    $directoryLabel = match (true) {
+        $hasDesa && ! $hasKelurahan => 'Desa',
+        ! $hasDesa && $hasKelurahan => 'Kelurahan',
+        default => 'Desa dan Kelurahan',
+    };
+    $directoryNoun = match (true) {
+        $hasDesa && ! $hasKelurahan => 'desa',
+        ! $hasDesa && $hasKelurahan => 'kelurahan',
+        default => 'desa dan kelurahan',
+    };
+    $directoryPrompt = match (true) {
+        $hasDesa && ! $hasKelurahan => 'desa',
+        ! $hasDesa && $hasKelurahan => 'kelurahan',
+        default => 'desa atau kelurahan',
+    };
+@endphp
+
 @section('title', 'Peta Spasial | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Peta interaktif batas wilayah dan fasilitas umum Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Peta interaktif batas wilayah ' . $directoryNoun . ' di Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
-
-@push('head')
-<script>
-    function spatialMapSidebar() {
-        return {
-            activeTab: 'fasilitas',
-            searchQuery: '',
-            selectedCategory: 'Semua',
-            facilities: @json($facilities),
-            get filteredFacilities() {
-                return this.facilities.filter(f => {
-                    const matchesSearch = f.name.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
-                                         (f.address && f.address.toLowerCase().includes(this.searchQuery.toLowerCase()));
-                    const matchesCategory = this.selectedCategory === 'Semua' || f.type === this.selectedCategory;
-                    return matchesSearch && matchesCategory;
-                });
-            },
-            getFacilityColorClass(type) {
-                switch(type) {
-                    case 'Pendidikan': return 'bg-blue-600 border-blue-200';
-                    case 'Ibadah': return 'bg-emerald-600 border-emerald-200';
-                    case 'Kesehatan': return 'bg-rose-600 border-rose-200';
-                    case 'Pemerintahan': return 'bg-slate-950 border-slate-800';
-                    default: return 'bg-amber-500 border-amber-300';
-                }
-            },
-            getFacilityIconClass(type) {
-                switch(type) {
-                    case 'Pendidikan': return 'fa-solid fa-graduation-cap';
-                    case 'Ibadah': return 'fa-solid fa-mosque';
-                    case 'Kesehatan': return 'fa-solid fa-heart-pulse';
-                    case 'Pemerintahan': return 'fa-solid fa-building-flag';
-                    default: return 'fa-solid fa-map-pin';
-                }
-            },
-            focusFacility(facility) {
-                if (window.focusFacilityOnMap) {
-                    window.focusFacilityOnMap(facility);
-                }
-            },
-            filterMarkers() {
-                if (window.filterFacilityMarkers) {
-                    window.filterFacilityMarkers(this.selectedCategory, this.searchQuery);
-                }
-            },
-            init() {
-                this.$watch('searchQuery', () => this.filterMarkers());
-                this.$watch('selectedCategory', () => this.filterMarkers());
-            }
-        };
-    }
-    window.spatialMapSidebar = spatialMapSidebar;
-
-    document.addEventListener('alpine:init', () => {
-        Alpine.data('spatialMapSidebar', spatialMapSidebar);
-    });
-    if (window.Alpine) {
-        Alpine.data('spatialMapSidebar', spatialMapSidebar);
-    }
-</script>
-@endpush
 
 @section('content')
 
@@ -72,14 +31,14 @@
     breadcrumb="Peta Spasial"
     title="Peta"
     highlight="Spasial"
-    :description="'Peta interaktif batas wilayah dan fasilitas umum Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
+    :description="'Peta interaktif batas wilayah ' . $directoryNoun . ' di Kecamatan ' . ($site_settings['village_name'] ?? '') . '.'"
 />
 
 {{-- ===================== MAP SECTION ===================== --}}
 <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8">
-            
+
             {{-- Map View (Main Area) --}}
             <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-2 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 relative overflow-hidden h-[360px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100vh-8rem))] min-h-[320px] z-0">
@@ -87,144 +46,61 @@
                 </div>
             </div>
 
-            {{-- Sidebar (Wilayah list & Information Card) --}}
-            <div class="lg:col-span-5 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-6 md:items-start lg:items-stretch"
-                 x-data="spatialMapSidebar()">
-                
-                {{-- Tabbed Selector Card --}}
+            {{-- Sidebar (Wilayah List & Detail Card) --}}
+            <div class="lg:col-span-5 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-6 md:items-start lg:items-stretch">
+
+                {{-- Daftar Desa dan Kelurahan --}}
                 <div class="w-full bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 xl:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4">
-                    <!-- Tab Buttons -->
-                    <div class="flex border-b border-slate-100 dark:border-slate-800 pb-1">
-                        <button type="button"
-                                @click="activeTab = 'fasilitas'"
-                                :class="activeTab === 'fasilitas' ? 'border-primary-600 dark:border-primary-500 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 font-semibold'"
-                                class="flex-1 py-3 min-h-11 px-2 whitespace-nowrap text-center border-b-2 text-xs transition-all duration-200 flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer">
-                            <i class="fa-solid fa-building-circle-check"></i>
-                            Fasilitas Umum
-                        </button>
-                        <button type="button"
-                                @click="activeTab = 'wilayah'"
-                                :class="activeTab === 'wilayah' ? 'border-primary-600 dark:border-primary-500 text-primary-700 dark:text-primary-400 font-extrabold' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 font-semibold'"
-                                class="flex-1 py-3 min-h-11 px-2 whitespace-nowrap text-center border-b-2 text-xs transition-all duration-200 flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                            Desa dan Kelurahan
-                        </button>
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <h2 class="text-sm font-heading font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-primary-600 dark:text-primary-400"></i>
+                            <span>{{ $directoryLabel }}</span>
+                        </h2>
+                        <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums">{{ $villageDirectories->count() }}</span>
                     </div>
 
-                    <!-- Tab Content: Desa dan Kelurahan -->
-                    <div x-show="activeTab === 'wilayah'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-cloak>
-                        <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
-                            @forelse($villageDirectories as $village)
-                                <div class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 text-slate-800 dark:text-slate-200 font-bold text-sm">
-                                    <span class="truncate">{{ ucfirst($village->type) }} {{ $village->name }}</span>
-                                    @if(filled($village->website_url))
-                                        <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-primary-700 dark:text-primary-400 hover:underline flex-shrink-0">
-                                            Portal
-                                        </a>
-                                    @endif
-                                </div>
-                            @empty
-                                <x-empty-state
-                                    icon="fa-solid fa-map-pin"
-                                    title="Data Wilayah Belum Tersedia"
-                                    :compact="true"
-                                />
-                            @endforelse
-                        </div>
-                    </div>
-
-                    <!-- Tab Content: Fasilitas Umum -->
-                    <div x-show="activeTab === 'fasilitas'" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0">
-                        <!-- Search & Filter Controls -->
-                        <div class="space-y-2.5 mb-3">
-                            <!-- Search Input -->
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-[10px]"></i>
-                                </span>
-                                <input type="text"
-                                       x-model="searchQuery"
-                                       placeholder="Kantor kecamatan atau puskesmas"
-                                       aria-label="Cari fasilitas umum"
-                                       class="w-full pl-9 pr-3 py-2.5 min-h-10 text-base sm:text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition">
-                            </div>
-
-                            <!-- Category Pill Filter -->
-                            <div class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-                                <template x-for="cat in ['Semua', 'Pendidikan', 'Ibadah', 'Kesehatan', 'Pemerintahan', 'Umum']">
-                                    <button type="button"
-                                            @click="selectedCategory = cat; filterMarkers();"
-                                            :class="selectedCategory === cat ? 'bg-primary-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-slate-700/80'"
-                                            class="px-3 py-2 min-h-10 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer"
-                                            x-text="cat === 'Umum' ? 'Umum' : cat">
-                                    </button>
-                                </template>
-                            </div>
-                        </div>
-
-                        <!-- Facility List -->
-                        <div class="space-y-1.5 max-h-[220px] overflow-y-auto pr-1">
-                            <template x-for="facility in filteredFacilities" :key="facility.id">
+                    <div class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1">
+                        @forelse($villageDirectories as $village)
+                            <div id="btn-village-{{ $village->id }}"
+                                 class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 transition-all duration-200">
                                 <button type="button"
-                                        @click="focusFacility(facility)"
-                                        :id="'btn-facility-' + facility.id"
-                                        class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 hover:bg-primary-50/50 dark:hover:bg-primary-950/40 hover:border-primary-300 dark:hover:border-primary-700/50 text-left transition-all duration-200 cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-                                    <!-- Icon based on type -->
-                                    <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-white shadow-xs text-[10px]"
-                                         :class="getFacilityColorClass(facility.type)">
-                                        <i :class="getFacilityIconClass(facility.type)"></i>
-                                    </div>
-                                    <div class="min-w-0 flex-1">
-                                        <p class="text-slate-900 dark:text-slate-100 font-bold text-xs truncate" x-text="facility.name"></p>
-                                        <p class="text-slate-400 text-[10px] truncate mt-0.5" x-show="facility.address" x-text="facility.address"></p>
-                                    </div>
+                                        onclick="focusVillageDirectory({{ $village->id }})"
+                                        class="flex-1 min-w-0 flex items-center gap-2 text-left font-bold text-sm text-slate-800 dark:text-slate-200 hover:text-primary-700 dark:hover:text-primary-400 min-h-10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
+                                    <span class="w-2.5 h-2.5 rounded-full flex-shrink-0 {{ filled($village->geojson) ? 'bg-primary-600' : 'bg-slate-300 dark:bg-slate-600' }}"></span>
+                                    <span class="truncate">{{ ucfirst($village->type) }} {{ $village->name }}</span>
                                 </button>
-                            </template>
-                            <div x-show="filteredFacilities.length === 0" 
-                                 class="col-span-full"
-                                 x-cloak>
-                                <x-empty-state
-                                    icon="fa-solid fa-location-dot"
-                                    title="Fasilitas Tidak Ditemukan"
-                                    :compact="true"
-                                />
+                                @if(filled($village->website_url))
+                                    <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-primary-700 dark:text-primary-400 hover:underline flex-shrink-0 px-2 py-1">
+                                        Portal
+                                    </a>
+                                @endif
                             </div>
-                        </div>
+                        @empty
+                            <x-empty-state
+                                icon="fa-solid fa-map-pin"
+                                title="Data Wilayah Belum Tersedia"
+                                :compact="true"
+                            />
+                        @endforelse
                     </div>
                 </div>
 
                 {{-- Detail Information Card --}}
-                <div id="lingkunganInfoCard" class="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4 transition-all duration-300 relative overflow-hidden group">
+                @if($villageDirectories->isNotEmpty())
+                <div id="villageInfoCard" class="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4 transition-all duration-300 relative overflow-hidden">
                     <div class="absolute top-0 left-0 w-2 h-full bg-slate-300" id="infoCardBorder"></div>
-                    
+
                     <div class="pl-2">
                         <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider mb-1.5" id="infoBadge">
                             <i class="fa-solid fa-map-pin"></i> Info
                         </span>
                         <h4 class="text-base font-heading font-extrabold text-slate-900 dark:text-slate-100 leading-tight" id="infoTitle">Detail Wilayah</h4>
-                        <p class="text-slate-400 dark:text-slate-500 text-xs font-medium mt-0.5" id="infoSubtitle">Pilih fasilitas untuk melihat detail.</p>
+                        <p class="text-slate-400 dark:text-slate-500 text-xs font-medium mt-0.5" id="infoSubtitle">Pilih {{ $directoryPrompt }} untuk melihat detail.</p>
                     </div>
 
-                    {{-- Stats grid, initially hidden --}}
-                    <div id="infoStatsGrid" class="hidden grid grid-cols-1 gap-3 pl-2">
-                        <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                            <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Pimpinan Wilayah</p>
-                            <p class="text-slate-800 dark:text-slate-200 font-bold text-sm" id="infoHead">-</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
-                                <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1" id="infoPopulation">0</p>
-                                <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold mt-1">Jiwa</p>
-                            </div>
-                            <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-700">
-                                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Keluarga</p>
-                                <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1" id="infoFamilies">0</p>
-                                <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold mt-1">KK</p>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="infoStatsGrid" class="hidden grid grid-cols-1 gap-3 pl-2"></div>
                 </div>
+                @endif
 
             </div>
         </div>
@@ -239,33 +115,33 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
 <style>
-    /* Dark mode styling for map tiles */
     html.dark .leaflet-tile {
         filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
     }
-    
-    /* Dark mode styling for Leaflet popups */
     html.dark .leaflet-popup-content-wrapper,
     html.dark .leaflet-popup-tip {
-        background-color: #0f172a; /* slate-900 */
-        color: #f1f5f9; /* slate-100 */
+        background-color: #0f172a;
+        color: #f1f5f9;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
     }
     html.dark .leaflet-popup-close-button {
-        color: #94a3b8 !important; /* slate-400 */
+        color: #94a3b8 !important;
     }
     html.dark .leaflet-popup-close-button:hover {
-        color: #f8fafc !important; /* slate-50 */
+        color: #f8fafc !important;
     }
 </style>
 
 <script>
     let map;
+    const villageDirectoryData = @json($villageDirectories);
+    const villageLayers = {};
+    const villageColors = ['#4f46e5', '#0284c7', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0d9488', '#db2777', '#2563eb'];
 
     document.addEventListener('DOMContentLoaded', function () {
         const centerLat = {{ $site_settings['village_latitude'] ?? '-5.23' }};
         const centerLng = {{ $site_settings['village_longitude'] ?? '120.21' }};
-        
+
         map = L.map('spatialMap').setView([centerLat, centerLng], 12);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -273,9 +149,8 @@
         }).addTo(map);
 
         const boundaryLayerGroup = L.featureGroup().addTo(map);
-        const facilityLayerGroup = L.featureGroup().addTo(map);
+        const villageLayerGroup = L.featureGroup().addTo(map);
 
-        // Draw overall kecamatan boundary outline if available
         @if(!empty($site_settings['village_geojson']))
         try {
             const rawVillageGeoJson = @json($site_settings['village_geojson']);
@@ -291,268 +166,122 @@
                 }
             }).addTo(boundaryLayerGroup);
         } catch (e) {
-            console.error("Failed to parse boundary GeoJSON:", e);
+            console.error('Failed to parse boundary GeoJSON:', e);
         }
         @endif
 
-        // Plot Public Facilities
-        const facilityData = @json($facilities);
-        const facilityMarkers = [];
+        villageDirectoryData.forEach((village, idx) => {
+            const color = villageColors[idx % villageColors.length];
+            village._color = color;
+            if (!village.geojson) return;
 
-        facilityData.forEach(facility => {
-            if (!facility.latitude || !facility.longitude) return;
-
-            let colorClass = '';
-            let iconClass = '';
-
-            switch(facility.type) {
-                case 'Pendidikan':
-                    colorClass = 'bg-blue-600 border-blue-200 text-white';
-                    iconClass = 'fa-solid fa-graduation-cap';
-                    break;
-                case 'Ibadah':
-                    colorClass = 'bg-emerald-600 border-emerald-200 text-white';
-                    iconClass = 'fa-solid fa-mosque';
-                    break;
-                case 'Kesehatan':
-                    colorClass = 'bg-rose-600 border-rose-200 text-white';
-                    iconClass = 'fa-solid fa-heart-pulse';
-                    break;
-                case 'Pemerintahan':
-                    colorClass = 'bg-slate-950 border-slate-800 text-white';
-                    iconClass = 'fa-solid fa-building-flag';
-                    break;
-                default:
-                    colorClass = 'bg-amber-500 border-amber-300 text-white';
-                    iconClass = 'fa-solid fa-map-pin';
-            }
-
-            const customIcon = L.divIcon({
-                html: `<div class="flex items-center justify-center w-8 h-8 rounded-full border-2 shadow-lg ${colorClass}"><i class="${iconClass} text-xs"></i></div>`,
-                className: 'custom-facility-marker',
-                iconSize: [32, 32],
-                iconAnchor: [16, 16]
-            });
-
-            const marker = L.marker([facility.latitude, facility.longitude], { icon: customIcon })
-                .bindPopup(`
-                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-[150px]">
-                        <span class="text-[9px] font-black uppercase tracking-wider text-slate-400 block">${facility.type}</span>
-                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100 mt-0.5">${facility.name}</h5>
-                        ${facility.address ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-normal mt-2"><i class="fa-solid fa-location-dot text-slate-400"></i> ${facility.address}</p>` : ''}
-                        ${facility.description ? `<p class="text-xs text-slate-400 italic leading-normal mt-2 border-t border-slate-100 dark:border-slate-800 pt-2">${facility.description}</p>` : ''}
+            try {
+                const geoJsonObj = typeof village.geojson === 'string' ? JSON.parse(village.geojson) : village.geojson;
+                const label = `${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'} ${village.name}`;
+                const layer = L.geoJSON(geoJsonObj, {
+                    style: {
+                        color: color,
+                        weight: 2,
+                        opacity: 0.9,
+                        fillColor: color,
+                        fillOpacity: 0.22
+                    }
+                }).bindPopup(`
+                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-[170px]">
+                        <span class="text-[9px] font-black uppercase tracking-wider text-slate-400 block">${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'}</span>
+                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100 mt-0.5">${label}</h5>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Pimpinan: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
+                        ${village.population_count ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.population_count).toLocaleString('id-ID')} Jiwa</span></p>` : ''}
+                        ${village.website_url ? `<a href="${village.website_url}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-primary-600 hover:underline">Buka Portal</a>` : ''}
                     </div>
                 `);
 
-            marker.on('click', function() {
-                highlightFacilityInfo(facility);
-            });
+                layer.on('click', function () {
+                    highlightVillageInfo(village);
+                });
 
-            marker.facilityId = facility.id;
-            marker.facilityType = facility.type;
-            marker.facilityName = facility.name;
-            marker.facilityAddress = facility.address || '';
-            facilityMarkers.push(marker);
-
-            facilityLayerGroup.addLayer(marker);
+                villageLayers[village.id] = layer;
+                villageLayerGroup.addLayer(layer);
+            } catch (e) {
+                console.error(`Failed to parse GeoJSON for ${village.name}:`, e);
+            }
         });
 
-        // Fit map bounds to show Facilities, else default kecamatan center
-        if (facilityMarkers.length > 0) {
-            map.fitBounds(facilityLayerGroup.getBounds(), { padding: [40, 40] });
+        const allBoundsGroup = L.featureGroup();
+        if (villageLayerGroup.getLayers().length > 0) allBoundsGroup.addLayer(villageLayerGroup);
+        if (boundaryLayerGroup.getLayers().length > 0) allBoundsGroup.addLayer(boundaryLayerGroup);
+        if (allBoundsGroup.getLayers().length > 0) {
+            map.fitBounds(allBoundsGroup.getBounds(), { padding: [30, 30] });
         }
 
         const overlayMaps = {};
         @if(!empty($site_settings['village_geojson']))
-        overlayMaps["Batas Wilayah Kecamatan"] = boundaryLayerGroup;
+        overlayMaps['Batas Wilayah Kecamatan'] = boundaryLayerGroup;
         @endif
-        if (facilityMarkers.length > 0) {
-            overlayMaps["Fasilitas Umum"] = facilityLayerGroup;
+        if (villageLayerGroup.getLayers().length > 0) {
+            overlayMaps['Batas {{ $directoryLabel }}'] = villageLayerGroup;
         }
-
         if (Object.keys(overlayMaps).length > 1) {
             L.control.layers(null, overlayMaps, { collapsed: true }).addTo(map);
         }
-
-        // Global functions for Alpine to call
-        window.focusFacilityOnMap = function(facility) {
-            const marker = facilityMarkers.find(m => m.facilityId === facility.id);
-            if (marker) {
-                if (!facilityLayerGroup.hasLayer(marker)) {
-                    facilityLayerGroup.addLayer(marker);
-                }
-                const currentZoom = map.getZoom();
-                const targetZoom = Math.max(currentZoom, 16);
-                map.setView([facility.latitude, facility.longitude], targetZoom);
-                marker.openPopup();
-                highlightFacilityInfo(facility);
-            }
-        };
-
-        window.filterFacilityMarkers = function(category, query) {
-            facilityLayerGroup.clearLayers();
-            facilityMarkers.forEach(marker => {
-                const matchesCategory = category === 'Semua' || marker.facilityType === category;
-                const matchesSearch = marker.facilityName.toLowerCase().includes(query.toLowerCase()) || 
-                                     marker.facilityAddress.toLowerCase().includes(query.toLowerCase());
-                if (matchesCategory && matchesSearch) {
-                    facilityLayerGroup.addLayer(marker);
-                }
-            });
-        };
     });
 
-    function highlightLingkunganInfo(lingkungan) {
-        // Update Card styling & values
+    function highlightVillageInfo(village) {
         const borderEl = document.getElementById('infoCardBorder');
         const badgeEl = document.getElementById('infoBadge');
         const titleEl = document.getElementById('infoTitle');
         const subtitleEl = document.getElementById('infoSubtitle');
         const statsEl = document.getElementById('infoStatsGrid');
-        
-        const headEl = document.getElementById('infoHead');
-        const popEl = document.getElementById('infoPopulation');
-        const famEl = document.getElementById('infoFamilies');
 
-        // Color mapping
-        borderEl.style.backgroundColor = lingkungan.color || '#10b981';
-        badgeEl.style.backgroundColor = (lingkungan.color || '#10b981') + '15'; // translucent
-        badgeEl.style.color = lingkungan.color || '#10b981';
-        badgeEl.innerHTML = `<i class="fa-solid fa-map-pin"></i> Lingkungan`;
+        const color = village._color || '#4f46e5';
+        const label = `${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'} ${village.name}`;
 
-        titleEl.textContent = `Lingkungan ${lingkungan.name}`;
+        borderEl.style.backgroundColor = color;
+        badgeEl.style.backgroundColor = color + '15';
+        badgeEl.style.color = color;
+        badgeEl.innerHTML = `<i class="fa-solid fa-map-location-dot"></i> ${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'}`;
+
+        titleEl.textContent = label;
         subtitleEl.classList.add('hidden');
 
-        // Restore Lingkungan stats
         statsEl.innerHTML = `
             <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Kepala Lingkungan</p>
-                <p class="text-slate-800 dark:text-slate-200 font-bold text-sm">${lingkungan.head_name || '-'}</p>
+                <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}</p>
+                <p class="text-slate-800 dark:text-slate-200 font-bold text-sm">${village.head_name || '-'}</p>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
                 <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${Number(lingkungan.citizens_count).toLocaleString('id-ID')} <span class="text-slate-400 text-[10px] font-medium">Jiwa</span></p>
+                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Luas Wilayah</p>
+                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${village.area_sq_km ? Number(village.area_sq_km).toLocaleString('id-ID') : '-'} <span class="text-slate-400 text-[10px] font-medium">Km²</span></p>
                 </div>
                 <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Keluarga</p>
-                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${Number(lingkungan.families_count).toLocaleString('id-ID')} <span class="text-slate-400 text-[10px] font-medium">KK</span></p>
+                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Penduduk</p>
+                    <p class="text-slate-950 dark:text-slate-100 font-heading font-black text-lg leading-none mt-1">${village.population_count ? Number(village.population_count).toLocaleString('id-ID') : '-'} <span class="text-slate-400 text-[10px] font-medium">Jiwa</span></p>
                 </div>
             </div>
         `;
 
         statsEl.classList.remove('hidden');
 
-        // Toggle buttons border highlight
-        lingkunganData.forEach(d => {
-            const btn = document.getElementById(`btn-lingkungan-${d.id}`);
-            if (btn) {
-                if (d.id === lingkungan.id) {
-                    btn.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-                } else {
-                    btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-                }
-            }
+        document.querySelectorAll('[id^="btn-village-"]').forEach(btn => {
+            btn.classList.remove('border-primary-500', 'bg-primary-50/30', 'dark:border-primary-500/80', 'dark:bg-primary-950/40');
         });
-
-        // Remove active styling from any facility items
-        document.querySelectorAll('[id^="btn-facility-"]').forEach(btn => {
-            btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-        });
+        const currentVillageBtn = document.getElementById(`btn-village-${village.id}`);
+        if (currentVillageBtn) {
+            currentVillageBtn.classList.add('border-primary-500', 'bg-primary-50/30', 'dark:border-primary-500/80', 'dark:bg-primary-950/40');
+        }
     }
 
-    function highlightFacilityInfo(facility) {
-        const borderEl = document.getElementById('infoCardBorder');
-        const badgeEl = document.getElementById('infoBadge');
-        const titleEl = document.getElementById('infoTitle');
-        const subtitleEl = document.getElementById('infoSubtitle');
-        const statsEl = document.getElementById('infoStatsGrid');
+    function focusVillageDirectory(villageId) {
+        const layer = villageLayers[villageId];
+        const village = villageDirectoryData.find(v => v.id === villageId);
 
-        let color = '#d97706'; // default amber-600
-        let icon = 'fa-map-pin';
-
-        switch(facility.type) {
-            case 'Pendidikan':
-                color = '#2563eb';
-                icon = 'fa-graduation-cap';
-                break;
-            case 'Ibadah':
-                color = '#059669';
-                icon = 'fa-mosque';
-                break;
-            case 'Kesehatan':
-                color = '#e11d48';
-                icon = 'fa-heart-pulse';
-                break;
-            case 'Pemerintahan':
-                color = '#0f172a';
-                icon = 'fa-building-flag';
-                break;
-        }
-
-        borderEl.style.backgroundColor = color;
-        badgeEl.style.backgroundColor = color + '15'; // translucent
-        badgeEl.style.color = color;
-        badgeEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${facility.type}`;
-
-        titleEl.textContent = facility.name;
-        subtitleEl.classList.add('hidden');
-
-        let facilityInfoHtml = '';
-        if (facility.address) {
-            facilityInfoHtml += `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Alamat</p>
-                    <p class="text-slate-800 dark:text-slate-200 font-medium text-xs leading-relaxed"><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i> ${facility.address}</p>
-                </div>
-            `;
-        }
-        if (facility.description) {
-            facilityInfoHtml += `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800">
-                    <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Catatan</p>
-                    <p class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">${facility.description}</p>
-                </div>
-            `;
-        }
-        if (!facilityInfoHtml) {
-            facilityInfoHtml = `
-                <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-3 border border-slate-100/50 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-                    Lokasi fasilitas terverifikasi pada peta.
-                </div>
-            `;
-        }
-
-        statsEl.innerHTML = `<div class="space-y-2.5">${facilityInfoHtml}</div>`;
-
-        statsEl.classList.remove('hidden');
-
-        // Toggle buttons border highlight on facility list
-        document.querySelectorAll('[id^="btn-facility-"]').forEach(btn => {
-            btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-        });
-        const currentBtn = document.getElementById(`btn-facility-${facility.id}`);
-        if (currentBtn) {
-            currentBtn.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-        }
-
-        // Remove active styling from any lingkungan items
-        lingkunganData.forEach(d => {
-            const btn = document.getElementById(`btn-lingkungan-${d.id}`);
-            if (btn) btn.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'dark:border-emerald-500/80', 'dark:bg-emerald-950/40');
-        });
-    }
-
-    function focusLingkungan(lingkunganId) {
-        const layer = layers[lingkunganId];
-        const lingkungan = lingkunganData.find(d => d.id === lingkunganId);
-        
-        if (lingkungan) {
+        if (village) {
             if (layer) {
                 map.fitBounds(layer.getBounds());
                 layer.openPopup();
             }
-            highlightLingkunganInfo(lingkungan);
+            highlightVillageInfo(village);
         }
     }
 </script>

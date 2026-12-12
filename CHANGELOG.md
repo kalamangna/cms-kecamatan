@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-12
+
+### Ditambahkan
+- **Polygon GeoJSON Wilayah Kecamatan dan Desa/Kelurahan (`ManageProfile`, `VillageDirectory`, `VillageDirectoryForm`, `VillageDirectoriesTable`, `peta.blade.php`, migrasi `add_geojson_to_village_directories_table`)**: Menambahkan input `village_latitude`, `village_longitude`, dan `village_geojson` pada tab *Karakteristik & Wilayah* di `Profil Kecamatan`, menambahkan kolom dan input `geojson` beserta status `Terpetakan` / `Belum` per desa/kelurahan, serta merender polygon berwarna dan interaktif di halaman `/peta` dengan label adaptif (`Desa`, `Kelurahan`, atau `Desa dan Kelurahan`).
+
+### Dihapus
+- **Modul Fasilitas Umum (`PublicFacility`, `PublicFacilityPolicy`, `PublicFacilityResource`, migrasi `drop_public_facilities_table`)**: Menghapus modul dan tabel `public_facilities` beserta tab `Fasilitas Umum` dari halaman `/peta` agar peta kecamatan berfokus pada batas wilayah kecamatan serta desa dan kelurahan.
+
 ## [1.3.4] - 2026-12-11
 
 ### Diperbaiki

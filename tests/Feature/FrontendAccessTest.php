@@ -91,6 +91,6 @@ class FrontendAccessTest extends TestCase
         $response = $this->get('/peta');
         $response->assertStatus(200);
         $response->assertSee('Peta');
-        $response->assertSee('Fasilitas Umum');
+        $response->assertSee('Desa dan Kelurahan');
     }
 }

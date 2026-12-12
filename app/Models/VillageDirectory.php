@@ -21,6 +21,7 @@ class VillageDirectory extends Model
         'website_url',
         'area_sq_km',
         'population_count',
+        'geojson',
         'order',
         'is_active',
     ];

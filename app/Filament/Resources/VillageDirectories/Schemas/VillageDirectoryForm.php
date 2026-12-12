@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\VillageDirectories\Schemas;
 
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
@@ -56,6 +57,14 @@ class VillageDirectoryForm
                                     ->numeric()
                                     ->minValue(0)
                                     ->nullable(),
+                                Textarea::make('geojson')
+                                    ->label('Data GeoJSON Polygon')
+                                    ->rows(4)
+                                    ->placeholder('{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [...]}}')
+                                    ->helperText('Tempel data GeoJSON batas wilayah desa atau kelurahan dalam format WGS 84.')
+                                    ->json()
+                                    ->nullable()
+                                    ->columnSpanFull(),
                                 Toggle::make('is_active')
                                     ->label('Status Aktif')
                                     ->default(true),

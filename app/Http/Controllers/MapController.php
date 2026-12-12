@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PublicFacility;
 use App\Models\VillageDirectory;
 use App\Services\TenantContext;
 use Illuminate\Support\Facades\Cache;
@@ -21,10 +20,6 @@ class MapController extends Controller
                 ->get();
         });
 
-        $facilities = Cache::remember($tenant->cacheKey('map_facilities'), 3600, function () {
-            return PublicFacility::all();
-        });
-
-        return view('pages.peta', compact('villageDirectories', 'facilities'));
+        return view('pages.peta', compact('villageDirectories'));
     }
 }

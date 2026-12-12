@@ -15,7 +15,6 @@ use App\Models\Official;
 use App\Models\PopupInfographic;
 use App\Models\Post;
 use App\Models\Publication;
-use App\Models\PublicFacility;
 use App\Models\Service;
 use App\Models\ServiceRequirement;
 use App\Models\Setting;
@@ -313,15 +312,6 @@ class AppServiceProvider extends ServiceProvider
         PopupInfographic::saved($clearHomeData);
         PopupInfographic::deleted($clearHomeData);
 
-        PublicFacility::saved(function () use ($cacheKey) {
-            Cache::forget($cacheKey('office_facility_coords'));
-            Cache::forget($cacheKey('map_facilities'));
-        });
-        PublicFacility::deleted(function () use ($cacheKey) {
-            Cache::forget($cacheKey('office_facility_coords'));
-            Cache::forget($cacheKey('map_facilities'));
-        });
-
         Setting::saved(function () use ($cacheKey) {
             Cache::forget($cacheKey('site_settings_all'));
         });
@@ -401,24 +391,8 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
 
-            $officeFacility = Cache::remember($cacheKey('office_facility_coords'), 86400, function () {
-                try {
-                    return PublicFacility::select(['latitude', 'longitude'])
-                        ->where(function ($q) {
-                            $q->where('type', 'like', '%kantor%')
-                                ->orWhere('name', 'like', '%kantor%');
-                        })
-                        ->whereNotNull('latitude')
-                        ->whereNotNull('longitude')
-                        ->first();
-                } catch (\Throwable $e) {
-                    return null;
-                }
-            });
-
             $view->with([
                 'visitor_stats' => $visitorStats,
-                'office_facility' => $officeFacility,
             ]);
         });
 
