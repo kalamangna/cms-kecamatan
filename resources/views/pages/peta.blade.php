@@ -142,7 +142,14 @@
         const centerLat = {{ $site_settings['village_latitude'] ?? '-5.23' }};
         const centerLng = {{ $site_settings['village_longitude'] ?? '120.21' }};
 
-        map = L.map('spatialMap').setView([centerLat, centerLng], 12);
+        map = L.map('spatialMap', { scrollWheelZoom: false }).setView([centerLat, centerLng], 12);
+
+        map.on('click', function () {
+            map.scrollWheelZoom.enable();
+        });
+        map.on('mouseout', function () {
+            map.scrollWheelZoom.disable();
+        });
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -166,17 +173,32 @@
                         fillColor: color,
                         fillOpacity: 0.22
                     }
-                }).bindPopup(`
-                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-[170px]">
-                        <span class="text-[9px] font-black uppercase tracking-wider text-slate-400 block">${village.type === 'kelurahan' ? 'Kelurahan' : 'Desa'}</span>
-                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100 mt-0.5">${label}</h5>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Pimpinan: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
-                        ${village.population_count ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.population_count).toLocaleString('id-ID')} Jiwa</span></p>` : ''}
-                        ${village.website_url ? `<a href="${village.website_url}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-primary-600 hover:underline">Buka Portal</a>` : ''}
+                })
+                .bindTooltip(label, {
+                    sticky: true,
+                    direction: 'top',
+                    className: 'font-sans text-xs font-bold'
+                })
+                .bindPopup(`
+                    <div class="p-2 text-slate-800 dark:text-slate-200 font-sans min-w-44 space-y-1">
+                        <h5 class="font-heading font-black text-sm text-slate-900 dark:text-slate-100">${label}</h5>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${village.type === 'kelurahan' ? 'Lurah' : 'Kepala Desa'}: <span class="font-semibold text-slate-700 dark:text-slate-200">${village.head_name || '-'}</span></p>
+                        ${village.area_sq_km ? `<p class="text-xs text-slate-500 dark:text-slate-400">Luas: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.area_sq_km).toLocaleString('id-ID')} Km²</span></p>` : ''}
+                        ${village.population_count ? `<p class="text-xs text-slate-500 dark:text-slate-400">Penduduk: <span class="font-semibold text-slate-700 dark:text-slate-200">${Number(village.population_count).toLocaleString('id-ID')} Jiwa</span></p>` : ''}
+                        ${village.website_url ? `<a href="${village.website_url}" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline">Buka Portal</a>` : ''}
                     </div>
                 `);
 
+                layer.on('mouseover', function () {
+                    layer.setStyle({ weight: 3, fillOpacity: 0.38 });
+                });
+
+                layer.on('mouseout', function () {
+                    layer.setStyle({ weight: 2, fillOpacity: 0.22 });
+                });
+
                 layer.on('click', function () {
+                    map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
                     highlightVillageInfo(village);
                 });
 
@@ -189,6 +211,26 @@
 
         if (villageLayerGroup.getLayers().length > 0) {
             map.fitBounds(villageLayerGroup.getBounds(), { padding: [30, 30] });
+
+            const resetControl = L.control({ position: 'topleft' });
+            resetControl.onAdd = function () {
+                const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+                const link = L.DomUtil.create('a', '', container);
+                link.href = '#';
+                link.title = 'Reset Zoom';
+                link.setAttribute('aria-label', 'Reset zoom peta');
+                link.innerHTML = '<i class="fa-solid fa-expand text-xs"></i>';
+                link.style.display = 'flex';
+                link.style.alignItems = 'center';
+                link.style.justifyContent = 'center';
+                L.DomEvent.on(link, 'click', function (e) {
+                    L.DomEvent.preventDefault(e);
+                    map.closePopup();
+                    map.fitBounds(villageLayerGroup.getBounds(), { padding: [30, 30] });
+                });
+                return container;
+            };
+            resetControl.addTo(map);
         }
     });
 
@@ -244,10 +286,17 @@
 
         if (village) {
             if (layer) {
-                map.fitBounds(layer.getBounds());
+                map.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 15 });
                 layer.openPopup();
             }
             highlightVillageInfo(village);
+
+            if (window.innerWidth < 1024) {
+                const mapEl = document.getElementById('spatialMap');
+                if (mapEl) {
+                    mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
         }
     }
 </script>

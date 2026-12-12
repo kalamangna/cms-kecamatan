@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.2] - 2026-12-12
+
+### Diperbaiki
+- **Interaksi Zoom, Tooltip, Auto-Scroll, dan Popup Peta (`/peta`)**: Menambahkan tooltip *hover* dan efek sorot pada polygon desa/kelurahan, pembatasan `maxZoom: 15` serta `padding` saat fokus wilayah, tombol Reset Zoom, `scrollWheelZoom` pintar (aktif saat diklik), auto-scroll halus ke peta di layar mobile/tablet, serta perapian isi popup (label `Kepala Desa`/`Lurah`, luas wilayah, dan kontras tautan mode gelap).
+
 ## [1.4.1] - 2026-12-12
 
 ### Diubah
