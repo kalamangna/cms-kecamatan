@@ -6,7 +6,6 @@ use App\Models\Setting;
 use Filament\Actions\Action;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -95,22 +94,6 @@ class ManageProfile extends Page implements HasForms
                                     ])
                                     ->searchable()
                                     ->native(false),
-                                TextInput::make('village_latitude')
-                                    ->label('Latitude Pusat Peta')
-                                    ->placeholder('-5.234567')
-                                    ->helperText('Koordinat lintang kantor atau titik tengah kecamatan.'),
-                                TextInput::make('village_longitude')
-                                    ->label('Longitude Pusat Peta')
-                                    ->placeholder('120.214567')
-                                    ->helperText('Koordinat bujur kantor atau titik tengah kecamatan.'),
-                                Textarea::make('village_geojson')
-                                    ->label('Data GeoJSON Batas Kecamatan')
-                                    ->rows(5)
-                                    ->placeholder('{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [...]}}')
-                                    ->helperText('Tempel data GeoJSON batas wilayah kecamatan dalam format WGS 84.')
-                                    ->json()
-                                    ->nullable()
-                                    ->columnSpanFull(),
                             ]),
                     ])->columnSpanFull(),
             ])

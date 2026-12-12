@@ -148,27 +148,7 @@
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        const boundaryLayerGroup = L.featureGroup().addTo(map);
         const villageLayerGroup = L.featureGroup().addTo(map);
-
-        @if(!empty($site_settings['village_geojson']))
-        try {
-            const rawVillageGeoJson = @json($site_settings['village_geojson']);
-            const villageBoundaryObj = typeof rawVillageGeoJson === 'string' ? JSON.parse(rawVillageGeoJson) : rawVillageGeoJson;
-            L.geoJSON(villageBoundaryObj, {
-                style: {
-                    color: '#0f172a',
-                    weight: 4,
-                    dashArray: '8, 8',
-                    opacity: 0.9,
-                    fillColor: 'transparent',
-                    fillOpacity: 0
-                }
-            }).addTo(boundaryLayerGroup);
-        } catch (e) {
-            console.error('Failed to parse boundary GeoJSON:', e);
-        }
-        @endif
 
         villageDirectoryData.forEach((village, idx) => {
             const color = villageColors[idx % villageColors.length];
@@ -207,22 +187,8 @@
             }
         });
 
-        const allBoundsGroup = L.featureGroup();
-        if (villageLayerGroup.getLayers().length > 0) allBoundsGroup.addLayer(villageLayerGroup);
-        if (boundaryLayerGroup.getLayers().length > 0) allBoundsGroup.addLayer(boundaryLayerGroup);
-        if (allBoundsGroup.getLayers().length > 0) {
-            map.fitBounds(allBoundsGroup.getBounds(), { padding: [30, 30] });
-        }
-
-        const overlayMaps = {};
-        @if(!empty($site_settings['village_geojson']))
-        overlayMaps['Batas Wilayah Kecamatan'] = boundaryLayerGroup;
-        @endif
         if (villageLayerGroup.getLayers().length > 0) {
-            overlayMaps['Batas {{ $directoryLabel }}'] = villageLayerGroup;
-        }
-        if (Object.keys(overlayMaps).length > 1) {
-            L.control.layers(null, overlayMaps, { collapsed: true }).addTo(map);
+            map.fitBounds(villageLayerGroup.getBounds(), { padding: [30, 30] });
         }
     });
 

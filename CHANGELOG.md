@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-12
+
+### Diubah
+- **Penyatuan Sumber Polygon Peta (`ManageProfile`, `peta.blade.php`)**: Menghapus field `village_geojson`, `village_latitude`, dan `village_longitude` dari halaman `Profil Kecamatan` serta layer terpisah pada `/peta` sehingga peta kecamatan terpusat dari gabungan polygon masing-masing desa dan kelurahan di `Daftar Desa dan Kelurahan`.
+
 ## [1.4.0] - 2026-12-12
 
 ### Ditambahkan
