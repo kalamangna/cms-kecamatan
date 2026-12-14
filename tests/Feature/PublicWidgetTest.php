@@ -73,7 +73,7 @@ class PublicWidgetTest extends TestCase
         $response = $this->getJson('/api/widgets/public-info');
 
         $response->assertOk()
-            ->assertJsonPath('weather.location', 'Tassililu, Sinjai Barat')
+            ->assertJsonPath('weather.location', 'Kecamatan Sinjai Barat')
             ->assertJsonPath('weather.temp', 24)
             ->assertJsonPath('weather.wind_speed', '4,2')
             ->assertJsonPath('quake.magnitude', '4,8')

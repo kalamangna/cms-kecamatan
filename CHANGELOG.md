@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.5.2] - 2026-12-14
+
+### Diperbaiki
+- **Label Lokasi Cuaca BMKG (`PublicWidgetService`)**: Menampilkan nama kecamatan (`Kecamatan <nama>`) tanpa nama desa/kelurahan ibu kota kecamatan pada widget prakiraan cuaca.
+
 ## [1.5.1] - 2026-12-14
 
 ### Ditambahkan

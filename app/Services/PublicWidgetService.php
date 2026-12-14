@@ -162,7 +162,7 @@ class PublicWidgetService
             $code = self::DEFAULT_ADM4_CODE;
         }
 
-        $cacheKey = 'widget_bmkg_weather_'.$code;
+        $cacheKey = 'widget_bmkg_weather_kec_'.$code;
         if (Cache::has($cacheKey)) {
             $cached = Cache::get($cacheKey);
 
@@ -210,13 +210,11 @@ class PublicWidgetService
             });
 
             $current = $slots[0];
-            $areaName = collect([
-                data_get($location, 'desa'),
-                data_get($location, 'kecamatan'),
-            ])->filter()->implode(', ');
+            $kecamatanName = trim((string) data_get($location, 'kecamatan'));
+            $areaName = $kecamatanName !== '' ? 'Kecamatan '.$kecamatanName : 'Kabupaten Sinjai';
 
             $result = [
-                'location' => $areaName !== '' ? $areaName : 'Kabupaten Sinjai',
+                'location' => $areaName,
                 'weather_desc' => (string) ($current['weather_desc'] ?? 'Cerah Berawan'),
                 'temp' => (int) ($current['t'] ?? 0),
                 'humidity' => (int) ($current['hu'] ?? 0),
