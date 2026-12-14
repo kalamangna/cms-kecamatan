@@ -835,6 +835,9 @@
         @endif
     </div>
 
+    {{-- 6.5 INFORMASI HARIAN (CUACA, GEMPA BMKG, JADWAL SHALAT) --}}
+    <x-public-info-widget />
+
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- LIGHTBOX MODAL WITH SLIDER --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
