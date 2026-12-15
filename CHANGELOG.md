@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2026-12-15
+
+### Diperbaiki
+- **Resolusi Tenant Halaman 404 (`bootstrap/app.php`)**: Memindahkan `ResolveKecamatan` ke global middleware agar konteks kecamatan tetap terdeteksi saat rute tidak ditemukan dan halaman 404 tidak menampilkan data tenant lain dari cache global.
+
 ## [1.6.0] - 2026-12-14
 
 ### Ditambahkan
