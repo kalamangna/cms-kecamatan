@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agenda;
 use App\Models\Announcement;
 use App\Models\Gallery;
 use App\Models\Official;
@@ -33,6 +34,13 @@ class HomeController extends Controller
                 ->take(5)
                 ->get();
 
+            $upcomingAgendas = Agenda::published()
+                ->whereRaw('COALESCE(end_date, start_date) >= ?', [now()->toDateString()])
+                ->orderBy('start_date')
+                ->orderBy('start_time')
+                ->take(4)
+                ->get();
+
             $villageHead = Official::where('level', 1)
                 ->orderBy('order')
                 ->first();
@@ -59,6 +67,7 @@ class HomeController extends Controller
                 'featuredPost' => $allPosts->first(),
                 'recentPosts' => $allPosts->skip(1)->values(),
                 'announcements' => $announcements,
+                'upcomingAgendas' => $upcomingAgendas,
                 'villageHead' => $villageHead,
                 'villageDirectories' => $villageDirectories,
                 'totalWilayah' => $totalWilayah,
