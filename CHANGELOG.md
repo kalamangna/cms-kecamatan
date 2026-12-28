@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.7.2] - 2026-12-28
+
+### Diperbaiki
+- **Widget Informasi Publik (`public-info-widget.blade.php`)**: Memulihkan isi komponen widget cuaca, gempa, dan jadwal shalat yang terhapus pada rilis `1.7.1` sekaligus mempertahankan perbaikan grid `grid-cols-3 sm:grid-cols-5`, ukuran label `text-[11px]`, dan kontras `text-slate-500 dark:text-slate-400`.
+
 ## [1.7.1] - 2026-12-28
 
 ### Ditambahkan
