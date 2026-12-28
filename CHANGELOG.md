@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.7.3] - 2026-12-28
+
+### Diperbaiki
+- **Jarak & Struktur Wrapper Beranda (`home.blade.php`)**: Memindahkan `<x-public-info-widget />` ke luar wrapper `<div>` **Galeri** (menjaga lightbox modal di dalam `x-data` galeri) agar tombol **Semua Galeri** memiliki padding bawah normal sebelum **Informasi Terkini** dan menghilangkan *double padding* di bagian bawah halaman.
+
 ## [1.7.2] - 2026-12-28
 
 ### Diperbaiki
