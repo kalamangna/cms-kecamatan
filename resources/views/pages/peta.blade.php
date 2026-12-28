@@ -51,7 +51,7 @@
                             <i class="fa-solid fa-map-location-dot text-primary-600 dark:text-primary-400"></i>
                             <span>{{ $directoryLabel }}</span>
                         </h2>
-                        <span class="text-xs font-bold text-slate-400 dark:text-slate-500 tabular-nums">{{ $villageDirectories->count() }}</span>
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">{{ $villageDirectories->count() }}</span>
                     </div>
 
                     <div class="space-y-1.5 max-h-[300px] overflow-y-auto pr-1">

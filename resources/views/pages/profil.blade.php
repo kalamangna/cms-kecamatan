@@ -107,9 +107,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-map-location-dot"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Luas Wilayah</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Luas Wilayah</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $site_settings['village_area'] ?? '—' }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
             </div>
 
             {{-- Populasi --}}
@@ -117,9 +117,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-users"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Populasi</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Populasi</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalPenduduk ?? 0, 0, ',', '.') }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">Jiwa</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Jiwa</p>
             </div>
 
             {{-- Jumlah Desa dan Kelurahan --}}
@@ -127,7 +127,7 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-map-pin"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Wilayah Administratif</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Wilayah Administratif</p>
                 <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalWilayah ?? 0, 0, ',', '.') }}</p>
                 @php
                     $wilayahBreakdown = collect([
@@ -135,7 +135,7 @@
                         ($totalKelurahan ?? 0) > 0 ? number_format($totalKelurahan, 0, ',', '.') . ' Kelurahan' : null,
                     ])->filter()->implode(', ');
                 @endphp
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-xs mt-1">{{ $wilayahBreakdown !== '' ? $wilayahBreakdown : 'Belum ada data' }}</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-xs mt-1">{{ $wilayahBreakdown !== '' ? $wilayahBreakdown : 'Belum ada data' }}</p>
             </div>
 
             {{-- Topografi --}}
@@ -143,9 +143,9 @@
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
                     <i class="fa-solid fa-mountain-sun"></i>
                 </div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">Topografi</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Topografi</p>
                 <p class="text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2.5 line-clamp-2" title="{{ $site_settings['village_topography'] ?? '—' }}">{{ $site_settings['village_topography'] ?? '—' }}</p>
-                <p class="text-slate-400 dark:text-slate-500 font-bold text-sm mt-1">Wilayah</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Wilayah</p>
             </div>
         </div>
 
