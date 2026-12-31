@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.10.3] - 2026-12-31
+
+### Diubah
+- **Header Aksi Permohonan Layanan (`ListServiceRequests`, `ServiceRecapAction`)**: Menghapus tombol `Unduh Rekap PDF` (`exportRegisterPdf`) dan `Unduh Rekap Excel` (`exportRegisterExcel`) beserta `getRegisterFilterFormSchema()` agar hanya tersisa satu tombol `Rekap PDF` seragam dengan `cms-desa`.
+
 ## [1.10.2] - 2026-12-31
 
 ### Diubah
