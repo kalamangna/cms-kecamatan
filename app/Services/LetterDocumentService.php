@@ -575,7 +575,7 @@ class LetterDocumentService
         return $segments !== [] ? implode(', ', $segments) : '-';
     }
 
-    private function resolveWebsiteDomain(): string
+    public function resolveWebsiteDomain(): string
     {
         $rawUrl = (string) (url('/') ?: config('app.url'));
         $host = parse_url($rawUrl, PHP_URL_HOST);
@@ -601,7 +601,7 @@ class LetterDocumentService
      */
     private static array $logoDataUriCache = [];
 
-    private function resolveVillageLogoDataUri(?string $logoPath): ?string
+    public function resolveVillageLogoDataUri(?string $logoPath): ?string
     {
         $candidates = [
             public_path('img/sinjai.png'),
@@ -649,7 +649,7 @@ class LetterDocumentService
         return null;
     }
 
-    private function generateQrCodeDataUri(string $url): ?string
+    public function generateQrCodeDataUri(string $url): ?string
     {
         try {
             $options = new QROptions([
