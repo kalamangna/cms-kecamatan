@@ -39,8 +39,8 @@ class DatasetForm
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
-                            ->placeholder('2026')
-                            ->default(2026)
+                            ->placeholder((string) date('Y'))
+                            ->default((int) date('Y'))
                             ->readOnly()
                             ->dehydrated()
                             ->length(4)
