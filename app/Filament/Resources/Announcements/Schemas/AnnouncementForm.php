@@ -17,7 +17,6 @@ class AnnouncementForm
                 Section::make('Informasi Pengumuman')
                     ->schema([
                         TextInput::make('title')->label('Judul')
-                            ->placeholder('Himbauan Kebersihan Lingkungan dan Kerja Bakti Kecamatan')
                             ->required()
                             ->columnSpanFull(),
                         RichEditor::make('content')->label('Isi Pengumuman')

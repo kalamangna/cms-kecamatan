@@ -34,12 +34,10 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('title')->label('Judul Dataset')
-                            ->placeholder('Daftar Desa dan Kelurahan Kecamatan')
                             ->required()
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
-                            ->placeholder((string) date('Y'))
                             ->default((int) date('Y'))
                             ->readOnly()
                             ->dehydrated()
@@ -47,11 +45,9 @@ class DatasetForm
                             ->required(),
 
                         TextInput::make('source')->label('Instansi Sumber Data')
-                            ->placeholder('Pemerintah Kecamatan')
                             ->default('Pemerintah Kecamatan'),
 
                         Textarea::make('description')->label('Deskripsi Ringkas Dataset')
-                            ->placeholder('Jelaskan cakupan dan peruntukan dataset ini...')
                             ->rows(3)
                             ->columnSpanFull(),
                     ]),

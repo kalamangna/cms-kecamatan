@@ -22,7 +22,6 @@ class VillageDirectoryForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Wilayah')
-                                    ->placeholder('Bongki')
                                     ->required()
                                     ->maxLength(255),
                                 Select::make('type')
@@ -35,7 +34,6 @@ class VillageDirectoryForm
                                     ->required(),
                                 TextInput::make('head_name')
                                     ->label('Kepala Desa atau Lurah')
-                                    ->placeholder('Andi Ahmad, S.Sos')
                                     ->maxLength(255)
                                     ->nullable(),
                                 TextInput::make('website_url')
@@ -53,7 +51,6 @@ class VillageDirectoryForm
                                     ->nullable(),
                                 TextInput::make('population_count')
                                     ->label('Jumlah Penduduk')
-                                    ->placeholder('2500')
                                     ->numeric()
                                     ->minValue(0)
                                     ->nullable(),

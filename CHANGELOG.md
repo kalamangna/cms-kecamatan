@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.10.1] - 2026-12-31
+
+### Diubah
+- **Placeholder Form Publik & Pencarian (11 halaman)**: Menghapus contoh teks umum pada form buku tamu, pengaduan, PPID, survei IKM, dan pengajuan layanan; menyeragamkan format NIK (`16 digit angka`) dan email (`nama@email.com`); menyeragamkan pencarian menjadi `Cari <objek>`; serta menaikkan kontras ke `placeholder-slate-500 dark:placeholder-slate-400`.
+- **Placeholder Form Panel Admin (26 berkas Filament)**: Menghapus contoh umum, angka, rupiah, dan kata sandi pada form pengaturan, profil, login, layanan, direktori desa, indikator statistik, dan konten; mempertahankan format khusus serta label `Pilih ...` pada `Select`.
+
 ## [1.10.0] - 2026-12-31
 
 ### Ditambahkan

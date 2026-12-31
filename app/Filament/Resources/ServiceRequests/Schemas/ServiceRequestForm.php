@@ -45,7 +45,7 @@ class ServiceRequestForm
                                     ->schema([
                                         TextInput::make('nik')
                                             ->label('NIK')
-                                            ->placeholder('16 digit NIK')
+                                            ->placeholder('16 digit angka')
                                             ->required()
                                             ->maxLength(16)
                                             ->rule('digits:16')
@@ -54,7 +54,6 @@ class ServiceRequestForm
                                             ->columnSpan(1),
                                         TextInput::make('name')
                                             ->label('Nama Lengkap')
-                                            ->placeholder('Budi Santoso')
                                             ->required()
                                             ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false)
                                             ->columnSpan(1),
@@ -86,7 +85,6 @@ class ServiceRequestForm
                                             ->schema([
                                                 TextInput::make('letter_payload.place_of_birth')
                                                     ->label('Tempat Lahir')
-                                                    ->placeholder('Sinjai')
                                                     ->maxLength(100)
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                                 DatePicker::make('letter_payload.date_of_birth')
@@ -126,13 +124,11 @@ class ServiceRequestForm
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                                 TextInput::make('letter_payload.job')
                                                     ->label('Pekerjaan')
-                                                    ->placeholder('Wiraswasta')
                                                     ->maxLength(100)
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                             ]),
                                         TextInput::make('letter_payload.address')
                                             ->label('Alamat')
-                                            ->placeholder('Jl. Persatuan Raya No. 5, Kel. Biringere, Kec. Sinjai Utara')
                                             ->maxLength(255)
                                             ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false)
                                             ->columnSpanFull(),
@@ -150,7 +146,6 @@ class ServiceRequestForm
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                                 TextInput::make('letter_payload.village_name_detail')
                                                     ->label('Desa atau Kelurahan')
-                                                    ->placeholder('Biringere')
                                                     ->maxLength(100)
                                                     ->disabled(fn ($record): bool => $record?->isTteSigned() ?? false),
                                             ]),
@@ -196,7 +191,6 @@ class ServiceRequestForm
 
                                 Textarea::make('admin_response')
                                     ->label('Catatan Petugas')
-                                    ->placeholder('Foto KTP buram, silakan ajukan ulang dengan foto yang jelas')
                                     ->rows(2)
                                     ->maxLength(1000)
                                     ->live(onBlur: true)

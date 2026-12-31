@@ -28,13 +28,11 @@ class IndicatorsRelationManager extends RelationManager
             ->components([
                 TextInput::make('name')
                     ->label('Nama Indikator')
-                    ->placeholder('SD atau MI')
                     ->required()
                     ->maxLength(255)
                     ->columnSpanFull(),
                 TextInput::make('unit')
                     ->label('Satuan')
-                    ->placeholder('Unit')
                     ->default('Unit')
                     ->maxLength(50),
                 Toggle::make('is_active')
@@ -47,7 +45,6 @@ class IndicatorsRelationManager extends RelationManager
                     ->schema([
                         TextInput::make('year')
                             ->label('Tahun')
-                            ->placeholder((string) date('Y'))
                             ->numeric()
                             ->default((int) date('Y'))
                             ->minValue(2000)
@@ -55,7 +52,6 @@ class IndicatorsRelationManager extends RelationManager
                             ->required(),
                         TextInput::make('value')
                             ->label('Nilai')
-                            ->placeholder('150')
                             ->numeric()
                             ->default(0)
                             ->minValue(0)
@@ -79,8 +75,7 @@ class IndicatorsRelationManager extends RelationManager
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('unit')
-                    ->label('Satuan')
-                    ->placeholder('-'),
+                    ->label('Satuan'),
                 TextColumn::make('data_count')
                     ->label('Tahun Terisi')
                     ->counts('data'),

@@ -19,14 +19,12 @@ class StatisticCategoryForm
                     ->schema([
                         TextInput::make('name')
                             ->label('Nama Kategori')
-                            ->required()
-                            ->placeholder('Pendidikan atau Kesehatan'),
+                            ->required(),
                         Toggle::make('is_active')
                             ->label('Status Publik')
                             ->default(true),
                         Textarea::make('description')
                             ->label('Deskripsi')
-                            ->placeholder('Data fasilitas pendidikan dan kesehatan di wilayah kecamatan')
                             ->rows(3),
                     ])
                     ->columns(1)

@@ -79,7 +79,6 @@ class EditServiceRequest extends EditRecord
                         }),
                     TextInput::make('passphrase')
                         ->label('Passphrase BSrE')
-                        ->placeholder('Passphrase TTE')
                         ->password()
                         ->revealable()
                         ->required(),
@@ -149,7 +148,6 @@ class EditServiceRequest extends EditRecord
                 ->form([
                     Textarea::make('reason')
                         ->label('Alasan Pencabutan')
-                        ->placeholder('Kesalahan penulisan data atau pembatalan permohonan')
                         ->required()
                         ->rows(3),
                 ])
