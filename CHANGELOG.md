@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.9] - 2027-01-01
+
+### Ditambahkan
+- **Penjadwalan Sinkronisasi SIMPEG (`routes/console`)**: Jadwalkan `simpeg:sync` bulanan setiap tanggal 1 pukul `05:30` dengan `withoutOverlapping()`.
+
+### Diubah
+- **Pengaturan Admin (`ManageSettings`)**: Kunci seluruh field tab `Identitas Kecamatan` khusus `super_admin` (`disabled` dan `dehydrated(false)`), hapus tab `Integrasi SIMPEG` beserta field `simpeg_keyword` yang tidak memiliki kolom di tabel `kecamatans` (data `simpeg_unit_id` tetap dibaca `SimpegService` dari tabel `kecamatans`), serta hapus input `ppid_parent_portal_label` dan `ppid_parent_portal_url`.
+- **Halaman PPID (`pages/ppid`)**: Samakan fallback tombol portal PPID induk ke `https://ppidkab.sinjaikab.go.id/` (`PPID Sinjai`).
+
 ## [1.11.8] - 2027-01-01
 
 ### Ditambahkan

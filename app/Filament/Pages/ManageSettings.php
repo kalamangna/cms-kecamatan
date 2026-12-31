@@ -3,16 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Exceptions\BsreException;
-use App\Exceptions\SimpegException;
-use App\Models\Kecamatan;
 use App\Models\Official;
 use App\Models\Setting;
 use App\Services\BsreService;
 use App\Services\LetterNumberService;
-use App\Services\SimpegService;
 use App\Services\TenantContext;
 use Filament\Actions\Action;
-use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
@@ -64,12 +60,6 @@ class ManageSettings extends Page implements HasForms
             }
         }
 
-        $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
-        if ($tenant instanceof Kecamatan) {
-            $settings['simpeg_unit_id'] = $tenant->simpeg_unit_id;
-            $settings['simpeg_keyword'] = $tenant->simpeg_keyword ?: $tenant->name;
-        }
-
         $this->form->fill($settings);
     }
 
@@ -85,7 +75,9 @@ class ManageSettings extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_name')
                                     ->label('Nama Kecamatan')
-                                    ->helperText('Nama resmi kecamatan, tanpa kata "Kecamatan".')
+                                    ->helperText('Nama resmi kecamatan, tanpa kata "Kecamatan". Hanya dapat diubah oleh Super Admin.')
+                                    ->disabled(fn (): bool => ! auth()->user()?->hasRole('super_admin'))
+                                    ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                     ->columnSpanFull(),
                                 Grid::make(2)
                                     ->schema([
@@ -100,6 +92,8 @@ class ManageSettings extends Page implements HasForms
 
                                                 return $opts;
                                             })
+                                            ->disabled(fn (): bool => ! auth()->user()?->hasRole('super_admin'))
+                                            ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                             ->searchable()
                                             ->preload()
                                             ->live()
@@ -115,7 +109,8 @@ class ManageSettings extends Page implements HasForms
 
                                                 return $opts;
                                             })
-                                            ->disabled(fn (Get $get) => ! $get('province_name'))
+                                            ->disabled(fn (Get $get): bool => ! auth()->user()?->hasRole('super_admin') || ! $get('province_name'))
+                                            ->dehydrated(fn (): bool => (bool) auth()->user()?->hasRole('super_admin'))
                                             ->searchable()
                                             ->preload(),
                                     ])
@@ -280,53 +275,6 @@ class ManageSettings extends Page implements HasForms
                                             })
                                     ),
                             ]),
-                        Tabs\Tab::make('Integrasi SIMPEG')
-                            ->icon('heroicon-o-users')
-                            ->columns(['default' => 1, 'md' => 2])
-                            ->components([
-                                TextInput::make('simpeg_unit_id')
-                                    ->label('Kode Unit Kerja SIMPEG')
-                                    ->maxLength(20),
-                                TextInput::make('simpeg_keyword')
-                                    ->label('Kata Kunci Tambahan SIMPEG')
-                                    ->maxLength(100)
-                                    ->suffixAction(
-                                        Action::make('checkSimpegConnection')
-                                            ->label('Cek Koneksi SIMPEG')
-                                            ->icon('heroicon-o-signal')
-                                            ->color('info')
-                                            ->action(function (Get $get, SimpegService $simpegService): void {
-                                                $unitId = trim((string) $get('simpeg_unit_id'));
-                                                $keyword = trim((string) $get('simpeg_keyword'));
-
-                                                if ($unitId === '') {
-                                                    Notification::make()
-                                                        ->danger()
-                                                        ->title('Konfigurasi SIMPEG belum lengkap')
-                                                        ->body('Isi kode unit kerja SIMPEG terlebih dahulu.')
-                                                        ->send();
-
-                                                    return;
-                                                }
-
-                                                try {
-                                                    $rows = $simpegService->fetchByUnit($unitId);
-                                                    $matched = $simpegService->filterForKecamatan($rows, $keyword);
-                                                    Notification::make()
-                                                        ->success()
-                                                        ->title('Koneksi SIMPEG berhasil')
-                                                        ->body('Terdeteksi '.count($matched).' pegawai kantor kecamatan dari '.count($rows).' pegawai unit.')
-                                                        ->send();
-                                                } catch (SimpegException $e) {
-                                                    Notification::make()
-                                                        ->danger()
-                                                        ->title('Koneksi SIMPEG gagal')
-                                                        ->body($e->getMessage())
-                                                        ->send();
-                                                }
-                                            })
-                                    ),
-                            ]),
                         Tabs\Tab::make('PPID')
                             ->icon('heroicon-o-document-magnifying-glass')
                             ->columns(['default' => 1, 'md' => 2])
@@ -344,14 +292,6 @@ class ManageSettings extends Page implements HasForms
                                     ->downloadable()
                                     ->openable()
                                     ->helperText('Format PDF maksimal 5 MB.'),
-                                TextInput::make('ppid_parent_portal_label')
-                                    ->label('Label Portal PPID Induk')
-                                    ->maxLength(100),
-                                TextInput::make('ppid_parent_portal_url')
-                                    ->label('URL Portal PPID Induk')
-                                    ->placeholder('https://ppid.contohkab.go.id')
-                                    ->url()
-                                    ->maxLength(255),
                                 RichEditor::make('ppid_structure')
                                     ->label('Profil, Tugas, dan Struktur PPID Pelaksana')
                                     ->columnSpanFull(),
@@ -399,16 +339,7 @@ class ManageSettings extends Page implements HasForms
     public function save(): void
     {
         $data = $this->form->getState();
-
-        $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
-        if ($tenant instanceof Kecamatan) {
-            $tenant->update([
-                'simpeg_unit_id' => trim((string) ($data['simpeg_unit_id'] ?? '')) ?: null,
-                'simpeg_keyword' => trim((string) ($data['simpeg_keyword'] ?? '')) ?: null,
-            ]);
-        }
-
-        unset($data['simpeg_unit_id'], $data['simpeg_keyword'], $data['tte_default_signer_official_id']);
+        unset($data['tte_default_signer_official_id']);
 
         if (isset($data['village_name'])) {
             $data['district_name'] = $data['village_name'];
