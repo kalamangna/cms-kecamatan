@@ -172,12 +172,7 @@
                     "addressCountry": "ID"
                 },
                 "telephone": "{{ $site_settings['village_phone'] ?? '' }}",
-                "sameAs": {!! json_encode(array_values(array_filter([
-                    $site_settings['social_facebook'] ?? null,
-                    $site_settings['social_instagram'] ?? null,
-                    $site_settings['social_youtube'] ?? null,
-                    $site_settings['social_tiktok'] ?? null,
-                ])), JSON_UNESCAPED_SLASHES) !!},
+                "sameAs": {!! json_encode(array_column(\App\Helpers\SocialLinkHelper::active($site_settings ?? []), 'url'), JSON_UNESCAPED_SLASHES) !!},
                 "hasMap": {!! json_encode(is_numeric($site_settings['village_latitude'] ?? null) && is_numeric($site_settings['village_longitude'] ?? null) ? 'https://www.google.com/maps/search/?api=1&query=' . ((float) $site_settings['village_latitude']) . ',' . ((float) $site_settings['village_longitude']) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim(implode(' ', array_filter([$vName !== '' ? 'Kecamatan ' . $vName : ($distName !== '' ? 'Kecamatan ' . $distName : ''), $regName !== '' ? 'Kabupaten ' . $regName : ''])))), JSON_UNESCAPED_SLASHES) !!}@if(is_numeric($site_settings['village_latitude'] ?? null) && is_numeric($site_settings['village_longitude'] ?? null)),
                 "geo": {
                     "@type": "GeoCoordinates",
@@ -838,9 +833,10 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                         $footerStreet = trim((string) ($site_settings['village_address'] ?? ''));
                         $footerRegion = \App\Helpers\AddressHelper::formatRegion($site_settings);
                         $hasFooterAddress = $footerStreet !== '' || $footerRegion !== '';
+                        $footerSocials = \App\Helpers\SocialLinkHelper::active($site_settings ?? []);
                     @endphp
                     @if($hasFooterAddress)
-                    <address class="not-italic flex items-start gap-2.5 text-sm leading-relaxed max-w-sm mb-6">
+                    <address class="not-italic flex items-start gap-2.5 text-sm leading-relaxed max-w-sm {{ $footerSocials !== [] ? 'mb-6' : '' }}">
                         <i class="fa-solid fa-location-dot text-primary-400 text-xs mt-1 flex-shrink-0" aria-hidden="true"></i>
                         <span class="min-w-0 break-words">
                             @if($footerStreet !== '')
@@ -854,48 +850,19 @@ Layanan <i class="fa-solid fa-chevron-down text-[9px] opacity-60" aria-hidden="t
                         </span>
                     </address>
                     @endif
-                    <div class="flex gap-3">
-                        @if(!empty($site_settings['social_facebook']))
-                        <a href="{{ $site_settings['social_facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook resmi kecamatan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200 active:scale-95" title="Facebook">
-                            <i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i>
+                    @if($footerSocials !== [])
+                    @php
+                        $footerUnitLabel = trim((string) preg_replace('/^Kecamatan\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
+                        $footerUnitSuffix = $footerUnitLabel !== '' ? 'Kecamatan ' . $footerUnitLabel : 'kecamatan';
+                    @endphp
+                    <div class="flex flex-wrap gap-3">
+                        @foreach($footerSocials as $social)
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }} resmi {{ $footerUnitSuffix }} (buka di tab baru)" title="{{ $social['label'] }}" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 active:scale-95 {{ $social['hover_classes'] }}">
+                            <i class="fa-brands {{ $social['icon'] }} text-sm" aria-hidden="true"></i>
                         </a>
-                        @else
-                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Facebook belum diatur">
-                            <i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i>
-                        </span>
-                        @endif
-
-                        @if(!empty($site_settings['social_instagram']))
-                        <a href="{{ $site_settings['social_instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram resmi kecamatan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-500 hover:bg-pink-600 hover:border-pink-600 hover:text-white transition-all duration-200 active:scale-95" title="Instagram">
-                            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
-                        </a>
-                        @else
-                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="Instagram belum diatur">
-                            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
-                        </span>
-                        @endif
-
-                        @if(!empty($site_settings['social_youtube']))
-                        <a href="{{ $site_settings['social_youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube resmi kecamatan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-red-500 hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-200 active:scale-95" title="YouTube">
-                            <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
-                        </a>
-                        @else
-                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="YouTube belum diatur">
-                            <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
-                        </span>
-                        @endif
-
-                        @if(!empty($site_settings['social_tiktok']))
-                        <a href="{{ $site_settings['social_tiktok'] }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok resmi kecamatan" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 hover:bg-slate-800 hover:border-slate-700 hover:text-white transition-all duration-200 active:scale-95" title="TikTok">
-                            <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
-                        </a>
-                        @else
-                        <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 opacity-40 cursor-not-allowed select-none" title="TikTok belum diatur">
-                            <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
-                        </span>
-                        @endif
-
+                        @endforeach
                     </div>
+                    @endif
                 </div>
 
                 <!-- Kontak -->
