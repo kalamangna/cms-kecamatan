@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.6] - 2027-01-01
+
+### Ditambahkan
+- **Helper Format Alamat (`AddressHelper`, `AddressHelperTest`)**: Pusatkan format alamat singkat (`formatShort`) untuk kop PDF dan format wilayah serta kode pos (`formatRegion`) untuk footer dan halaman kontak dengan format `Kec.`.
+
+### Diubah
+- **Top Bar & Footer (`layouts/app`)**: Ganti alamat pada top bar menjadi tautan email (`mailto:`) dan telepon (`tel:`), pindahkan alamat lengkap dua baris ke kolom kiri footer tanpa deskripsi berulang di bawah logo, ubah judul nama kecamatan menjadi `<h2>`, dan ubah email serta telepon di kolom Kontak Kami menjadi tautan ramah sentuh (`min-h-10 sm:min-h-0`).
+- **Peta & Halaman Kontak (`kontak`)**: Ganti iframe Google Maps menjadi Leaflet + OpenStreetMap dengan koordinat `village_latitude`/`village_longitude`, pin SVG dinamis, dark mode khusus tile, fallback saat peta gagal dimuat atau koordinat kosong, serta tombol sejajar **Buka Peta**/**Cari Lokasi** dan **Petunjuk Arah** ke Google Maps. Tampilkan alamat dua baris dalam `<address>`, sembunyikan kanal media sosial yang belum diatur, tambah `sr-only` pada tautan eksternal, naikkan kontras label ke `text-slate-600`, dan rapikan teks hero serta empty state.
+- **Kop PDF Statistik (`statistics/index`)**: Sertakan kode pos lewat `AddressHelper::formatShort`.
+
+### Diperbaiki
+- **JSON-LD & Validasi Kontak (`layouts/app`, `kontak`)**: Bersihkan duplikasi `Kecamatan Kecamatan` pada `hasMap` global dan arahkan `hasMap`/`geo` ke koordinat bila valid, bersihkan `name` pada JSON-LD dengan `$mapOfficeTitle`, konsistenkan cek `postalCode` memakai `trim() !== ''`, validasi tautan `mailto:` dengan `FILTER_VALIDATE_EMAIL`, dan cek `$waNumber !== ''` sebelum membuat tautan `wa.me`.
+
 ## [1.11.5] - 2027-01-01
 
 ### Diubah
