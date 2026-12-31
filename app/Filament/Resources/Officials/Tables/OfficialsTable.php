@@ -31,15 +31,16 @@ class OfficialsTable
                     ->sortable(),
                 TextColumn::make('nip')->label('NIP')
                     ->searchable()
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('position')->label('Jabatan')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('rank')->label('Pangkat')
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('parent.name')->label('Atasan')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('level')->label('Tingkat')
                     ->formatStateUsing(fn ($state) => match ((int) $state) {
                         1 => 'Camat',
@@ -53,9 +54,11 @@ class OfficialsTable
                     ->badge()
                     ->formatStateUsing(fn (?string $state): string => $state === 'simpeg' ? 'SIMPEG' : 'Manual')
                     ->color(fn (?string $state): string => $state === 'simpeg' ? 'info' : 'gray')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('order')->label('Urutan')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')->label('Dibuat')
                     ->dateTime('d/m/Y H:i')
                     ->sortable()

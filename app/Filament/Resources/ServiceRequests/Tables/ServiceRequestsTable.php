@@ -25,7 +25,8 @@ class ServiceRequestsTable
                     ->sortable(),
                 TextColumn::make('nik')->label('NIK')
                     ->searchable()
-                    ->formatStateUsing(fn ($state) => $state && strlen($state) >= 16 ? substr($state, 0, 6).'******'.substr($state, -4) : ($state ? substr($state, 0, 4).'***' : null)),
+                    ->formatStateUsing(fn ($state) => $state && strlen($state) >= 16 ? substr($state, 0, 6).'******'.substr($state, -4) : ($state ? substr($state, 0, 4).'***' : null))
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('name')->label('Nama Pemohon')
                     ->searchable()
                     ->sortable(),
@@ -38,7 +39,8 @@ class ServiceRequestsTable
                     ->badge()
                     ->formatStateUsing(fn (int $state): string => $state > 0 ? "{$state} berkas" : 'Tidak ada')
                     ->color(fn (int $state): string => $state > 0 ? 'info' : 'gray')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')->label('Status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -64,7 +66,8 @@ class ServiceRequestsTable
                     }),
                 TextColumn::make('created_at')->label('Diajukan Pada')
                     ->dateTime('d/m/Y H:i')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
@@ -97,7 +100,7 @@ class ServiceRequestsTable
                     ->color('success')
                     ->url(fn (ServiceRequest $record): string => $record->buildWhatsAppNotification()['url'] ?? '')
                     ->openUrlInNewTab()
-                    ->visible(fn (ServiceRequest $record): bool => $record->buildWhatsAppNotification() !== null),
+                    ->visible(fn (ServiceRequest $record): bool => preg_replace('/[^0-9]/', '', (string) ($record->phone ?? '')) !== ''),
                 EditAction::make(),
                 DeleteAction::make()
                     ->visible(fn (ServiceRequest $record): bool => ! $record->isTteSigned()),

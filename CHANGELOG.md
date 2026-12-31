@@ -2,6 +2,28 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-12-31
+
+### Ditambahkan
+- **Indeks `audit_logs` (`2026_12_31_171000_add_indexes_to_audit_logs_table`)**: Menambahkan indeks `created_at` dan `event` pada tabel `audit_logs` untuk mempercepat pengurutan dan pemfilteran log audit.
+- **Aksesibilitas Grafik Publik (`home`, `statistics`)**: Menambahkan `role="img"` dan `aria-label` deskriptif pada kontainer grafik ApexCharts.
+
+### Diubah
+- **Optimasi Performa Panel Admin Filament**:
+  - `VisitorChartWidget`, `VisitorStatsOverviewWidget`, `VisitorDeviceChartWidget`: Mengganti loop query per hari menjadi agregat `whereBetween` + `GROUP BY visit_date`, mengganti `whereYear`/`whereMonth` ke `whereBetween`, memakai `toBase()`, meng-cache 5 menit dengan isolasi `TenantContext::cacheKey()`, dan menambahkan `$maxHeight = '320px'` pada grafik tren kunjungan.
+  - `ManageSettings`: Menambahkan helper `fetchWilayahJson()` yang hanya meng-cache respons sukses tidak kosong (24 jam) dan memakai ulang cache provinsi/kabupaten mentah.
+  - `ServiceRequestsTable`: Memeriksa digit nomor telepon langsung pada `visible()` tombol WhatsApp agar tidak memanggil `buildWhatsAppNotification()` dua kali per baris.
+- **Responsivitas Panel Admin Filament**:
+  - Menjadikan kolom sekunder `toggleable(isToggledHiddenByDefault: true)` pada `ServiceRequestsTable`, `ServiceSurveysTable`, `InformationRequestsTable`, dan `OfficialsTable`.
+  - Menambahkan `labeled-from="sm"` pada tombol `Lihat Website` di topbar (`AdminPanelProvider`) dan menaikkan `min-height` tautan WhatsApp di `ServiceRequestForm` menjadi `44px`.
+- **Perapian Grafik & Tombol Tema (`statistics`, `home`, `layouts/app`)**:
+  - Menambahkan `MutationObserver` (`attributeFilter: ['class']`) pada grafik `statistics` agar mengikuti perubahan dark mode, menyetel tinggi eksplisit `380`, memakai warna tetap kontras pada mode `compareYear`, menambahkan `defer` pada script CDN ApexCharts, dan mengganti `parseInt(val)` dengan `Number(val)`.
+  - Menghapus animasi `active:scale-95 transition-all duration-200` pada tombol switch dark/light mode desktop dan mobile di `layouts/app.blade.php`.
+
+### Diperbaiki
+- **Bug Unit Tooltip & XSS Tabel Statistik (`statistics/index.blade.php`)**: Menggunakan `opts.dataPointIndex` saat menampilkan satu tahun atau mode perbandingan pada grafik bar/line, serta menambahkan `escapeHtml()` dan validasi warna hex `safeColor()` sebelum menyisipkan data ke `innerHTML`.
+- **Antrean Callback Loader ApexCharts (`home.blade.php`)**: Menyimpan callback `loadApexCharts()` dalam antrean `apexChartsCallbacks` hingga `script.onload` selesai dan mereset state saat `script.onerror`.
+
 ## [1.8.1] - 2026-12-31
 
 ### Diperbaiki
