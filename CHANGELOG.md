@@ -2,10 +2,15 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.4] - 2027-01-01
+
+### Diperbaiki
+- **Contoh Isian Alamat dan Kode Pos (`ManageSettings`)**: Ganti placeholder `Alamat Kantor` dan `Kode Pos` dengan contoh generik, karena placeholder lama memuat alamat dan kode pos nyata satu wilayah.
+
 ## [1.11.3] - 2027-01-01
 
 ### Diubah
-- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor`: cukup isi jalan dan kelurahan atau desa, karena nama kecamatan dan kabupaten sudah diatur di tab `Identitas Kecamatan`.
+- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor` yang meminta admin mengisi jalan dan kelurahan atau desa saja. Admin mengatur nama kecamatan dan kabupaten di tab `Identitas Kecamatan`.
 
 ## [1.11.2] - 2027-01-01
 
