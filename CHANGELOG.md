@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.3] - 2027-01-01
+
+### Diubah
+- **Petunjuk Alamat Kantor (`ManageSettings`)**: Tambah teks bantu pada kolom `Alamat Kantor`: cukup isi jalan dan kelurahan atau desa, karena nama kecamatan dan kabupaten sudah diatur di tab `Identitas Kecamatan`.
+
 ## [1.11.2] - 2027-01-01
 
 ### Ditambahkan
