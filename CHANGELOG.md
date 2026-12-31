@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.2] - 2027-01-01
+
+### Ditambahkan
+- **Field Kode Pos (`ManageSettings`, `kontak`, `layouts/app`, `service-letter`)**: Tambah input opsional `village_postal_code` (`Kode Pos`, validasi `digits:5`, `inputmode="numeric"`) pada tab `Kontak & Lokasi`, serta tampilkan di halaman kontak, footer, kop surat PDF, dan JSON-LD `PostalAddress.postalCode` saat terisi.
+
 ## [1.11.1] - 2027-01-01
 
 ### Diubah
