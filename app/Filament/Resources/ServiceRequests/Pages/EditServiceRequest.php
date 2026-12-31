@@ -56,7 +56,7 @@ class EditServiceRequest extends EditRecord
                 ->color('success')
                 ->visible(fn (LetterDocumentService $letterService): bool => $letterService->isGlobalTteEnabled() && $this->isSelectedServiceTteEnabled() && ! $this->record->isTteSigned() && ! $this->isRejected())
                 ->modalHeading('Tandatangani Surat')
-                ->modalDescription('Passphrase tidak disimpan oleh sistem dan hanya dikirim sekali ke layanan BSrE BSSN.')
+                ->modalDescription('Sistem tidak menyimpan passphrase. Nilai ini hanya dikirim sekali ke BSrE BSSN.')
                 ->modalSubmitActionLabel('Tandatangani')
                 ->form([
                     Placeholder::make('bsre_mock_notice')
@@ -94,7 +94,7 @@ class EditServiceRequest extends EditRecord
                         Notification::make()
                             ->danger()
                             ->title('Konfigurasi penanda tangan belum lengkap')
-                            ->body('Data Camat di Aparatur Kecamatan dan NIK 16 digit di Pengaturan wajib dilengkapi terlebih dahulu.')
+                            ->body('Data Camat di Aparatur Kecamatan dan NIK 16 digit di Pengaturan wajib dilengkapi.')
                             ->send();
 
                         return;
@@ -144,7 +144,7 @@ class EditServiceRequest extends EditRecord
                 ->color('danger')
                 ->visible(fn (): bool => $this->record->tte_status === ServiceRequest::TTE_SIGNED)
                 ->modalHeading('Cabut Keabsahan Surat TTE')
-                ->modalDescription('Cabut surat ini? Status verifikasi QR Code akan berubah menjadi dicabut dan warga tidak dapat mengunduhnya.')
+                ->modalDescription('Cabut surat ini? QR Code menampilkan status dicabut dan warga tidak bisa mengunduh berkas.')
                 ->modalSubmitActionLabel('Cabut TTE')
                 ->form([
                     Textarea::make('reason')

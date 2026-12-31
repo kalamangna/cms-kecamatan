@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Statistik Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Data statistik wilayah dan pembangunan Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Statistik wilayah, sebaran penduduk, pendidikan, kesehatan, dan capaian pembangunan masyarakat di Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -22,7 +22,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3 w-3 bg-primary-500"></span>
             </span>
-            <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Live Data</span>
+            <span class="text-primary-400 text-xs font-black uppercase tracking-widest">Data Terkini</span>
             <span class="text-slate-400 text-xs font-medium">{{ now()->locale('id')->translatedFormat('d M Y') }}</span>
         </div>
     </x-slot:aside>
@@ -51,7 +51,7 @@
                 {{-- Total Penduduk --}}
                 <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-4 sm:p-6 text-white shadow-lg shadow-primary-900/10 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
                     <span class="text-primary-200 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-solid fa-users text-xs"></i> Total Penduduk
+                        <i class="fa-solid fa-users text-xs" aria-hidden="true"></i> Total Penduduk
                     </span>
                     <div>
                         <span class="text-2xl sm:text-3xl xl:text-4xl font-black tracking-tight block leading-none break-words">{{ number_format($summaryCards['total_penduduk'], 0, ',', '.') }}</span>
@@ -62,12 +62,12 @@
                 {{-- YoY Growth --}}
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
                     <span class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-solid fa-chart-line text-primary-600 text-xs"></i> Pertumbuhan YoY
+                        <i class="fa-solid fa-chart-line text-primary-600 text-xs" aria-hidden="true"></i> Pertumbuhan YoY
                     </span>
                     <div>
                         @if(!is_null($summaryCards['yoy_growth'] ?? null))
                             @php $yoy = $summaryCards['yoy_growth']; @endphp
-                            <span class="text-2xl sm:text-3xl font-black tracking-tight block leading-none break-words {{ $yoy >= 0 ? 'text-primary-700' : 'text-rose-600' }}">
+                            <span class="text-2xl sm:text-3xl font-black tracking-tight block leading-none break-words {{ $yoy >= 0 ? 'text-primary-700 dark:text-primary-400' : 'text-rose-600 dark:text-rose-400' }}">
                                 {{ $yoy >= 0 ? '+' : '' }}{{ number_format($yoy, 2, ',', '.') }}%
                             </span>
                             <span class="text-slate-500 dark:text-slate-400 text-[11px] font-semibold mt-2 block">vs {{ $summaryCards['latest_year'] - 1 }}</span>
@@ -81,7 +81,7 @@
                 {{-- Tahun Terkini --}}
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col justify-between min-h-[112px] sm:min-h-[120px]">
                     <span class="text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-regular fa-calendar text-primary-600 text-xs"></i> Tahun Data
+                        <i class="fa-regular fa-calendar text-primary-600 text-xs" aria-hidden="true"></i> Tahun Data
                     </span>
                     <div>
                         <span class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100 block leading-none">{{ $summaryCards['latest_year'] }}</span>
@@ -92,7 +92,7 @@
                 {{-- Wilayah Binaan --}}
                 <div class="bg-slate-900 rounded-2xl p-4 sm:p-6 text-white flex flex-col justify-between min-h-[112px] sm:min-h-[120px] shadow-lg shadow-slate-900/40">
                     <span class="text-slate-400 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot text-primary-400 text-xs"></i> Wilayah Administratif
+                        <i class="fa-solid fa-location-dot text-primary-400 text-xs" aria-hidden="true"></i> Wilayah Administratif
                     </span>
                     <div>
                         <span class="text-base sm:text-xl font-black tracking-tight block leading-snug break-words">{{ number_format($summaryCards['total_wilayah'] ?? 0, 0, ',', '.') }} Wilayah</span>
@@ -120,11 +120,11 @@
                     id="stat-category-select"
                     aria-label="Pilih Kategori Statistik">
                     @foreach($categories as $category)
-                    <option value="{{ $category->slug }}">{{ $category->name }} — {{ $category->indicators->count() }} indikator</option>
+                    <option value="{{ $category->slug }}">{{ $category->name }} ({{ $category->indicators->count() }} indikator)</option>
                     @endforeach
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400">
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                    <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
@@ -135,15 +135,15 @@
 
         {{-- ── SIDEBAR (desktop only) ──────────────────────────────────── --}}
         <aside class="hidden lg:block w-64 flex-shrink-0 sticky top-24 self-start">
-            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden max-h-[calc(100vh-7rem)] flex flex-col">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden max-h-[calc(100dvh-7rem)] flex flex-col">
                 <div class="px-5 pt-5 pb-3 shrink-0">
                     <span class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                        <i class="fa-solid fa-layer-group text-primary-600"></i> Kategori
+                        <i class="fa-solid fa-layer-group text-primary-600" aria-hidden="true"></i> Kategori
                     </span>
                 </div>
                 <nav class="pb-3 overflow-y-auto min-h-0 flex-1">
                     @foreach($categories as $category)
-                    <button
+                    <button type="button"
                         @click="onCategoryChange('{{ $category->slug }}')"
                         :class="activeTab === '{{ $category->slug }}'
                             ? 'bg-primary-50/80 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 font-extrabold border-l-4 border-primary-600 dark:border-primary-500'
@@ -152,7 +152,7 @@
                         id="sidebar-tab-{{ $category->slug }}">
                         <span class="flex items-center gap-2.5 leading-snug">
                             <i class="fa-solid fa-chart-bar text-[11px] flex-shrink-0"
-                               :class="activeTab === '{{ $category->slug }}' ? 'text-primary-600' : 'text-slate-400'"></i>
+                               :class="activeTab === '{{ $category->slug }}' ? 'text-primary-600' : 'text-slate-400'" aria-hidden="true"></i>
                             {{ $category->name }}
                         </span>
                         <span
@@ -216,23 +216,23 @@
                                         aria-label="Bandingkan Tahun"
                                         x-model="compareYear"
                                         @change="renderChart()"
-                                        class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 min-h-10 pr-7 text-base sm:text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
-                                    <option value="none">Bandingkan...</option>
+                                        class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 min-h-11 pr-7 text-base sm:text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+                                    <option value="none">Bandingkan tahun...</option>
                                     @foreach($allYears as $yr)
                                     <option value="{{ $yr }}">vs {{ $yr }}</option>
                                     @endforeach
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-slate-400">
-                                    <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                                    <i class="fa-solid fa-chevron-down text-[9px]" aria-hidden="true"></i>
                                 </div>
                             </div>
                             @endif
 
                             {{-- Toggle Persentase --}}
-                            <button @click="showPercent = !showPercent; renderChart()"
+                            <button type="button" @click="showPercent = !showPercent; renderChart()"
                                     :class="showPercent ? 'bg-primary-600 text-white border-primary-600 shadow-xs' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'"
-                                    class="px-3.5 py-2 min-h-10 rounded-xl text-xs font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-percent text-[10px]"></i>
+                                    class="px-3.5 py-2 min-h-11 rounded-xl text-xs font-bold border transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-percent text-[10px]" aria-hidden="true"></i>
                                 <span x-text="showPercent ? 'Persentase' : 'Jumlah'"></span>
                             </button>
 
@@ -243,14 +243,14 @@
                                         aria-label="Pembanding Dinamis"
                                         x-model="activeSecondaryKey"
                                         @change="if (activeSecondaryKey !== 'none') currentType = 'bar'; renderChart()"
-                                        class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 min-h-10 pr-7 text-base sm:text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+                                        class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 min-h-11 pr-7 text-base sm:text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
                                     <option value="none">Tanpa Pembanding</option>
                                     <template x-for="(conf, key) in (categoryData['{{ $category->slug }}']?.secondaryConfigs || {})" :key="key">
                                         <option :value="key" x-text="'Pisah: ' + conf.label"></option>
                                     </template>
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-slate-400">
-                                    <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                                    <i class="fa-solid fa-chevron-down text-[9px]" aria-hidden="true"></i>
                                 </div>
                             </div>
 
@@ -259,16 +259,16 @@
                                 <button type="button" @click="currentType = 'bar'; renderChart()"
                                         :aria-pressed="currentType === 'bar'"
                                         :class="currentType === 'bar' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
-                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
+                                        class="px-3 py-1.5 min-h-11 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
                                         aria-label="Grafik Batang">
-                                    <i class="fa-solid fa-chart-bar"></i>
+                                    <i class="fa-solid fa-chart-bar" aria-hidden="true"></i>
                                 </button>
                                 <button type="button" @click="currentType = 'doughnut'; renderChart()"
                                         :aria-pressed="currentType === 'doughnut'"
                                         :class="currentType === 'doughnut' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
-                                        class="px-3 py-1.5 min-h-10 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
+                                        class="px-3 py-1.5 min-h-11 rounded-lg text-xs font-bold transition flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:opacity-50"
                                         aria-label="Grafik Lingkaran">
-                                    <i class="fa-solid fa-chart-pie"></i>
+                                    <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -295,32 +295,32 @@
                                 x-text="'Tabel {{ addslashes($category->name) }}' + (activeSecondaryKey !== 'none' && categoryData['{{ $category->slug }}']?.secondaryConfigs?.[activeSecondaryKey] ? ' - Berdasarkan ' + categoryData['{{ $category->slug }}'].secondaryConfigs[activeSecondaryKey].label : '')">
                                 Tabel {{ $category->name }}
                             </h3>
-                            <p class="text-slate-400 text-xs font-medium mt-0.5">
+                            <p class="text-slate-500 dark:text-slate-400 text-xs font-medium mt-0.5">
                                 Tahun {{ $tableYear }}
                             </p>
                         </div>
                         {{-- Tombol Ekspor --}}
                         <div class="relative shrink-0" x-data="{ open: false }">
-                            <button @click="open = !open" @click.outside="open = false"
+                            <button type="button" @click="open = !open" @click.outside="open = false"
                                     :aria-expanded="open"
-                                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-10 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 cursor-pointer">
-                                <i class="fa-solid fa-download text-[11px]"></i>
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-11 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200 cursor-pointer">
+                                <i class="fa-solid fa-download text-[11px]" aria-hidden="true"></i>
                                 <span>Ekspor</span>
-                                <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                                <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200" :class="open ? 'rotate-180' : ''" aria-hidden="true"></i>
                             </button>
                             <div x-show="open" x-transition
                                  class="absolute right-0 mt-1.5 w-40 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 py-1.5 z-30">
-                                <button onclick="exportTableCSV('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
-                                        class="flex items-center gap-2.5 w-full px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
-                                    <i class="fa-solid fa-file-csv text-emerald-500 w-4 text-center"></i> CSV
+                                <button type="button" onclick="exportTableCSV('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
+                                        class="flex items-center gap-2.5 w-full min-h-11 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
+                                    <i class="fa-solid fa-file-csv text-emerald-500 w-4 text-center" aria-hidden="true"></i> CSV
                                 </button>
-                                <button onclick="exportTableExcel('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
-                                        class="flex items-center gap-2.5 w-full px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
-                                    <i class="fa-solid fa-file-excel text-emerald-600 w-4 text-center"></i> Excel
+                                <button type="button" onclick="exportTableExcel('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
+                                        class="flex items-center gap-2.5 w-full min-h-11 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
+                                    <i class="fa-solid fa-file-excel text-emerald-600 w-4 text-center" aria-hidden="true"></i> Excel
                                 </button>
-                                <button onclick="exportTablePDF('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
-                                        class="flex items-center gap-2.5 w-full px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
-                                    <i class="fa-solid fa-file-pdf text-red-500 w-4 text-center"></i> PDF
+                                <button type="button" onclick="exportTablePDF('tabel-{{ $category->slug }}', '{{ addslashes($category->name) }}', '{{ addslashes($site_settings['village_name'] ?? '') }}')"
+                                        class="flex items-center gap-2.5 w-full min-h-11 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition active:scale-95">
+                                    <i class="fa-solid fa-file-pdf text-red-500 w-4 text-center" aria-hidden="true"></i> PDF
                                 </button>
                             </div>
                         </div>
@@ -335,7 +335,7 @@
                                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
                                     <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                                         Total<br>
-                                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">{{ $firstIndicatorUnit }}</span>
+                                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">{{ $firstIndicatorUnit }}</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -360,7 +360,7 @@
                                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                                         {{ number_format($valT, 0, ',', '.') }}
                                         @if($grandTotal > 0)
-                                            <span class="text-[11px] text-slate-400 font-medium ml-1">({{ str_replace('.', ',', (string)$pctT) }}%)</span>
+                                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium ml-1">({{ str_replace('.', ',', (string)$pctT) }}%)</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -556,12 +556,12 @@
                     const colColor = colors[idx] || '#64748b';
                     ths += `<th class="text-right px-3 sm:px-4 py-2.5 text-[11px] font-black uppercase tracking-widest whitespace-nowrap leading-tight" style="color: ${colColor}">
                         ${opt}<br>
-                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>`;
                 });
                 ths += `<th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                     Total<br>
-                    <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                 </th></tr>`;
                 thead.innerHTML = ths;
             }
@@ -595,7 +595,7 @@
 
                 tbodyHtml += `<td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                     ${indTotal.toLocaleString('id-ID')}
-                    ${grandTotal > 0 ? `<span class="text-[11px] text-slate-400 font-medium ml-1">(${pctInd.toString().replace('.', ',')}%)</span>` : ''}
+                    ${grandTotal > 0 ? `<span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium ml-1">(${pctInd.toString().replace('.', ',')}%)</span>` : ''}
                 </td></tr>`;
             });
             tbody.innerHTML = tbodyHtml;
@@ -630,7 +630,7 @@
                     <th class="text-left px-3 sm:px-6 md:px-8 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 sticky left-0 bg-slate-50 dark:bg-slate-950 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.06)] min-w-[130px] sm:min-w-[200px]">Indikator</th>
                     <th class="text-right px-3 sm:px-6 md:px-8 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 whitespace-nowrap leading-tight">
                         Total<br>
-                        <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">${firstUnit}</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 normal-case tracking-normal">${firstUnit}</span>
                     </th>
                 </tr>`;
             }
@@ -647,7 +647,7 @@
                     </td>
                     <td class="px-3 sm:px-6 md:px-8 py-3.5 text-right text-xs font-extrabold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         ${valT.toLocaleString('id-ID')}
-                        ${grandTotal > 0 ? `<span class="text-[11px] text-slate-400 font-medium ml-1">(${pctT.toString().replace('.', ',')}%)</span>` : ''}
+                        ${grandTotal > 0 ? `<span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium ml-1">(${pctT.toString().replace('.', ',')}%)</span>` : ''}
                     </td>
                 </tr>`;
             });
@@ -862,7 +862,7 @@
                         rotate: -35,
                         rotateAlways: false,
                         hideOverlappingLabels: true,
-                        style: { colors: mutedColor, fontWeight: 600, fontSize: '10px' }
+                        style: { colors: mutedColor, fontWeight: 600, fontSize: '11px' }
                     },
                     axisBorder: { show: false }, axisTicks: { show: false }
                 },

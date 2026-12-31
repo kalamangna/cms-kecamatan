@@ -37,15 +37,15 @@
             @if($hasDesa && $hasKelurahan)
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ route('villages.index') }}"
-                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                       class="inline-flex items-center min-h-11 px-4 rounded-lg text-sm font-medium transition {{ empty($type) ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                         Semua Wilayah
                     </a>
                     <a href="{{ route('villages.index', ['jenis' => 'desa']) }}"
-                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                       class="inline-flex items-center min-h-11 px-4 rounded-lg text-sm font-medium transition {{ $type === 'desa' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                         Desa
                     </a>
                     <a href="{{ route('villages.index', ['jenis' => 'kelurahan']) }}"
-                       class="inline-flex items-center h-10 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
+                       class="inline-flex items-center min-h-11 px-4 rounded-lg text-sm font-medium transition {{ $type === 'kelurahan' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700' }}">
                         Kelurahan
                     </a>
                 </div>
@@ -87,7 +87,7 @@
                                 @if(! is_null($village->area_sq_km))
                                     <div class="flex justify-between gap-2">
                                         <dt class="text-slate-500 dark:text-slate-400">Luas Wilayah</dt>
-                                        <dd class="font-medium text-slate-900 dark:text-white">
+                                        <dd class="font-medium tabular-nums text-slate-900 dark:text-white">
                                             {{ number_format((float) $village->area_sq_km, 2, ',', '.') }} Km²
                                         </dd>
                                     </div>
@@ -95,7 +95,7 @@
                                 @if(! is_null($village->population_count))
                                     <div class="flex justify-between gap-2">
                                         <dt class="text-slate-500 dark:text-slate-400">Penduduk</dt>
-                                        <dd class="font-medium text-slate-900 dark:text-white">
+                                        <dd class="font-medium tabular-nums text-slate-900 dark:text-white">
                                             {{ number_format($village->population_count, 0, ',', '.') }} Jiwa
                                         </dd>
                                     </div>
@@ -107,8 +107,8 @@
                             <a href="{{ $village->website_url }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium transition">
-                                Kunjungi Portal Wilayah
+                               class="inline-flex items-center justify-center min-h-11 px-4 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium transition">
+                                Kunjungi Portal Wilayah<span class="sr-only"> {{ ucfirst($village->type) }} {{ $village->name }} (buka di tab baru)</span>
                             </a>
                         @endif
                     </div>

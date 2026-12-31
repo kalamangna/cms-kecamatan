@@ -33,7 +33,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Pemerintah Kecamatan</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Pemerintah Kecamatan.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Pemerintah Kecamatan. Akses layanan surat, statistik wilayah, berita, dan dokumen publik.">', false);
         $response->assertSee('<meta property="og:title" content="Pemerintah Kecamatan">', false);
         $response->assertDontSee('&amp;amp;', false);
         $response->assertDontSee('Kecamatan  |', false);
@@ -51,7 +51,7 @@ class SEOTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
         $response->assertSee('<title>Kecamatan Sinjai Utara | Kabupaten Sinjai</title>', false);
-        $response->assertSee('<meta name="description" content="Portal Informasi dan Layanan Digital Kecamatan Sinjai Utara, Kabupaten Sinjai, Provinsi Sulawesi Selatan.">', false);
+        $response->assertSee('<meta name="description" content="Portal resmi Kecamatan Sinjai Utara, Kabupaten Sinjai, Provinsi Sulawesi Selatan. Akses layanan surat, statistik wilayah, berita, dan dokumen publik.">', false);
         $response->assertDontSee('Kabupaten Kabupaten', false);
     }
 
@@ -70,7 +70,7 @@ class SEOTest extends TestCase
         $filledResponse = $this->get('/profil');
         $filledResponse->assertStatus(200);
         $filledResponse->assertSee('<title>Profil Kecamatan | Kecamatan Sinjai Utara</title>', false);
-        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, dan gambaran umum wilayah Kecamatan Sinjai Utara.">', false);
+        $filledResponse->assertSee('<meta name="description" content="Visi, misi, sejarah, luas wilayah, serta gambaran umum pemerintahan dan kondisi geografis Kecamatan Sinjai Utara bagi publik.">', false);
         $filledResponse->assertSee('<meta property="og:title" content="Profil Kecamatan | Kecamatan Sinjai Utara">', false);
     }
 }

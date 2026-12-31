@@ -18,15 +18,13 @@ class OfficialForm
             ->components([
                 Section::make('Informasi Aparatur Kecamatan')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')->label('Nama Lengkap')
                                     ->placeholder('Andi Muhammad, S.STP')
-                                    ->helperText('Nama lengkap aparatur beserta gelar resmi.')
                                     ->required(),
                                 TextInput::make('position')->label('Jabatan')
                                     ->placeholder('Camat')
-                                    ->helperText('Nama jabatan resmi dalam struktur kecamatan.')
                                     ->required(),
                                 TextInput::make('nip')->label('NIP')
                                     ->placeholder('198001012005011001')
@@ -35,7 +33,6 @@ class OfficialForm
                                     ->extraInputAttributes(['inputmode' => 'numeric']),
                                 TextInput::make('rank')->label('Pangkat dan Golongan')
                                     ->placeholder('Penata, III/c')
-                                    ->helperText('Pangkat dan golongan ASN untuk tampilan profil dan surat.')
                                     ->maxLength(120),
                                 Toggle::make('is_plt')->label('Pelaksana Tugas atau Plh')
                                     ->default(false)
@@ -45,38 +42,34 @@ class OfficialForm
                         Select::make('parent_id')
                             ->label('Atasan Langsung')
                             ->placeholder('Pilih Atasan Langsung')
-                            ->helperText('Atasan langsung dalam bagan struktur organisasi.')
                             ->relationship('parent', 'name')
                             ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->name} ({$record->position})")
                             ->searchable()
                             ->preload()
                             ->nullable()
                             ->columnSpanFull(),
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 Select::make('level')
                                     ->label('Tingkat Jabatan')
                                     ->placeholder('Pilih Tingkat Jabatan')
-                                    ->helperText('Tingkat hierarki jabatan dalam struktur organisasi.')
                                     ->options([
                                         1 => 'Tingkat 1 - Camat',
                                         2 => 'Tingkat 2 - Sekretaris Kecamatan',
                                         3 => 'Tingkat 3 - Kepala Seksi atau Kepala Subbagian',
                                         4 => 'Tingkat 4 - Staf Kecamatan',
                                     ])
-                                    ->default(4)
                                     ->required(),
                                 TextInput::make('order')
                                     ->label('Urutan Tampilan')
                                     ->placeholder('1')
-                                    ->helperText('Nomor urut pada bagan struktur.')
                                     ->numeric()
                                     ->default(0)
                                     ->required(),
                             ])
                             ->columnSpanFull(),
                         FileUpload::make('photo')->label('Foto')
-                            ->helperText('Unggah pasfoto resmi aparatur. Maksimal 2 MB.')
+                            ->helperText('Unggah pasfoto resmi format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

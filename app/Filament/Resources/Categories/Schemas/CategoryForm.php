@@ -16,7 +16,6 @@ class CategoryForm
                     ->schema([
                         TextInput::make('name')->label('Nama Kategori')
                             ->placeholder('Berita Utama atau Program Kecamatan')
-                            ->helperText('Nama kelompok kategori artikel berita.')
                             ->required()
                             ->columnSpanFull(),
                     ])

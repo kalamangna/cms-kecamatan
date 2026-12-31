@@ -15,20 +15,18 @@ class DatasetForm
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->columns(12)
+            ->columns(1)
             ->components([
                 Section::make('Informasi Utama & Sumber Data')
-                    ->description('Judul dan sumber data dataset.')
                     ->columnSpanFull()
-                    ->columns(12)
+                    ->columns(['default' => 1, 'md' => 2])
                     ->schema([
                         Select::make('source_table')
                             ->label('Sumber Data Utama')
                             ->placeholder('Pilih Sumber Data')
-                            ->helperText('Pilih asal basis data.')
                             ->options([
                                 'village_directories' => 'Daftar Desa dan Kelurahan',
-                                'manual' => 'Upload Berkas Manual',
+                                'manual' => 'Unggah Berkas Manual',
                             ])
                             ->default('village_directories')
                             ->live()
@@ -37,29 +35,23 @@ class DatasetForm
 
                         TextInput::make('title')->label('Judul Dataset')
                             ->placeholder('Daftar Desa dan Kelurahan Kecamatan')
-                            ->helperText('Nama resmi kelompok data terbuka.')
                             ->required()
                             ->columnSpanFull(),
 
                         TextInput::make('year')->label('Tahun Data')
                             ->placeholder('2026')
-                            ->helperText('Tahun data ini diterbitkan.')
                             ->default(2026)
                             ->readOnly()
                             ->dehydrated()
                             ->length(4)
-                            ->required()
-                            ->columnSpan(6),
+                            ->required(),
 
                         TextInput::make('source')->label('Instansi Sumber Data')
                             ->placeholder('Pemerintah Kecamatan')
-                            ->helperText('Nama instansi penyedia atau pemilik data.')
-                            ->default('Pemerintah Kecamatan')
-                            ->columnSpan(6),
+                            ->default('Pemerintah Kecamatan'),
 
                         Textarea::make('description')->label('Deskripsi Ringkas Dataset')
                             ->placeholder('Jelaskan cakupan dan peruntukan dataset ini...')
-                            ->helperText('Tujuan dan cakupan publikasi data.')
                             ->rows(3)
                             ->columnSpanFull(),
                     ]),
@@ -72,9 +64,8 @@ class DatasetForm
                     ->schema([
                         CheckboxList::make('selected_columns')
                             ->label('Pilihan Kolom Publik')
-                            ->helperText('Centang atribut yang ingin disertakan pada unduhan.')
                             ->columnSpanFull()
-                            ->columns(3)
+                            ->columns(['default' => 1, 'sm' => 2, 'md' => 3])
                             ->options([
                                 'name' => 'Nama Desa atau Kelurahan',
                                 'type' => 'Jenis Wilayah',
@@ -87,29 +78,23 @@ class DatasetForm
                     ]),
 
                 Section::make('Berkas Unduhan Manual')
-                    ->description('Isi hanya untuk tipe Upload Manual.')
+                    ->description('Khusus sumber Unggah Berkas Manual.')
                     ->columnSpanFull()
-                    ->columns(12)
+                    ->columns(['default' => 1, 'md' => 3])
                     ->visible(fn ($get) => $get('source_table') === 'manual')
                     ->schema([
                         FileUpload::make('file_csv')->label('Berkas CSV')
-                            ->helperText('Unggah berkas data CSV.')
                             ->disk('public')
                             ->directory('datasets/csv')
-                            ->acceptedFileTypes(['text/csv', 'text/plain'])
-                            ->columnSpan(4),
+                            ->acceptedFileTypes(['text/csv', 'text/plain']),
                         FileUpload::make('file_xlsx')->label('Berkas XLSX')
-                            ->helperText('Unggah berkas spreadsheet Excel.')
                             ->disk('public')
                             ->directory('datasets/xlsx')
-                            ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
-                            ->columnSpan(4),
+                            ->acceptedFileTypes(['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']),
                         FileUpload::make('file_pdf')->label('Berkas PDF')
-                            ->helperText('Unggah dokumen cetak PDF.')
                             ->disk('public')
                             ->directory('datasets/pdf')
-                            ->acceptedFileTypes(['application/pdf'])
-                            ->columnSpan(4),
+                            ->acceptedFileTypes(['application/pdf']),
                     ]),
             ]);
     }

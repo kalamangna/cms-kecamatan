@@ -35,8 +35,8 @@ class ServiceRequestForm
                                     ->label('Nomor Tiket')
                                     ->visible(fn ($record): bool => $record !== null)
                                     ->content(fn ($record) => $record?->ticket_number ? new HtmlString(
-                                        "<div style='display: inline-flex; align-items: center; gap: 8px; background-color: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); padding: 8px 16px; border-radius: 10px; font-family: monospace; font-size: 16px; font-weight: 800; color: #10b981; letter-spacing: 1px;'>"
-                                        ."<i class='fa-solid fa-ticket' style='font-size: 15px; color: #10b981;'></i> {$record->ticket_number}"
+                                        "<div style='display: inline-flex; align-items: center; background-color: color-mix(in srgb, var(--primary-500) 14%, transparent); border: 1px solid color-mix(in srgb, var(--primary-500) 35%, transparent); padding: 8px 16px; border-radius: 10px; font-family: monospace; font-size: 16px; font-weight: 800; color: light-dark(var(--primary-700), var(--primary-300)); letter-spacing: 1px;'>"
+                                        .e($record->ticket_number)
                                         .'</div>'
                                     ) : '-')
                                     ->columnSpanFull(),
@@ -61,6 +61,7 @@ class ServiceRequestForm
                                         TextInput::make('phone')
                                             ->label('WhatsApp')
                                             ->placeholder('081234567890')
+                                            ->tel()
                                             ->required()
                                             ->columnSpan(1),
                                     ]),
@@ -187,8 +188,8 @@ class ServiceRequestForm
                                                 }
 
                                                 return new HtmlString(
-                                                    "<a href='{$wa['url']}' target='_blank' rel='noopener noreferrer' style='display: inline-flex; align-items: center; gap: 6px; background-color: {$wa['color']}; color: white; font-weight: bold; padding: 6px 14px; border-radius: 8px; font-size: 11px; margin-top: 4px; text-decoration: none;'>"
-                                                    ."<i class='fa-brands fa-whatsapp' style='font-size: 14px;'></i> Kirim WA</a>"
+                                                    "<a href='".e($wa['url'])."' target='_blank' rel='noopener noreferrer' style='display: inline-flex; align-items: center; min-height: 36px; background-color: ".e($wa['color'])."; color: white; font-weight: 600; padding: 6px 14px; border-radius: 8px; font-size: 12px; margin-top: 4px; text-decoration: none;'>"
+                                                    .'Kirim Pesan WhatsApp</a>'
                                                 );
                                             }),
                                     ]),

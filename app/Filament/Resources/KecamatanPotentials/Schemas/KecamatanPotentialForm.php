@@ -19,27 +19,24 @@ class KecamatanPotentialForm
             ->components([
                 Section::make('Informasi Potensi Kecamatan')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('title')->label('Judul Potensi')
                                     ->placeholder('Sentra Kuliner Pesisir Lappa')
-                                    ->helperText('Nama potensi keunggulan kecamatan.')
                                     ->required()
                                     ->maxLength(255),
                                 Select::make('category')->label('Kategori')
                                     ->placeholder('Pilih Kategori')
-                                    ->helperText('Kelompok sektor potensi kecamatan.')
                                     ->options(KecamatanPotential::CATEGORIES)
                                     ->required(),
                             ])
                             ->columnSpanFull(),
                         RichEditor::make('description')->label('Deskripsi')
                             ->placeholder('Uraikan keunggulan dan daya tarik potensi kecamatan ini...')
-                            ->helperText('Penjelasan rinci mengenai potensi kecamatan.')
                             ->required()
                             ->columnSpanFull(),
                         FileUpload::make('image')->label('Foto Pendukung')
-                            ->helperText('Unggah foto potensi kecamatan. Maksimal 2 MB.')
+                            ->helperText('Unggah foto format JPG, PNG, atau WebP. Maksimal 2 MB.')
                             ->disk('public')
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

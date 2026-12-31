@@ -18,7 +18,7 @@ class VillageDirectoryForm
             ->components([
                 Section::make('Informasi Desa dan Kelurahan')
                     ->schema([
-                        Grid::make(2)
+                        Grid::make(['default' => 1, 'md' => 2])
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Nama Wilayah')

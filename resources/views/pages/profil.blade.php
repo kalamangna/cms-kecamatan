@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Kecamatan | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Visi, misi, sejarah, dan gambaran umum wilayah Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Visi, misi, sejarah, luas wilayah, serta gambaran umum pemerintahan dan kondisi geografis Kecamatan ' . ($site_settings['village_name'] ?? '') . ' bagi publik.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -48,7 +48,7 @@
             <div class="relative z-10">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
-                        <i class="fa-solid fa-eye text-white"></i>
+                        <i class="fa-solid fa-eye text-white" aria-hidden="true"></i>
                     </div>
                     <span class="text-primary-200 font-black text-[11px] uppercase tracking-widest">Visi</span>
                 </div>
@@ -61,7 +61,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 md:p-10 lg:p-14 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 mb-10">
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center">
-                    <i class="fa-solid fa-eye"></i>
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
                 </div>
                 <span class="text-slate-500 dark:text-slate-400 font-black text-[11px] uppercase tracking-widest">Visi</span>
             </div>
@@ -76,7 +76,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 md:p-10 lg:p-14 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50">
             <div class="flex items-center gap-3 mb-8">
                 <div class="w-10 h-10 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center">
-                    <i class="fa-solid fa-list-check"></i>
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i>
                 </div>
                 <span class="text-slate-500 dark:text-slate-400 font-black text-[11px] uppercase tracking-widest">Misi</span>
             </div>
@@ -105,30 +105,30 @@
             {{-- Luas Wilayah --}}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
-                    <i class="fa-solid fa-map-location-dot"></i>
+                    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
                 </div>
                 <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Luas Wilayah</p>
-                <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ $site_settings['village_area'] ?? '—' }}</p>
+                <p class="text-4xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100">{{ $site_settings['village_area'] ?? '—' }}</p>
                 <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
             </div>
 
             {{-- Populasi --}}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
-                    <i class="fa-solid fa-users"></i>
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
                 </div>
                 <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Populasi</p>
-                <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalPenduduk ?? 0, 0, ',', '.') }}</p>
+                <p class="text-4xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100">{{ number_format($totalPenduduk ?? 0, 0, ',', '.') }}</p>
                 <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Jiwa</p>
             </div>
 
             {{-- Jumlah Desa dan Kelurahan --}}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
-                    <i class="fa-solid fa-map-pin"></i>
+                    <i class="fa-solid fa-map-pin" aria-hidden="true"></i>
                 </div>
                 <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Wilayah Administratif</p>
-                <p class="text-4xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100">{{ number_format($totalWilayah ?? 0, 0, ',', '.') }}</p>
+                <p class="text-4xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100">{{ number_format($totalWilayah ?? 0, 0, ',', '.') }}</p>
                 @php
                     $wilayahBreakdown = collect([
                         ($totalDesa ?? 0) > 0 ? number_format($totalDesa, 0, ',', '.') . ' Desa' : null,
@@ -141,7 +141,7 @@
             {{-- Topografi --}}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
-                    <i class="fa-solid fa-mountain-sun"></i>
+                    <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
                 </div>
                 <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Topografi</p>
                 <p class="text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2.5 line-clamp-2" title="{{ $site_settings['village_topography'] ?? '—' }}">{{ $site_settings['village_topography'] ?? '—' }}</p>

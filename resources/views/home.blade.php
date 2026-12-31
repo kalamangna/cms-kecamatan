@@ -18,7 +18,7 @@
         $homeProvince !== '' ? "Provinsi {$homeProvince}" : null,
     ]));
     $homeLocation = $locationParts !== [] ? implode(', ', $locationParts) : 'Pemerintah Kecamatan';
-    $homeDescription = "Portal Informasi dan Layanan Digital {$homeLocation}.";
+    $homeDescription = "Portal resmi {$homeLocation}. Akses layanan surat, statistik wilayah, berita, dan dokumen publik.";
 @endphp
 
 @section('title', $homeTitle)
@@ -47,17 +47,22 @@
         totalSlides: {{ count($popups) }},
         touchStartX: 0,
         touchEndX: 0,
+        previouslyFocused: null,
         init() {
             const hasShown = sessionStorage.getItem('home_popup_shown_session');
             if (!hasShown) {
+                this.previouslyFocused = document.activeElement;
                 this.isOpen = true;
                 document.body.classList.add('overflow-hidden');
+                this.$nextTick(() => this.$refs.popupCloseBtn?.focus());
             }
         },
         closePopup() {
+            if (!this.isOpen) return;
             this.isOpen = false;
             document.body.classList.remove('overflow-hidden');
             sessionStorage.setItem('home_popup_shown_session', 'true');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         },
         nextSlide() {
             this.direction = 1;
@@ -95,7 +100,7 @@
      @keydown.arrow-right.window="if(isOpen) nextSlide()"
      @touchstart.passive="handleTouchStart($event)"
      @touchend.passive="handleTouchEnd($event)"
-     @click="closePopup()"
+     @click.self="closePopup()"
      x-effect="document.body.classList.toggle('overflow-hidden', isOpen)"
      class="fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer select-none"
      role="dialog" aria-modal="true" aria-labelledby="popup-infographic-title">
@@ -110,29 +115,30 @@
     {{-- Tombol Tutup (Di Luar Modal, Kanan Atas Layar) --}}
     <button
         type="button"
+        x-ref="popupCloseBtn"
         @click.stop="closePopup()"
         aria-label="Tutup infografis"
-        class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
         title="Tutup"
     >
-        <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl"></i>
+        <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl" aria-hidden="true"></i>
     </button>
 
     {{-- Tombol Navigasi Panah Kiri (Di Luar Modal, Kiri Layar) --}}
     @if(count($popups) > 1)
         <button type="button" @click.stop="prevSlide()" 
                 aria-label="Slide sebelumnya"
-                class="fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                class="fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 title="Sebelumnya">
-            <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base"></i>
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
         </button>
 
         {{-- Tombol Navigasi Panah Kanan (Di Luar Modal, Kanan Layar) --}}
         <button type="button" @click.stop="nextSlide()" 
                 aria-label="Slide berikutnya"
-                class="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                class="fixed right-3 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 title="Selanjutnya">
-            <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base"></i>
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
         </button>
     @endif
 
@@ -143,7 +149,7 @@
             @foreach($popups as $index => $popup)
             <div class="w-full h-full flex-shrink-0 flex items-center justify-center px-12 pt-16 pb-20 sm:px-20 sm:pt-20 sm:pb-28 md:px-24 md:pt-20 md:pb-32 relative">
                 <img src="{{ asset('storage/' . $popup['image']) }}" 
-                     class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl transition-all duration-300 select-none"
+                     class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl-all duration-300 select-none"
                      alt="{{ $popup['title'] ?? 'Infografis Beranda' }}"
                      onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'"
                      @if($loop->first) fetchpriority="high" decoding="async" @else loading="lazy" @endif>
@@ -155,7 +161,7 @@
     {{-- Footer Info (Floating at viewport bottom) --}}
     <div class="fixed bottom-0 inset-x-0 p-6 sm:p-8 md:p-12 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col items-center text-center pointer-events-none z-10">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md">Infografis Kecamatan {{ $site_settings['village_name'] ?? '' }}</span>
-        <h3 id="popup-infographic-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-show="activeSlideTitle" x-text="activeSlideTitle"></h3>
+        <h2 id="popup-infographic-title" class="text-base md:text-2xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-2 drop-shadow-xl max-w-3xl" x-show="activeSlideTitle" x-text="activeSlideTitle"></h2>
     </div>
 </div>
 @endif
@@ -185,12 +191,12 @@
                     Prov. {{ \Illuminate\Support\Str::title(preg_replace('/^Provinsi\s+/i', '', $site_settings['province_name'] ?? '...')) }}
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 hover:-translate-y-1 transition-all duration-300" aria-label="Lihat Statistik Kecamatan">
-                        <i class="fa-solid fa-chart-pie group-hover:rotate-12 transition-transform"></i>
+                    <a href="/statistik" class="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary-600/30 hover:shadow-2xl hover:shadow-primary-600/40 transition-all duration-300" >
+                        <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
                         Statistik Kecamatan
                     </a>
-                    <a href="/layanan" class="group inline-flex items-center justify-center gap-3 bg-white/5 backdrop-blur-xl hover:bg-white/10 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl border border-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-white/10 hover:-translate-y-1 transition-all duration-300">
-                        <i class="fa-solid fa-file-signature group-hover:scale-110 transition-transform"></i>
+                    <a href="/layanan" class="group inline-flex items-center justify-center gap-3 bg-white/5 backdrop-blur-xl hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 text-white font-bold text-base px-8 py-4 rounded-2xl border border-white/10 hover:border-white/20 hover:shadow-2xl hover:shadow-white/10 transition-all duration-300">
+                        <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
                         Layanan Mandiri
                     </a>
                 </div>
@@ -262,7 +268,7 @@
         {{-- Penduduk --}}
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
             <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                <i class="fa-solid fa-users text-lg xl:text-xl"></i>
+                <i class="fa-solid fa-users text-lg xl:text-xl" aria-hidden="true"></i>
             </div>
             <div class="min-w-0 w-full">
                 <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Penduduk</p>
@@ -275,7 +281,7 @@
             {{-- Desa Binaan --}}
             <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
                 <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                    <i class="fa-solid fa-house-chimney text-lg xl:text-xl"></i>
+                    <i class="fa-solid fa-house-chimney text-lg xl:text-xl" aria-hidden="true"></i>
                 </div>
                 <div class="min-w-0 w-full">
                     <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Desa</p>
@@ -289,7 +295,7 @@
             {{-- Kelurahan Binaan --}}
             <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
                 <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                    <i class="fa-solid fa-map-location-dot text-lg xl:text-xl"></i>
+                    <i class="fa-solid fa-map-location-dot text-lg xl:text-xl" aria-hidden="true"></i>
                 </div>
                 <div class="min-w-0 w-full">
                     <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Kelurahan</p>
@@ -302,7 +308,7 @@
         {{-- Luas Wilayah --}}
         <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-5 xl:p-7 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center text-center sm:text-left lg:text-center xl:text-left gap-3 xl:gap-4 group cursor-default">
             <div class="w-12 h-12 xl:w-14 xl:h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 flex-shrink-0 shadow-lg shadow-primary-500/20">
-                <i class="fa-solid fa-ruler-combined text-lg xl:text-xl"></i>
+                <i class="fa-solid fa-ruler-combined text-lg xl:text-xl" aria-hidden="true"></i>
             </div>
             <div class="min-w-0 w-full">
                 <p class="text-slate-500 dark:text-slate-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-0.5">Luas Wilayah</p>
@@ -326,36 +332,36 @@
         </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-        <a href="/layanan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
-            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
-                <i class="fa-solid fa-file-signature text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors"></i>
+        <a href="/layanan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
+            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-file-signature text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors" aria-hidden="true"></i>
             </div>
             <h3 class="relative z-10 font-heading font-black text-slate-900 dark:text-slate-100 text-base md:text-lg tracking-tight mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Layanan Mandiri</h3>
             <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Panduan dan pengajuan administrasi kependudukan</p>
         </a>
         
-        <a href="/pengaduan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
-            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
-                <i class="fa-solid fa-bullhorn text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors"></i>
+        <a href="/pengaduan" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
+            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-bullhorn text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors" aria-hidden="true"></i>
             </div>
             <h3 class="relative z-10 font-heading font-black text-slate-900 dark:text-slate-100 text-base md:text-lg tracking-tight mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Lapor & Pengaduan</h3>
-            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Sampaikan aspirasi atau laporan masalah warga</p>
+            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Laporkan masalah atau sampaikan aspirasi</p>
         </a>
         
-        <a href="/buku-tamu" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
-            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
-                <i class="fa-solid fa-address-book text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors"></i>
+        <a href="/buku-tamu" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
+            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-address-book text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors" aria-hidden="true"></i>
             </div>
             <h3 class="relative z-10 font-heading font-black text-slate-900 dark:text-slate-100 text-base md:text-lg tracking-tight mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Buku Tamu</h3>
-            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Tinggalkan pesan, kesan, atau saran untuk kecamatan</p>
+            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Kirim pesan atau saran untuk kecamatan</p>
         </a>
         
-        <a href="/potensi" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
-            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
-                <i class="fa-solid fa-map-marked-alt text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors"></i>
+        <a href="/potensi" class="group bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl hover:shadow-primary-500/10 hover:border-primary-300 dark:hover:border-primary-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
+            <div class="relative z-10 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary-50 dark:bg-primary-950/40 border border-primary-100/80 dark:border-primary-900/50 flex items-center justify-center mb-5 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30 transition-all duration-300 shadow-sm">
+                <i class="fa-solid fa-map-marked-alt text-2xl md:text-3xl text-primary-700 dark:text-primary-400 group-hover:text-white transition-colors" aria-hidden="true"></i>
             </div>
             <h3 class="relative z-10 font-heading font-black text-slate-900 dark:text-slate-100 text-base md:text-lg tracking-tight mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Potensi Kecamatan</h3>
-            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Eksplorasi pariwisata, budaya, dan komoditas lokal</p>
+            <p class="relative z-10 text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Jelajahi pariwisata, budaya, dan komoditas lokal</p>
         </a>
     </div>
 </div>
@@ -425,7 +431,7 @@
     <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-[2rem] shadow-2xl shadow-slate-200/50 dark:shadow-slate-950/50 overflow-hidden border border-white/40 dark:border-slate-800 relative">
         {{-- Decorative Quote Mark in Background --}}
         <div class="absolute -top-12 -right-12 text-primary-500/10 pointer-events-none z-0">
-            <i class="fa-solid fa-quote-right text-9xl md:text-[12rem]"></i>
+            <i class="fa-solid fa-quote-right text-9xl md:text-[12rem]" aria-hidden="true"></i>
         </div>
 
         <div class="p-6 sm:p-8 md:p-10 lg:p-16 xl:p-20 relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
@@ -441,7 +447,7 @@
             </div>
             <div class="flex flex-col items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-primary-50 dark:bg-primary-950/40 flex items-center justify-center text-primary-700 dark:text-primary-400 shadow-xs">
-                    <i class="fa-solid fa-signature text-lg"></i>
+                    <i class="fa-solid fa-signature text-lg" aria-hidden="true"></i>
                 </div>
                 <div>
                     <p class="font-heading font-extrabold text-lg text-slate-900 dark:text-slate-100">{{ $villageHead?->name ?? 'Nama Camat' }}</p>
@@ -542,12 +548,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
             @foreach($villageDirectories as $village)
                 <div x-show="filterType === 'all' || filterType === '{{ $village->type }}'"
-                    class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 xl:p-7 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:border-primary-200 dark:hover:border-primary-900/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5">
+                    class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 xl:p-7 shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 hover:shadow-2xl hover:border-primary-200 dark:hover:border-primary-900/50 transition-all duration-300 flex flex-col justify-between gap-5">
                     <div>
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 shadow-xs">
-                                    <i class="fa-solid fa-building-flag text-base"></i>
+                                    <i class="fa-solid fa-building-flag text-base" aria-hidden="true"></i>
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-[11px] font-bold uppercase tracking-widest text-primary-700 dark:text-primary-400">{{ ucfirst($village->type) }}</p>
@@ -582,8 +588,8 @@
 
                     @if(filled($village->website_url))
                         <a href="{{ $village->website_url }}" target="_blank" rel="noopener noreferrer"
-                            class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200">
-                            Kunjungi Portal <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200">
+                            Kunjungi Portal <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                         </a>
                     @endif
                 </div>
@@ -610,9 +616,9 @@
             <div class="lg:col-span-8 space-y-8">
                 @if($featuredPost)
                 <a href="/berita/{{ $featuredPost->slug }}" class="block group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-3xl cursor-pointer">
-                    <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-video mb-6 shadow-xl shadow-slate-200/60 dark:shadow-slate-950/60 border border-slate-200/80 dark:border-slate-800 group-hover:shadow-2xl group-hover:shadow-slate-300/50 dark:group-hover:shadow-slate-950 group-hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-video mb-6 shadow-xl shadow-slate-200/60 dark:shadow-slate-950/60 border border-slate-200/80 dark:border-slate-800 group-hover:shadow-2xl group-hover:shadow-slate-300/50 dark:group-hover:shadow-slate-950 transition-all duration-300">
                         <img src="{{ $featuredPost->featured_image ? asset('storage/' . $featuredPost->featured_image) : asset('img/meta.webp') }}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             class="w-full h-full object-cover"
                              alt="{{ $featuredPost->title }}"
                              width="800"
                              height="450"
@@ -626,7 +632,7 @@
                         <div class="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8">
                             <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-2 sm:mb-3 drop-shadow-md">{{ $featuredPost->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                             <h3 class="text-white font-heading font-black tracking-tight text-lg sm:text-2xl md:text-4xl leading-tight line-clamp-2 group-hover:text-primary-300 transition-colors mb-2 sm:mb-3 drop-shadow-lg">{{ $featuredPost->title }}</h3>
-                            <p class="text-white/80 text-sm md:text-base line-clamp-2 hidden md:block font-medium drop-shadow-md">{!! Str::limit(strip_tags($featuredPost->content), 120) !!}</p>
+                            <p class="text-white/80 text-sm md:text-base line-clamp-2 hidden md:block font-medium drop-shadow-md">{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $featuredPost->content), ENT_QUOTES, 'UTF-8'))), 120) }}</p>
                         </div>
                     </div>
                 </a>
@@ -634,10 +640,10 @@
 
                 <div class="space-y-4">
                     @forelse($recentPosts as $post)
-                    <a href="/berita/{{ $post->slug }}" class="flex gap-5 group items-center p-4 rounded-2xl hover:bg-white dark:hover:bg-slate-900 hover:shadow-xl hover:shadow-slate-200/40 dark:hover:shadow-slate-950/40 hover:-translate-y-1 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 -mx-4 cursor-pointer">
+                    <a href="/berita/{{ $post->slug }}" class="flex gap-5 group items-center p-4 rounded-2xl hover:bg-white dark:hover:bg-slate-900 hover:shadow-xl hover:shadow-slate-200/40 dark:hover:shadow-slate-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 -mx-4 cursor-pointer">
                         <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-inner">
                             <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp') }}"
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                 class="w-full h-full object-cover"
                                  alt="{{ $post->title }}"
                                  width="96"
                                  height="96"
@@ -648,9 +654,9 @@
                         <div class="flex-1 min-w-0">
                             <p class="text-primary-700 dark:text-primary-400 text-[11px] font-bold uppercase tracking-widest mb-1.5">{{ $post->published_at->locale('id')->translatedFormat('d M Y') }}</p>
                             <h4 class="font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 text-base md:text-lg leading-snug group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-1.5">{{ $post->title }}</h4>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm line-clamp-2 font-medium">{!! Str::limit(strip_tags($post->content), 100) !!}</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs md:text-sm line-clamp-2 font-medium">{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES, 'UTF-8'))), 100) }}</p>
                         </div>
-                        <i class="fa-solid fa-arrow-right text-slate-300 dark:text-slate-600 group-hover:text-primary-600 dark:group-hover:text-primary-400 group-hover:translate-x-1 transition-all flex-shrink-0 hidden md:block"></i>
+                        <i class="fa-solid fa-arrow-right text-slate-300 dark:text-slate-600 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-all flex-shrink-0 hidden md:block" aria-hidden="true"></i>
                     </a>
                     @empty
                         @if(!$featuredPost)
@@ -663,22 +669,22 @@
                     @endforelse
                 </div>
 
-                <a href="/berita" class="mt-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 cursor-pointer">
-                    Semua Berita <i class="fa-solid fa-arrow-right text-xs"></i>
+                <a href="/berita" class="mt-8 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 cursor-pointer">
+                    Lihat Semua Berita <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                 </a>
             </div>
 
             <div class="lg:col-span-4">
-                <div class="sticky top-24 lg:max-h-[calc(100vh-7.5rem)] bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 rounded-[2rem] p-5 xl:p-7 flex flex-col shadow-xl shadow-slate-200/40 dark:shadow-slate-950/40">
+                <div class="sticky top-24 lg:max-h-[calc(100dvh-7.5rem)] bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 rounded-[2rem] p-5 xl:p-7 flex flex-col shadow-xl shadow-slate-200/40 dark:shadow-slate-950/40">
                     <div class="flex items-center justify-between mb-6 xl:mb-8 shrink-0">
                         <h3 class="font-heading font-black tracking-tight text-2xl text-slate-900 dark:text-slate-100">Pengumuman</h3>
                     </div>
                     <div class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 lg:block lg:space-y-4 flex-1 min-h-0 lg:overflow-y-auto lg:pr-1">
                         @forelse($announcements as $ann)
-                        <a href="/pengumuman" class="block bg-white dark:bg-slate-800/60 rounded-2xl p-4 xl:p-5 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-slate-950/50 hover:border-primary-200 dark:hover:border-primary-900/50 hover:-translate-y-1 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 cursor-pointer">
+                        <a href="/pengumuman" class="block bg-white dark:bg-slate-800/60 rounded-2xl p-4 xl:p-5 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-slate-950/50 hover:border-primary-200 dark:hover:border-primary-900/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 cursor-pointer">
                             <div class="flex items-start gap-3 xl:gap-4">
                                 <div class="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
-                                    <i class="fa-solid fa-bullhorn text-xs"></i>
+                                    <i class="fa-solid fa-bullhorn text-xs" aria-hidden="true"></i>
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">{{ $ann->published_at->locale('id')->translatedFormat('d M Y') }}</p>
@@ -695,8 +701,8 @@
                         @endforelse
                     </div>
 
-                    <a href="/pengumuman" class="mt-6 xl:mt-8 shrink-0 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 cursor-pointer">
-                        Semua Pengumuman <i class="fa-solid fa-arrow-right text-xs"></i>
+                    <a href="/pengumuman" class="mt-6 xl:mt-8 shrink-0 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-200 cursor-pointer">
+                        Lihat Semua Pengumuman <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -707,15 +713,15 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <h3 class="font-heading font-black tracking-tight text-2xl text-slate-900 dark:text-slate-100">Agenda Terdekat</h3>
                 <a href="/agenda" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 transition-all duration-200">
-                    Semua Agenda <i class="fa-solid fa-arrow-right text-xs"></i>
+                    Lihat Semua Agenda <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                 </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 @forelse($upcomingAgendas ?? [] as $agenda)
-                <a href="/agenda" class="block min-w-0 bg-white dark:bg-slate-800/60 rounded-2xl p-4 xl:p-5 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-slate-950/50 hover:border-primary-200 dark:hover:border-primary-900/50 hover:-translate-y-1 active:scale-95 transition-all duration-300">
+                <a href="/agenda" class="block min-w-0 bg-white dark:bg-slate-800/60 rounded-2xl p-4 xl:p-5 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-slate-950/50 hover:border-primary-200 dark:hover:border-primary-900/50 active:scale-95 transition-all duration-300">
                     <div class="flex items-start gap-3">
                         <div class="w-9 h-9 rounded-xl bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
-                            <i class="fa-regular fa-calendar text-xs"></i>
+                            <i class="fa-regular fa-calendar text-xs" aria-hidden="true"></i>
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
@@ -723,7 +729,7 @@
                             </p>
                             <h4 class="font-extrabold text-slate-900 dark:text-slate-100 text-sm leading-snug line-clamp-2 mb-1">{{ $agenda->title }}</h4>
                             @if($agenda->location)
-                            <p class="text-xs text-slate-500 dark:text-slate-400 truncate"><i class="fa-solid fa-location-dot mr-1 text-primary-600 dark:text-primary-400"></i>{{ $agenda->location }}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 truncate"><i class="fa-solid fa-location-dot mr-1 text-primary-600 dark:text-primary-400" aria-hidden="true"></i>{{ $agenda->location }}</p>
                             @endif
                         </div>
                     </div>
@@ -767,14 +773,19 @@
         get currentItem() {
             return this.galleryItems[this.currentIndex] || {};
         },
-        openLightboxByIndex(index) {
+        previouslyFocused: null,
+        openLightboxByIndex(index, trigger = null) {
+            this.previouslyFocused = trigger || document.activeElement;
             this.currentIndex = index;
             this.lightboxOpen = true;
             document.body.classList.add('overflow-hidden');
+            this.$nextTick(() => this.$refs.homeLightboxCloseBtn?.focus());
         },
         closeLightbox() {
+            if (!this.lightboxOpen) return;
             this.lightboxOpen = false;
             document.body.classList.remove('overflow-hidden');
+            this.$nextTick(() => this.previouslyFocused?.focus?.());
         },
         nextSlide() {
             if (this.galleryItems.length === 0) return;
@@ -823,10 +834,14 @@
         @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($galleries as $idx => $gallery)
-            <div class="group relative bg-slate-900 rounded-3xl overflow-hidden shadow-md aspect-video cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-400/40 dark:hover:shadow-slate-950/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" tabindex="0"
-                 @click="openLightboxByIndex({{ $idx }})">
+            <div class="group relative bg-slate-900 rounded-3xl overflow-hidden shadow-md aspect-video cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-slate-400/40 dark:hover:shadow-slate-950/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" tabindex="0"
+                 role="button"
+                 aria-label="Buka {{ $gallery->title }}"
+                 @click="openLightboxByIndex({{ $idx }})"
+                 @keydown.enter="openLightboxByIndex({{ $idx }})"
+                 @keydown.space.prevent="openLightboxByIndex({{ $idx }})">
                 <img src="{{ $gallery->image_url }}"
-                     class="w-full h-full object-cover object-center group-hover:scale-110 transition duration-700"
+                     class="w-full h-full object-cover object-center"
                      alt="{{ $gallery->title }}"
                      width="640"
                      height="360"
@@ -838,7 +853,7 @@
 
                     <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center group-hover:opacity-0 transition-opacity duration-300 pointer-events-none">
                         <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-xl shadow-red-950/40 text-white text-sm">
-                            <i class="fa-solid fa-play ml-0.5"></i>
+                            <i class="fa-solid fa-play ml-0.5" aria-hidden="true"></i>
                         </div>
                     </div>
                 @endif
@@ -856,8 +871,8 @@
             @endforeach
         </div>
 
-        <a href="/galeri" class="mt-10 flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-primary-600/30 cursor-pointer">
-            Semua Galeri <i class="fa-solid fa-arrow-right text-xs"></i>
+        <a href="/galeri" class="mt-10 flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-600 hover:text-white hover:border-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-primary-600/30 cursor-pointer">
+            Lihat Semua Galeri <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </a>
         @endif
     </div>
@@ -879,7 +894,7 @@
         @keydown.arrow-right.window="if(lightboxOpen) nextSlide()"
         @touchstart.passive="handleTouchStart($event)"
         @touchend.passive="handleTouchEnd($event)"
-        @click="closeLightbox()"
+        @click.self="closeLightbox()"
         x-effect="document.body.classList.toggle('overflow-hidden', lightboxOpen)"
         class="fixed inset-0 z-60 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between pt-16 pb-4 px-3 sm:px-6 md:px-8 cursor-pointer select-none"
         role="dialog" aria-modal="true" aria-labelledby="home-gallery-lightbox-title"
@@ -894,21 +909,22 @@
         {{-- Tombol Tutup (Di Luar Modal, Kanan Atas Layar) --}}
         <button
             type="button"
+            x-ref="homeLightboxCloseBtn"
             @click.stop="closeLightbox()"
             aria-label="Tutup galeri"
-            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-white/80 hover:text-white bg-slate-900/80 hover:bg-slate-900 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             title="Tutup"
         >
-            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl"></i>
+            <i class="fa-solid fa-xmark text-base sm:text-lg md:text-xl" aria-hidden="true"></i>
         </button>
 
         {{-- Tombol Navigasi Panah Kiri (Di Luar Modal, Kiri Layar) --}}
         <template x-if="galleryItems.length > 1">
             <button type="button" @click.stop="prevSlide()" 
                     aria-label="Foto sebelumnya"
-                    class="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Sebelumnya">
-                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -916,9 +932,9 @@
         <template x-if="galleryItems.length > 1">
             <button type="button" @click.stop="nextSlide()" 
                     aria-label="Foto berikutnya"
-                    class="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    class="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-slate-900/60 sm:bg-slate-900/80 hover:bg-primary-600 text-white flex items-center justify-center transition-all duration-200 z-60 backdrop-blur-md border border-white/20 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     title="Selanjutnya">
-                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base"></i>
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm md:text-base" aria-hidden="true"></i>
             </button>
         </template>
 
@@ -930,11 +946,12 @@
                 <div class="w-full h-full flex-shrink-0 min-w-full flex items-center justify-center px-10 sm:px-16 md:px-20 py-2 relative">
                     @if($item['type'] === 'video')
                         <div class="w-full max-w-5xl aspect-video max-h-full bg-black relative overflow-hidden rounded-2xl shadow-2xl flex items-center justify-center"
-                             style="width: min(100%, calc((100vh - 15rem) * 16 / 9));">
+                             style="width: min(100%, calc((100dvh - 11rem) * 16 / 9));">
                             <template x-if="lightboxOpen && currentIndex === {{ $index }}">
                                 <iframe
                                     class="w-full h-full"
                                     src="{{ $item['youtube_embed'] }}"
+                                    title="{{ $item['title'] ?? 'Video galeri' }}"
                                     frameborder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     allowfullscreen
@@ -943,7 +960,7 @@
                         </div>
                     @else
                         <img src="{{ $item['image_url'] }}" 
-                             class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl transition-all duration-300 select-none"
+                             class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl-all duration-300 select-none"
                              alt="{{ $item['title'] ?? 'Galeri Kecamatan' }}"
                              loading="lazy"
                              onerror="this.onerror=null;this.src='{{ asset('img/meta.webp') }}'">
@@ -956,7 +973,7 @@
         {{-- Footer Info (Terletak di bawah konten media tanpa tumpang tindih) --}}
         <div class="w-full shrink-0 pt-3 pb-1 px-4 flex flex-col items-center text-center z-20 pointer-events-auto max-w-4xl mx-auto" @click.stop>
             <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-primary-400 drop-shadow-md" x-text="currentItem.created_at || ''"></span>
-            <h3 id="home-gallery-lightbox-title" class="text-sm md:text-xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-1 drop-shadow-xl" x-text="currentItem.title || ''"></h3>
+            <h2 id="home-gallery-lightbox-title" class="text-sm md:text-xl font-heading font-black tracking-tight text-white leading-snug line-clamp-2 mt-1 drop-shadow-xl" x-text="currentItem.title || ''"></h2>
             <p x-show="currentItem.description" class="text-xs md:text-sm text-slate-300 leading-relaxed max-w-2xl mt-1.5 line-clamp-2 md:line-clamp-3 drop-shadow-md" x-text="currentItem.description || ''"></p>
         </div>
     </div>
@@ -1120,8 +1137,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 label: totalLabel,
                                 fontFamily: 'Poppins, sans-serif',
                                 fontWeight: 700,
-                                fontSize: '10px',
-                                color: isDark ? '#64748b' : '#94a3b8',
+                                fontSize: '11px',
+                                color: isDark ? '#94a3b8' : '#64748b',
                                 formatter: function(w) {
                                     return w.globals.seriesTotals.reduce((a, b) => a + b, 0).toLocaleString('id-ID');
                                 }

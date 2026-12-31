@@ -20,15 +20,13 @@ class StatisticCategoryForm
                         TextInput::make('name')
                             ->label('Nama Kategori')
                             ->required()
-                            ->placeholder('Pendidikan atau Kesehatan')
-                            ->helperText('Nama unik kategori statistik kecamatan.'),
+                            ->placeholder('Pendidikan atau Kesehatan'),
                         Toggle::make('is_active')
                             ->label('Status Publik')
                             ->default(true),
                         Textarea::make('description')
                             ->label('Deskripsi')
                             ->placeholder('Data fasilitas pendidikan dan kesehatan di wilayah kecamatan')
-                            ->helperText('Keterangan tambahan mengenai kategori ini.')
                             ->rows(3),
                     ])
                     ->columns(1)

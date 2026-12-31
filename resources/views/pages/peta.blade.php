@@ -16,7 +16,7 @@
 @endphp
 
 @section('title', 'Peta Spasial | Kecamatan ' . ($site_settings['village_name'] ?? ''))
-@section('meta_description', 'Peta interaktif batas wilayah ' . $directoryNoun . ' di Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
+@section('meta_description', 'Peta interaktif batas wilayah ' . $directoryNoun . ', fasilitas umum, kantor pemerintahan, dan lokasi penting Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -36,7 +36,7 @@
 
             {{-- Map View (Main Area) --}}
             <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-2 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 relative overflow-hidden h-[360px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100vh-8rem))] min-h-[320px] z-0">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-2 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 relative overflow-hidden h-[360px] sm:h-[420px] md:h-[460px] lg:h-[min(600px,calc(100dvh-8rem))] min-h-[320px] z-0">
                     <div id="spatialMap" class="w-full h-full rounded-2xl absolute inset-0 z-0"></div>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="w-full bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 xl:p-6 border border-slate-200/80 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <h2 class="text-sm font-heading font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                            <i class="fa-solid fa-map-location-dot text-primary-600 dark:text-primary-400"></i>
+                            <i class="fa-solid fa-map-location-dot text-primary-600 dark:text-primary-400" aria-hidden="true"></i>
                             <span>{{ $directoryLabel }}</span>
                         </h2>
                         <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">{{ $villageDirectories->count() }}</span>
@@ -242,7 +242,7 @@
                 link.href = '#';
                 link.title = 'Reset Zoom';
                 link.setAttribute('aria-label', 'Reset zoom peta');
-                link.innerHTML = '<i class="fa-solid fa-expand text-xs"></i>';
+                link.innerHTML = '<i class="fa-solid fa-expand text-xs" aria-hidden="true"></i>';
                 link.style.display = 'flex';
                 link.style.alignItems = 'center';
                 link.style.justifyContent = 'center';

@@ -21,7 +21,7 @@ class StatisticCategoriesTable
                     ->searchable()
                     ->sortable(),
                 ToggleColumn::make('is_active')
-                    ->label('Status Publik')
+                    ->label('Tampil Publik')
                     ->sortable(),
                 TextColumn::make('indicators_count')
                     ->label('Jumlah Indikator')

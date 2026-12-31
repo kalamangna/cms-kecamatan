@@ -75,6 +75,8 @@ class AdminPanelProvider extends PanelProvider
                             color="gray"
                             size="sm"
                             outlined
+                            aria-label="Lihat Website (buka di tab baru)"
+                            title="Lihat Website"
                         >
                             Lihat Website
                         </x-filament::button>',
@@ -148,7 +150,8 @@ class AdminPanelProvider extends PanelProvider
                                         },
                                         credentials: 'same-origin',
                                     }).finally(() => {
-                                        window.location.assign(loginUrl);
+                                        const sep = loginUrl.includes('?') ? '&' : '?';
+                                        window.location.assign(loginUrl + sep + 'timeout=1');
                                     });
                                 }, 15000);
                             })();
@@ -166,13 +169,13 @@ class AdminPanelProvider extends PanelProvider
                 try {
                     $tenant = Filament::getTenant() ?? app(TenantContext::class)->get();
                     if ($tenant instanceof Kecamatan) {
-                        return 'Kecamatan '.Str::title($tenant->name);
+                        return 'Kecamatan '.Str::title(preg_replace('/^kecamatan\s+/i', '', trim((string) $tenant->name)));
                     }
 
                     if (Schema::hasTable('settings')) {
                         $name = Setting::where('key', 'village_name')->value('value');
                         if (! empty($name)) {
-                            return 'Kecamatan '.Str::title($name);
+                            return 'Kecamatan '.Str::title(preg_replace('/^kecamatan\s+/i', '', trim((string) $name)));
                         }
                     }
                 } catch (\Throwable $e) {
@@ -251,12 +254,12 @@ class AdminPanelProvider extends PanelProvider
             )
             ->registerErrorNotification(
                 title: 'Akses permintaan ditolak',
-                body: 'Permintaan diblokir oleh aturan keamanan server atau izin akun Anda tidak mencukupi.',
+                body: 'Permintaan diblokir oleh pengaturan keamanan server atau izin akun Anda tidak mencukupi.',
                 statusCode: 403,
             )
             ->registerErrorNotification(
-                title: 'Data atau endpoint tidak ditemukan',
-                body: 'Halaman atau data yang diminta sudah dihapus, dipindahkan, atau diblokir oleh firewall server.',
+                title: 'Data atau halaman tidak ditemukan',
+                body: 'Halaman atau data yang diminta sudah dihapus, dipindahkan, atau tidak dapat diakses.',
                 statusCode: 404,
             )
             ->registerErrorNotification(
@@ -266,7 +269,7 @@ class AdminPanelProvider extends PanelProvider
             )
             ->registerErrorNotification(
                 title: 'Sesi halaman telah berakhir',
-                body: 'Token keamanan kedaluwarsa karena halaman terlalu lama terbuka. Muat ulang halaman lalu login atau simpan ulang.',
+                body: 'Sesi keamanan kedaluwarsa karena halaman terlalu lama terbuka. Muat ulang halaman lalu masuk atau simpan kembali.',
                 statusCode: 419,
             )
             ->registerErrorNotification(
