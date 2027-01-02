@@ -44,6 +44,7 @@ class InitKecamatanCommand extends Command
             return self::FAILURE;
         }
 
+        $spatialBySlug = $this->loadSpatialBySlug();
         $previousTenant = $tenantContext->get();
 
         try {
@@ -62,11 +63,52 @@ class InitKecamatanCommand extends Command
                     'tte_letter_number_format' => LetterNumberService::DEFAULT_FORMAT,
                 ];
 
+                if ($spatial = $spatialBySlug[$kecamatan->slug] ?? null) {
+                    $totalArea = 0.0;
+                    $hasArea = false;
+
+                    foreach ($spatial['areas'] ?? [] as $area) {
+                        if (is_numeric($area['area_sq_km'] ?? null)) {
+                            $totalArea += (float) $area['area_sq_km'];
+                            $hasArea = true;
+                        }
+                    }
+
+                    $spatialDefaults = [
+                        'village_area' => $hasArea ? number_format($totalArea, 2, ',', '') : null,
+                        'village_postal_code' => $spatial['postal_code'] ?? null,
+                        'village_latitude' => ($spatial['latitude'] ?? null) !== null ? (string) $spatial['latitude'] : null,
+                        'village_longitude' => ($spatial['longitude'] ?? null) !== null ? (string) $spatial['longitude'] : null,
+                        'village_geojson' => is_array($spatial['geojson'] ?? null)
+                            ? json_encode($spatial['geojson'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+                            : null,
+                    ];
+
+                    foreach ($spatialDefaults as $key => $value) {
+                        if ($value !== null && $value !== '') {
+                            $settings[$key] = $value;
+                        }
+                    }
+                }
+
                 foreach ($settings as $key => $value) {
-                    Setting::firstOrCreate(
-                        ['kecamatan_id' => $kecamatan->id, 'key' => $key],
-                        ['value' => $value]
-                    );
+                    $existing = Setting::where('kecamatan_id', $kecamatan->id)
+                        ->where('key', $key)
+                        ->first();
+
+                    if ($existing === null) {
+                        Setting::create([
+                            'kecamatan_id' => $kecamatan->id,
+                            'key' => $key,
+                            'value' => $value,
+                        ]);
+
+                        continue;
+                    }
+
+                    if (trim((string) $existing->value) === '') {
+                        $existing->update(['value' => $value]);
+                    }
                 }
 
                 foreach (['Berita Utama', 'Program Kecamatan'] as $catName) {
@@ -90,5 +132,27 @@ class InitKecamatanCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /**
+     * @return array<string, array{latitude?: float|int|null, longitude?: float|int|null, postal_code?: ?string, geojson?: mixed, areas?: array<string, array{area_sq_km?: float|int|null, geojson?: mixed}>}>
+     */
+    private function loadSpatialBySlug(): array
+    {
+        $path = database_path('data/spatial.json');
+        if (! is_file($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+        $bySlug = [];
+
+        foreach ($decoded['kecamatan'] ?? [] as $item) {
+            if (is_string($item['slug'] ?? null)) {
+                $bySlug[$item['slug']] = $item;
+            }
+        }
+
+        return $bySlug;
     }
 }

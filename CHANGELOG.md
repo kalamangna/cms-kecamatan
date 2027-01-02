@@ -2,6 +2,20 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] - 2027-01-02
+
+### Ditambahkan
+- **Berkas Data Spasial & Auto-Fill (`database/data/spatial.json`, `InitKecamatanCommand`, `VillageDirectorySeeder`)**: Simpan koordinat, kode pos terverifikasi, dan GeoJSON batas luar `9/9` kecamatan (dissolve dari 80 poligon) beserta poligon serta luas `80/80` desa/kelurahan dalam satu berkas JSON kompak (`151 KB`), lalu isi otomatis saat menjalankan `kecamatan:init` dan `db:seed`.
+- **Sinkronisasi Nama Pimpinan (`SyncVillageHeadsCommand`, `routes/console`)**: Tambah perintah `kecamatan:sync-heads` (`--slug=`, `--dry-run`) yang terjadwal bulanan setiap tanggal 1 pukul 06:00 untuk memperbarui `VillageDirectory.head_name` dari endpoint telemetri portal desa/kelurahan tanpa menimpa dengan nilai kosong.
+- **Agregasi Berita Desa & Kelurahan (`SyncVillageFeedsCommand`, `PostController`, `posts/index`, `routes/console`)**: Tambah perintah `kecamatan:sync-feeds` terjadwal tiap 6 jam untuk mengambil 6 berita terbaru RSS `/feed` (XML aman `LIBXML_NONET | LIBXML_NOCDATA`, validasi tautan `http`/`https`) dan menampilkannya pada sidebar `/berita` dari cache.
+
+### Diubah
+- **Pengelolaan Desa / Kelurahan (`VillageDirectoryForm`, `VillageDirectoriesTable`, `ListVillageDirectories`, `EditVillageDirectory`, `AuditLog`)**: Hapus input `geojson`, kunci kolom serta aksi struktural (`name`, `type`, `website_url`, `area_sq_km`, `is_active`, tambah, hapus) khusus untuk `super_admin`, tambahkan kolom `Luas`, validasi URL `http`/`https`, label dinamis `Lurah` atau `Kepala Desa`, dan seragamkan label model `AuditLog` menjadi `Desa / Kelurahan`.
+- **Konfigurasi Token & SSL Transfer Pegawai (`OfficialTransferService`, `config/services`, `.env.example`)**: Gunakan blok config `official_transfer` (`OFFICIAL_TRANSFER_TOKEN` dengan fallback transisi ke `MONITORING_API_KEY`, dan `OFFICIAL_TRANSFER_VERIFY_SSL`).
+
+### Diperbaiki
+- **Urutan Transfer Antar Kelurahan (`OfficialTransferService`)**: Jalankan `transfer` ke kelurahan tujuan sebelum `revoke` di kelurahan lama agar pegawai tidak hilang bila permintaan tujuan gagal, serta perbaiki pesan error env menjadi `OFFICIAL_TRANSFER_TOKEN / MONITORING_API_KEY`.
+
 ## [1.11.12] - 2027-01-02
 
 ### Diubah

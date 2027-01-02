@@ -116,6 +116,7 @@ class VillageDirectorySeeder extends Seeder
         ];
 
         $kecamatans = Kecamatan::withTrashed()->get()->keyBy('slug');
+        $spatialBySlug = $this->loadSpatialBySlug();
 
         foreach ($entries as $kecSlug => $items) {
             $kecamatan = $kecamatans->get($kecSlug);
@@ -123,20 +124,56 @@ class VillageDirectorySeeder extends Seeder
                 continue;
             }
 
+            $areas = $spatialBySlug[$kecSlug]['areas'] ?? [];
+
             foreach ($items as $index => $item) {
                 $slug = Str::slug($item['type'].'-'.$item['name']);
+                $attributes = [
+                    'name' => $item['name'],
+                    'type' => $item['type'],
+                    'website_url' => 'https://'.$item['domain'],
+                    'order' => $index + 1,
+                    'is_active' => true,
+                    'deleted_at' => null,
+                ];
+
+                if ($spatial = $areas[$item['name']] ?? null) {
+                    if (is_numeric($spatial['area_sq_km'] ?? null)) {
+                        $attributes['area_sq_km'] = $spatial['area_sq_km'];
+                    }
+
+                    if (is_array($spatial['geojson'] ?? null)) {
+                        $attributes['geojson'] = json_encode($spatial['geojson'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                    }
+                }
+
                 VillageDirectory::withoutGlobalScopes()->withTrashed()->updateOrCreate(
                     ['kecamatan_id' => $kecamatan->id, 'slug' => $slug],
-                    [
-                        'name' => $item['name'],
-                        'type' => $item['type'],
-                        'website_url' => 'https://'.$item['domain'],
-                        'order' => $index + 1,
-                        'is_active' => true,
-                        'deleted_at' => null,
-                    ]
+                    $attributes
                 );
             }
         }
+    }
+
+    /**
+     * @return array<string, array{areas?: array<string, array{area_sq_km?: float|int|null, geojson?: mixed}>}>
+     */
+    private function loadSpatialBySlug(): array
+    {
+        $path = database_path('data/spatial.json');
+        if (! is_file($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+        $bySlug = [];
+
+        foreach ($decoded['kecamatan'] ?? [] as $item) {
+            if (is_string($item['slug'] ?? null)) {
+                $bySlug[$item['slug']] = $item;
+            }
+        }
+
+        return $bySlug;
     }
 }

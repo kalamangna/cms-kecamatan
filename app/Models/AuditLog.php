@@ -27,7 +27,7 @@ class AuditLog extends Model
         'ServiceRequest' => 'Permohonan Layanan',
         'Setting' => 'Pengaturan',
         'User' => 'Pengguna',
-        'VillageDirectory' => 'Direktori Desa',
+        'VillageDirectory' => 'Desa / Kelurahan',
     ];
 
     public const FIELD_LABELS = [

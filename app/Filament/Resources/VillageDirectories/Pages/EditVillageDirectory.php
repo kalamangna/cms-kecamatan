@@ -13,7 +13,8 @@ class EditVillageDirectory extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->visible(fn (): bool => (bool) auth()->user()?->hasRole('super_admin')),
         ];
     }
 }

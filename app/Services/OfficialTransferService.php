@@ -106,14 +106,10 @@ class OfficialTransferService
         }
 
         $oldUrl = (string) ($entry['website_url'] ?? '');
-        if ($oldUrl !== '') {
-            $this->postToKelurahan($oldUrl, '/api/v1/internal/officials/revoke', [
-                'nip' => $cleanNip,
-            ]);
-        }
-
+        $oldKelurahanName = (string) ($entry['kelurahan_name'] ?? 'kelurahan lama');
         $targetLevel = (int) ($entry['level'] ?? 5) <= 3 ? (int) $entry['level'] : 5;
 
+        // Transfer ke tujuan dulu agar pegawai tidak hilang dari kelurahan lama jika permintaan gagal
         $this->postToKelurahan($targetKelurahan->website_url, '/api/v1/internal/officials/transfer', [
             'nip' => $cleanNip,
             'name' => (string) $entry['name'],
@@ -127,6 +123,20 @@ class OfficialTransferService
         $map[$cleanNip]['transferred_at'] = now()->toIso8601String();
 
         $this->saveTransferredNips($kecamatanId, $map);
+
+        if ($oldUrl !== '') {
+            try {
+                $this->postToKelurahan($oldUrl, '/api/v1/internal/officials/revoke', [
+                    'nip' => $cleanNip,
+                ]);
+            } catch (Throwable $e) {
+                throw new RuntimeException(
+                    "Pegawai sudah dipindahkan ke {$targetKelurahan->name}, tetapi gagal mencabut data di {$oldKelurahanName}: {$e->getMessage()}",
+                    0,
+                    $e,
+                );
+            }
+        }
     }
 
     /**
@@ -175,17 +185,20 @@ class OfficialTransferService
 
     private function postToKelurahan(string $baseUrl, string $path, array $payload): void
     {
-        $token = (string) config('services.monitoring.token');
+        $dedicatedToken = (string) config('services.official_transfer.token');
+        // shortcut: fallback ke MONITORING_API_KEY selama transisi, hapus setelah OFFICIAL_TRANSFER_TOKEN terpasang di server
+        $token = $dedicatedToken !== '' ? $dedicatedToken : (string) config('services.monitoring.token');
         if ($token === '') {
-            throw new RuntimeException('Token API internal (MONITORING_KEY) belum dikonfigurasi.');
+            throw new RuntimeException('Token API internal (OFFICIAL_TRANSFER_TOKEN / MONITORING_API_KEY) belum dikonfigurasi.');
         }
 
+        $headerName = $dedicatedToken !== '' ? 'X-Official-Transfer-Key' : 'X-Monitoring-Key';
         $url = rtrim($baseUrl, '/').$path;
 
         try {
             $response = Http::timeout(10)
-                ->withOptions(['verify' => (bool) config('services.simpeg.verify_ssl', true)])
-                ->withHeaders(['X-Monitoring-Key' => $token])
+                ->withOptions(['verify' => (bool) config('services.official_transfer.verify_ssl', true)])
+                ->withHeaders([$headerName => $token])
                 ->acceptJson()
                 ->post($url, $payload);
         } catch (Throwable $e) {

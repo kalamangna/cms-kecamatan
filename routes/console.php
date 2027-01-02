@@ -35,6 +35,16 @@ Schedule::call(fn () => Artisan::call('simpeg:sync'))
     ->monthlyOn(1, '05:30')
     ->withoutOverlapping();
 
+Schedule::call(fn () => Artisan::call('kecamatan:sync-heads'))
+    ->name('kecamatan-sync-heads')
+    ->monthlyOn(1, '06:00')
+    ->withoutOverlapping();
+
+Schedule::call(fn () => Artisan::call('kecamatan:sync-feeds'))
+    ->name('kecamatan-sync-feeds')
+    ->everySixHours()
+    ->withoutOverlapping();
+
 // Menjalankan antrean (queue) di proses yang sama agar tidak membutuhkan proc_open di shared hosting
 Schedule::call(fn () => Artisan::call('queue:work', ['--stop-when-empty' => true]))
     ->name('queue-work')

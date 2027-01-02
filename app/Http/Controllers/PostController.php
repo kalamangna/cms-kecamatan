@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Console\Commands\SyncVillageFeedsCommand;
 use App\Models\Category;
 use App\Models\Post;
 use App\Services\TenantContext;
@@ -40,8 +41,9 @@ class PostController extends Controller
         }
 
         $posts = $query->paginate(7)->withQueryString();
+        $villageFeedItems = Cache::get(app(TenantContext::class)->cacheKey(SyncVillageFeedsCommand::CACHE_KEY), []);
 
-        return view('posts.index', compact('posts', 'categories', 'selectedCategory'));
+        return view('posts.index', compact('posts', 'categories', 'selectedCategory', 'villageFeedItems'));
     }
 
     public function show($slug)

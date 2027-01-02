@@ -230,6 +230,34 @@
                     </a>
                 </div>
 
+                @if(!empty($villageFeedItems))
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50">
+                    <h3 class="text-base font-heading font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-rss text-primary-500 text-sm" aria-hidden="true"></i> Berita Desa &amp; Kelurahan
+                    </h3>
+                    <ul class="space-y-2">
+                        @foreach($villageFeedItems as $item)
+                        @if(is_string($item['url'] ?? null) && preg_match('#^https?://#i', $item['url']))
+                        <li>
+                            <a href="{{ $item['url'] }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="block py-2.5 min-h-11 px-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+                                <span class="block text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 line-clamp-2 leading-snug">
+                                    {{ $item['title'] }}
+                                </span>
+                                <span class="mt-1 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                    <span class="font-medium">{{ $item['source'] }}</span>
+                                    <time>{{ \Illuminate\Support\Carbon::parse($item['published_at'])->locale('id')->translatedFormat('d M Y') }}</time>
+                                </span>
+                            </a>
+                        </li>
+                        @endif
+                        @endforeach
+                    </ul>
+                </div>
+                @endif
+
             </aside>
         </div>
     </div>

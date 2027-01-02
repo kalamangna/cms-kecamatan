@@ -13,7 +13,8 @@ class ListVillageDirectories extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+                ->visible(fn (): bool => (bool) auth()->user()?->hasRole('super_admin')),
         ];
     }
 }
