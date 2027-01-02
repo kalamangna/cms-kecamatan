@@ -339,7 +339,6 @@ class ManageSettings extends Page implements HasForms
     public function save(): void
     {
         $data = $this->form->getState();
-        unset($data['tte_default_signer_official_id']);
 
         if (isset($data['village_name'])) {
             $data['district_name'] = $data['village_name'];
@@ -349,8 +348,6 @@ class ManageSettings extends Page implements HasForms
             $valueToStore = is_array($value) ? json_encode($value) : $value;
             Setting::updateOrCreate(['key' => $key], ['value' => $valueToStore]);
         }
-
-        Setting::where('key', 'userway_widget_id')->delete();
 
         // Clear home page cache
         Cache::forget(app(TenantContext::class)->cacheKey('home_village_head'));
@@ -441,61 +438,6 @@ class ManageSettings extends Page implements HasForms
 
         $options = [];
         foreach ($regencies as $item) {
-            $name = Str::title($item['name']);
-            $options[$name] = $name;
-        }
-        asort($options);
-
-        return $options;
-    }
-
-    public static function getDistricts(?string $provinceName, ?string $regencyName): array
-    {
-        if (empty($regencyName) || empty($provinceName)) {
-            return [];
-        }
-
-        $provId = '73';
-        $provinces = self::fetchWilayahJson(
-            'wilayah_raw_provinces',
-            'https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json'
-        );
-        if ($provinces !== null) {
-            foreach ($provinces as $p) {
-                if (strcasecmp($p['name'], $provinceName) === 0) {
-                    $provId = $p['id'];
-                    break;
-                }
-            }
-        }
-
-        $regId = '7307';
-        $regencies = self::fetchWilayahJson(
-            "wilayah_raw_regencies_{$provId}",
-            "https://www.emsifa.com/api-wilayah-indonesia/api/regencies/{$provId}.json"
-        );
-        if ($regencies !== null) {
-            $cleanedRegName = preg_replace('/^(kabupaten|kota)\s+/i', '', $regencyName);
-            foreach ($regencies as $r) {
-                $cleanedRName = preg_replace('/^(kabupaten|kota)\s+/i', '', $r['name']);
-                if (strcasecmp($cleanedRName, $cleanedRegName) === 0) {
-                    $regId = $r['id'];
-                    break;
-                }
-            }
-        }
-
-        $districts = self::fetchWilayahJson(
-            "wilayah_raw_districts_{$regId}",
-            "https://www.emsifa.com/api-wilayah-indonesia/api/districts/{$regId}.json"
-        );
-
-        if ($districts === null) {
-            return [];
-        }
-
-        $options = [];
-        foreach ($districts as $item) {
             $name = Str::title($item['name']);
             $options[$name] = $name;
         }

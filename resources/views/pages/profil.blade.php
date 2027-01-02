@@ -109,7 +109,7 @@
                 </div>
                 <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Luas Wilayah</p>
                 <p class="text-4xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100">{{ $site_settings['village_area'] ?? '—' }}</p>
-                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">{{ $site_settings['village_area_unit'] ?? 'km²' }}</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">km²</p>
             </div>
 
             {{-- Populasi --}}
@@ -138,14 +138,21 @@
                 <p class="text-slate-500 dark:text-slate-400 font-bold text-xs mt-1">{{ $wilayahBreakdown !== '' ? $wilayahBreakdown : 'Belum ada data' }}</p>
             </div>
 
-            {{-- Topografi --}}
+            {{-- Kepadatan Penduduk --}}
+            @php
+                $rawArea = str_replace(',', '.', trim((string) ($site_settings['village_area'] ?? '')));
+                $areaKm2 = is_numeric($rawArea) ? (float) $rawArea : 0.0;
+                $density = ($areaKm2 > 0 && ($totalPenduduk ?? 0) > 0)
+                    ? (int) round($totalPenduduk / $areaKm2)
+                    : null;
+            @endphp
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 text-center">
                 <div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl mx-auto mb-5">
-                    <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
                 </div>
-                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Topografi</p>
-                <p class="text-xl font-heading font-black tracking-tight text-slate-900 dark:text-slate-100 mt-2.5 line-clamp-2" title="{{ $site_settings['village_topography'] ?? '—' }}">{{ $site_settings['village_topography'] ?? '—' }}</p>
-                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Wilayah</p>
+                <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Kepadatan</p>
+                <p class="text-4xl font-heading font-black tracking-tight tabular-nums text-slate-900 dark:text-slate-100">{{ $density !== null ? number_format($density, 0, ',', '.') : '—' }}</p>
+                <p class="text-slate-500 dark:text-slate-400 font-bold text-sm mt-1">Jiwa/km²</p>
             </div>
         </div>
 

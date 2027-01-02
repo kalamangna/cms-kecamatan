@@ -210,7 +210,7 @@ class SimpegService
             throw new SimpegException("Kode unit SIMPEG untuk Kecamatan {$kecamatan->name} masih kosong.");
         }
 
-        $keyword = trim((string) ($kecamatan->simpeg_keyword ?: $kecamatan->name));
+        $keyword = trim((string) $kecamatan->name);
         $unitRows = $prefetchedUnitRows ?? $this->fetchByUnit($unitId);
         $items = $this->filterForKecamatan($unitRows, $keyword);
 

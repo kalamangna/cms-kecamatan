@@ -5,7 +5,6 @@ namespace App\Filament\Pages;
 use App\Models\Setting;
 use Filament\Actions\Action;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -62,32 +61,14 @@ class ManageProfile extends Page implements HasForms
                             ->components([
                                 TextInput::make('village_area')
                                     ->label('Luas Wilayah')
-                                    ->helperText('Gunakan angka, contoh: 12,5.')
-                                    ->extraInputAttributes(['inputmode' => 'decimal']),
-                                Select::make('village_area_unit')
-                                    ->label('Satuan Luas')
-                                    ->placeholder('Pilih Satuan')
-                                    ->options([
-                                        'km²' => 'km² - Kilometer Persegi',
-                                        'Ha' => 'Ha - Hektar',
+                                    ->suffix('km²')
+                                    ->helperText('Dalam km², gunakan koma untuk desimal (contoh: 12,5).')
+                                    ->rule('regex:/^\d+([.,]\d+)?$/')
+                                    ->validationMessages([
+                                        'regex' => 'Luas wilayah harus berupa angka (contoh: 12,5).',
                                     ])
-                                    ->default('km²')
-                                    ->required(),
-                                Select::make('village_topography')
-                                    ->label('Topografi Wilayah')
-                                    ->placeholder('Pilih Topografi')
-                                    ->options([
-                                        'Dataran Rendah' => 'Dataran Rendah',
-                                        'Dataran Tinggi' => 'Dataran Tinggi',
-                                        'Pegunungan' => 'Pegunungan',
-                                        'Perbukitan' => 'Perbukitan',
-                                        'Pesisir / Pantai' => 'Pesisir atau Pantai',
-                                        'Lembah' => 'Lembah',
-                                        'Rawa' => 'Rawa',
-                                        'Kepulauan' => 'Kepulauan',
-                                    ])
-                                    ->searchable()
-                                    ->native(false),
+                                    ->extraInputAttributes(['inputmode' => 'decimal'])
+                                    ->columnSpanFull(),
                             ]),
                     ])->columnSpanFull(),
             ])
@@ -122,6 +103,11 @@ class ManageProfile extends Page implements HasForms
     public function save(): void
     {
         $data = $this->form->getState();
+
+        if (isset($data['village_area']) && is_string($data['village_area'])) {
+            $area = trim($data['village_area']);
+            $data['village_area'] = $area !== '' ? str_replace('.', ',', $area) : null;
+        }
 
         foreach ($data as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => $value]);

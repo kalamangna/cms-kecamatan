@@ -2,6 +2,17 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.10] - 2027-01-02
+
+### Diubah
+- **Profil Wilayah (`ManageProfile`, `home`, `pages/profil`)**: Tetapkan satuan luas wilayah menjadi `km²`, hapus dropdown `village_area_unit` dan `village_topography`, tambah validasi angka desimal dan konversi titik ke koma saat simpan, serta ganti kartu `Topografi` pada `/profil` menjadi `Kepadatan` (`Jiwa/km²`).
+- **Seeder & Inisialisasi (`SettingSeeder`, `InitKecamatanCommand`)**: Hapus entri bawaan `village_area_unit` karena satuan luas kini ditetapkan langsung pada tampilan dan form.
+- **Filter Statistik Pengunjung (`TrackVisitor`)**: Saring User-Agent `webmonsinjai` dan `httpx` agar ping pemantauan serta pemindai otomatis tidak mencemari tabel `visitor_logs`.
+- **Tautan PPID Induk (`layouts/app`, `pages/ppid`)**: Arahkan tautan `PPID Sinjai` langsung ke `https://ppidkab.sinjaikab.go.id/` tanpa membaca key `ppid_parent_portal_url` dan `ppid_parent_portal_label`.
+
+### Dihapus
+- **Kode Mati (`ManageSettings`, `SimpegService`, `routes/web`)**: Hapus method `getDistricts()`, `unset($data['tte_default_signer_official_id'])`, penghapusan `userway_widget_id`, pembacaan `$kecamatan->simpeg_keyword` pada sinkronisasi SIMPEG, serta ganti referensi `village_potentials` dan `kelurahan_potentials` di rute `/init` menjadi `kecamatan_potentials`.
+
 ## [1.11.9] - 2027-01-01
 
 ### Ditambahkan

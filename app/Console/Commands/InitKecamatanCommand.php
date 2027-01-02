@@ -58,7 +58,6 @@ class InitKecamatanCommand extends Command
                     'district_name' => $kecamatan->name,
                     'regency_name' => 'Kabupaten Sinjai',
                     'province_name' => 'Sulawesi Selatan',
-                    'village_area_unit' => 'Km²',
                     'primary_color' => '#6366f1',
                     'tte_village_code' => $defaultCode,
                     'tte_letter_number_format' => LetterNumberService::DEFAULT_FORMAT,
