@@ -55,7 +55,6 @@ class InitKecamatanCommand extends Command
 
                 $settings = [
                     'village_name' => $kecamatan->name,
-                    'district_name' => $kecamatan->name,
                     'regency_name' => 'Kabupaten Sinjai',
                     'province_name' => 'Sulawesi Selatan',
                     'primary_color' => '#6366f1',

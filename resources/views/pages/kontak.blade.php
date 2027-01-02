@@ -40,7 +40,7 @@
     "address": {
         "@@type": "PostalAddress",
         "streetAddress": {!! json_encode($site_settings['village_address'] ?? '') !!},
-        "addressLocality": {!! json_encode($site_settings['district_name'] ?? '') !!},
+        "addressLocality": {!! json_encode($site_settings['village_name'] ?? '') !!},
         "addressRegion": {!! json_encode(($site_settings['regency_name'] ?? '') . ', SULAWESI SELATAN') !!},@if(trim((string) ($site_settings['village_postal_code'] ?? '')) !== '')
         "postalCode": {!! json_encode(trim((string) $site_settings['village_postal_code'])) !!},@endif
         "addressCountry": "ID"

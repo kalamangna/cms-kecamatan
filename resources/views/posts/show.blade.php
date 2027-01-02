@@ -5,7 +5,7 @@
 @section('meta_description', Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES, 'UTF-8'))), 152, '...'))
 @section('meta_image', $post->featured_image ? asset('storage/' . $post->featured_image) : asset('img/meta.webp'))
 @section('canonical', route('posts.show', $post->slug))
-@section('meta_keywords', $post->title . ', berita kecamatan, ' . ($site_settings['village_name'] ?? '') . ', ' . ($site_settings['district_name'] ?? ''))
+@section('meta_keywords', $post->title . ', berita kecamatan, ' . ($site_settings['village_name'] ?? ''))
 
 @push('og_extra')
     <meta property="article:published_time" content="{{ $post->published_at?->toIso8601String() }}">

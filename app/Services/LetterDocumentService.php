@@ -122,7 +122,7 @@ class LetterDocumentService
         if ($villageName === '') {
             $villageName = 'Kecamatan';
         }
-        $districtName = $this->stripAdminPrefix((string) ($settings['district_name'] ?? $villageName), ['Kecamatan', 'Kec\.']);
+        $districtName = $villageName;
         $regencyName = $this->stripAdminPrefix((string) ($settings['regency_name'] ?? ''), ['Kabupaten', 'Kab\.', 'Kota']);
 
         $resolvedLetterNumber = $letterNumberOverride ?: ($request->letter_number ?: '-');

@@ -16,7 +16,7 @@ class PublicWidgetTest extends TestCase
     public function test_public_info_widget_returns_weather_quake_and_prayer_data(): void
     {
         Cache::flush();
-        Setting::updateOrCreate(['key' => 'district_name'], ['value' => 'Sinjai Barat']);
+        Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Sinjai Barat']);
         $today = Carbon::now('Asia/Makassar')->format('Y-m-d');
 
         Http::fake([

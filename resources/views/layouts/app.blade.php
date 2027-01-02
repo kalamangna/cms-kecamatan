@@ -20,7 +20,7 @@
     <!-- SEO Meta Tags -->
     @php
         $cleanVillage = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
-        $cleanDistrict = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))));
+        $cleanDistrict = \Illuminate\Support\Str::title($cleanVillage);
         $cleanRegency = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))));
         $cleanProvince = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Provinsi|Prov\.)\s+/iu', '', trim((string) ($site_settings['province_name'] ?? '')))));
 
@@ -166,7 +166,7 @@
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "{{ $site_settings['village_address'] ?? '' }}",
-                    "addressLocality": "{{ $site_settings['district_name'] ?? '' }}",
+                    "addressLocality": "{{ $site_settings['village_name'] ?? '' }}",
                     "addressRegion": "{{ $site_settings['regency_name'] ?? '' }}",@if(trim((string) ($site_settings['village_postal_code'] ?? '')) !== '')
                     "postalCode": "{{ trim((string) $site_settings['village_postal_code']) }}",@endif
                     "addressCountry": "ID"

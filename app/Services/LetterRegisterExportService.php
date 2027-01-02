@@ -125,7 +125,7 @@ class LetterRegisterExportService
         $settings = Setting::pluck('value', 'key')->all();
 
         $kelurahanName = $kecamatan?->name ?: trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', (string) ($settings['village_name'] ?? 'Kecamatan')));
-        $districtName = $kecamatan?->district_name ?: trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', (string) ($settings['district_name'] ?? '')));
+        $districtName = $kelurahanName;
         $regencyName = trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', (string) ($settings['regency_name'] ?? 'Sinjai')));
 
         $periodLabel = $this->formatPeriodLabel($filters);

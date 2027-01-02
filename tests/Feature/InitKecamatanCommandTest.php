@@ -33,7 +33,6 @@ class InitKecamatanCommandTest extends TestCase
 
         $tenantContext->set($sinjaiUtara);
         $this->assertSame('Sinjai Utara', Setting::where('key', 'village_name')->value('value'));
-        $this->assertSame('Sinjai Utara', Setting::where('key', 'district_name')->value('value'));
         $this->assertSame('#6366f1', Setting::where('key', 'primary_color')->value('value'));
         $this->assertSame(2, Category::count());
         $this->assertSame(12, Service::count());

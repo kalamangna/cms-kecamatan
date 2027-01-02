@@ -43,7 +43,6 @@ class SEOTest extends TestCase
     public function test_homepage_meta_tags_normalize_region_names_when_settings_configured(): void
     {
         Setting::updateOrCreate(['key' => 'village_name'], ['value' => 'Sinjai Utara']);
-        Setting::updateOrCreate(['key' => 'district_name'], ['value' => 'Sinjai Utara']);
         Setting::updateOrCreate(['key' => 'regency_name'], ['value' => 'Kabupaten Sinjai']);
         Setting::updateOrCreate(['key' => 'province_name'], ['value' => 'Sulawesi Selatan']);
         View::share('site_settings', Setting::pluck('value', 'key')->toArray());

@@ -486,7 +486,7 @@ document.addEventListener('alpine:init', function () {
             scrollLeft: 0,
             scrollTop: 0,
             villageName: '{{ $site_settings["village_name"] ?? "" }}',
-            districtName: '{{ $site_settings["district_name"] ?? "" }}',
+            districtName: '{{ $site_settings["village_name"] ?? "" }}',
             regencyName: '{{ $site_settings["regency_name"] ?? "" }}',
             villageAddress: '{{ $site_settings["village_address"] ?? "" }}',
             villagePhone: '{{ $site_settings["village_phone"] ?? "" }}',

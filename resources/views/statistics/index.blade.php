@@ -1138,7 +1138,7 @@ async function exportTableExcel(tableId, categoryName, villageName) {
 @php
     $pdfLetterhead = [
         'regencyName' => trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))),
-        'districtName' => trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))),
+        'districtName' => trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? '')))),
         'villageName' => trim((string) preg_replace('/^(?:Desa|Kelurahan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? '')))),
         'address' => \App\Helpers\AddressHelper::formatShort($site_settings),
         'email' => trim((string) ($site_settings['village_email'] ?? '')),

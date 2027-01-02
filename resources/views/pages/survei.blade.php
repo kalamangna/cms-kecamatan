@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Survei Kepuasan Masyarakat | Kecamatan ' . ($site_settings['district_name'] ?? $site_settings['village_name'] ?? ''))
-@section('meta_description', 'Formulir Survei Kepuasan Masyarakat untuk menilai mutu layanan administrasi dan kecepatan petugas Kecamatan ' . ($site_settings['district_name'] ?? $site_settings['village_name'] ?? '') . '.')
+@section('title', 'Survei Kepuasan Masyarakat | Kecamatan ' . ($site_settings['village_name'] ?? ''))
+@section('meta_description', 'Formulir Survei Kepuasan Masyarakat untuk menilai mutu layanan administrasi dan kecepatan petugas Kecamatan ' . ($site_settings['village_name'] ?? '') . '.')
 @section('meta_image', asset('img/meta.webp'))
 
 @section('content')
@@ -9,7 +9,7 @@
     breadcrumb="Survei Kepuasan"
     title="Survei"
     highlight="Kepuasan"
-    :description="'Penilaian kualitas pelayanan publik Pemerintah Kecamatan ' . ($site_settings['district_name'] ?? $site_settings['village_name'] ?? '') . ' oleh masyarakat.'"
+    :description="'Penilaian kualitas pelayanan publik Pemerintah Kecamatan ' . ($site_settings['village_name'] ?? '') . ' oleh masyarakat.'"
 />
 
 <div class="bg-slate-50 dark:bg-slate-950 min-h-screen">

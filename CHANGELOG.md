@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.11] - 2027-01-02
+
+### Diubah
+- **Penyatuan Nama Kecamatan (`ManageSettings`, `InitKecamatanCommand`, `PublicWidgetController`, layanan PDF, tampilan publik)**: Hapus penulisan dan pembacaan key duplikat `district_name` dari tabel `settings`, lalu arahkan seluruh lokasi tersebut ke `village_name` (variabel token surat `{{district_name}}` di `LetterDocumentService` tetap diisi dari `village_name` agar templat lama tetap berfungsi).
+
+### Diperbaiki
+- **Metadata & Ekspor Register (`posts/show`, `LetterRegisterExportService`)**: Hapus duplikasi nama kecamatan pada `meta_keywords` artikel dan ganti pembacaan `$kecamatan?->district_name` yang tidak ada di tabel `kecamatans` menjadi `$kecamatan?->name`.
+
 ## [1.11.10] - 2027-01-02
 
 ### Diubah

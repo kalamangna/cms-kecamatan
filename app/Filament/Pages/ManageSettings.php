@@ -340,10 +340,6 @@ class ManageSettings extends Page implements HasForms
     {
         $data = $this->form->getState();
 
-        if (isset($data['village_name'])) {
-            $data['district_name'] = $data['village_name'];
-        }
-
         foreach ($data as $key => $value) {
             $valueToStore = is_array($value) ? json_encode($value) : $value;
             Setting::updateOrCreate(['key' => $key], ['value' => $valueToStore]);

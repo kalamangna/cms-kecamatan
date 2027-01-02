@@ -2,7 +2,7 @@
 
 @php
     $homeVillage = trim((string) preg_replace('/^(?:Desa|Kelurahan|Kecamatan)\s+/iu', '', trim((string) ($site_settings['village_name'] ?? ''))));
-    $homeDistrict = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kecamatan|Kec\.)\s+/iu', '', trim((string) ($site_settings['district_name'] ?? '')))));
+    $homeDistrict = \Illuminate\Support\Str::title($homeVillage);
     $homeRegency = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Kabupaten|Kab\.|Kota)\s+/iu', '', trim((string) ($site_settings['regency_name'] ?? '')))));
     $homeProvince = \Illuminate\Support\Str::title(trim((string) preg_replace('/^(?:Provinsi|Prov\.)\s+/iu', '', trim((string) ($site_settings['province_name'] ?? '')))));
 

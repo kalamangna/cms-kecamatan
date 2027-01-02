@@ -376,7 +376,7 @@ class ServiceRecapPdfService
         $settings = Setting::pluck('value', 'key')->toArray();
 
         $villageName = $this->stripAdminPrefix((string) ($settings['village_name'] ?? 'Kecamatan'), ['Kecamatan', 'Kec\.']) ?: 'Kecamatan';
-        $districtName = $this->stripAdminPrefix((string) ($settings['district_name'] ?? ''), ['Kecamatan', 'Kec\.']);
+        $districtName = $villageName;
         $regencyName = $this->stripAdminPrefix((string) ($settings['regency_name'] ?? ''), ['Kabupaten', 'Kab\.', 'Kota']);
 
         $startDate = $this->parseDate($filters['start_date'] ?? null);

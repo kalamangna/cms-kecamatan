@@ -11,13 +11,13 @@ class PublicWidgetController extends Controller
     public function index(PublicWidgetService $widgetService): JsonResponse
     {
         $settings = Setting::whereIn('key', [
-            'district_name',
+            'village_name',
             'prayer_city_id',
         ])->pluck('value', 'key');
 
         $adm4Code = $widgetService->resolveAdm4Code(
             null,
-            $settings['district_name'] ?? null,
+            $settings['village_name'] ?? null,
         );
 
         return response()->json([

@@ -228,7 +228,7 @@
 <body>
     @php
         $resolvedRegency = $regencyName ?? ($settings['regency_name'] ?? '');
-        $resolvedDistrict = $districtName ?? ($settings['district_name'] ?? '');
+        $resolvedDistrict = $districtName ?? ($settings['village_name'] ?? '');
         $resolvedVillage = $villageName ?? ($settings['village_name'] ?? 'Kecamatan');
         $headerAddress = \App\Helpers\AddressHelper::formatShort($settings);
         $headerContacts = array_values(array_filter([
