@@ -55,8 +55,8 @@ class ManageProfile extends Page implements HasForms
                                 RichEditor::make('village_mission')->label('Misi Kecamatan')
                                     ->columnSpanFull(),
                             ]),
-                        Tabs\Tab::make('Karakteristik & Wilayah')
-                            ->icon('heroicon-o-globe-asia-australia')
+                        Tabs\Tab::make('Luas Wilayah')
+                            ->icon('heroicon-o-map')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 TextInput::make('village_area')
@@ -116,7 +116,7 @@ class ManageProfile extends Page implements HasForms
         Notification::make()
             ->success()
             ->title('Profil kecamatan tersimpan')
-            ->body('Profil, sejarah, dan karakteristik wilayah kecamatan berhasil disimpan.')
+            ->body('Profil, sejarah, dan luas wilayah kecamatan berhasil disimpan.')
             ->send();
     }
 }

@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.11.12] - 2027-01-02
+
+### Diubah
+- **Nama Tab Admin (`ManageProfile`, `ManageSettings`)**: Ubah tab `Karakteristik & Wilayah` menjadi `Luas Wilayah` beserta pesan simpan di Profil Kecamatan, ubah `Pemerintahan` menjadi `Sambutan Camat`, serta seragamkan `Kontak & Alamat` dan `Surat & TTE`.
+
 ## [1.11.11] - 2027-01-02
 
 ### Diubah

@@ -116,14 +116,14 @@ class ManageSettings extends Page implements HasForms
                                     ])
                                     ->columnSpanFull(),
                             ]),
-                        Tabs\Tab::make('Pemerintahan')
-                            ->icon('heroicon-o-users')
+                        Tabs\Tab::make('Sambutan Camat')
+                            ->icon('heroicon-o-chat-bubble-bottom-center-text')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
                                 RichEditor::make('village_head_greeting')->label('Sambutan Camat')
                                     ->columnSpanFull(),
                             ]),
-                        Tabs\Tab::make('Kontak & Lokasi')
+                        Tabs\Tab::make('Kontak & Alamat')
                             ->icon('heroicon-o-map-pin')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
@@ -206,7 +206,7 @@ class ManageSettings extends Page implements HasForms
                                     ->default('#6366f1')
                                     ->required(),
                             ]),
-                        Tabs\Tab::make('Surat dan TTE')
+                        Tabs\Tab::make('Surat & TTE')
                             ->icon('heroicon-o-document-check')
                             ->columns(['default' => 1, 'md' => 2])
                             ->components([
