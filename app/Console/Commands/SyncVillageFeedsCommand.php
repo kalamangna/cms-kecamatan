@@ -9,6 +9,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Throwable;
 
 class SyncVillageFeedsCommand extends Command
@@ -18,6 +19,8 @@ class SyncVillageFeedsCommand extends Command
     private const MAX_ITEMS_PER_SOURCE = 2;
 
     private const MAX_TOTAL_ITEMS = 6;
+
+    private const MAX_AGE_DAYS = 180;
 
     protected $signature = 'kecamatan:sync-feeds
         {--slug= : Slug kecamatan tertentu yang feed beritanya akan disinkronkan}';
@@ -70,7 +73,9 @@ class SyncVillageFeedsCommand extends Command
                 $topItems = array_slice($items, 0, self::MAX_TOTAL_ITEMS);
 
                 if ($topItems !== []) {
-                    Cache::forever($tenantContext->cacheKey(self::CACHE_KEY), $topItems);
+                    Cache::put($tenantContext->cacheKey(self::CACHE_KEY), $topItems, now()->addDays(2));
+                } else {
+                    Cache::forget($tenantContext->cacheKey(self::CACHE_KEY));
                 }
 
                 $this->info("[{$kecamatan->slug}] Tersimpan ".count($topItems).' berita dari feed desa/kelurahan.');
@@ -89,7 +94,10 @@ class SyncVillageFeedsCommand extends Command
     {
         try {
             $response = Http::timeout(5)
-                ->withOptions(['verify' => $verifySsl])
+                ->withOptions([
+                    'verify' => $verifySsl,
+                    'allow_redirects' => ['max' => 3, 'protocols' => ['http', 'https']],
+                ])
                 ->accept('application/rss+xml, application/xml, text/xml')
                 ->get($feedUrl);
 
@@ -111,23 +119,31 @@ class SyncVillageFeedsCommand extends Command
                 return [];
             }
 
+            $minDate = now()->subDays(self::MAX_AGE_DAYS);
+            $maxDate = now()->addDay();
             $results = [];
+
             foreach ($xml->channel->item as $item) {
                 $title = trim(html_entity_decode(strip_tags((string) ($item->title ?? '')), ENT_QUOTES, 'UTF-8'));
                 $link = trim((string) ($item->link ?? ''));
+                $rawDate = trim((string) ($item->pubDate ?? ''));
 
-                if ($title === '' || ! preg_match('#^https?://#i', $link)) {
+                if ($title === '' || $rawDate === '' || ! preg_match('#^https?://#i', $link)) {
                     continue;
                 }
 
                 try {
-                    $date = Carbon::parse((string) ($item->pubDate ?? 'now'));
+                    $date = Carbon::parse($rawDate);
                 } catch (Throwable) {
                     continue;
                 }
 
+                if ($date->lessThan($minDate) || $date->greaterThan($maxDate)) {
+                    continue;
+                }
+
                 $results[] = [
-                    'title' => mb_substr($title, 0, 160),
+                    'title' => Str::limit($title, 180),
                     'url' => $link,
                     'source' => $sourceLabel,
                     'published_at' => $date->toIso8601String(),

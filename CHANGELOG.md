@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada proyek **CMS Kecamatan** dicatat pada berkas ini dengan mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.0.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.12.1] - 2027-01-02
+
+### Ditambahkan
+- **Metadata Statis Kecamatan di JSON (`database/data/spatial.json`)**: Satukan `code`, `domain`, `simpeg_unit_id`, dan `capital_adm4_code` (`9/9` kecamatan) serta `adm4_code` dan `domain` (`80/80` desa/kelurahan) ke satu berkas JSON (`157 KB`).
+
+### Diubah
+- **Sumber Data Statis (`PublicWidgetService`, `KecamatanSeeder`, `VillageDirectorySeeder`)**: Hapus kedua konstanta peta `adm4` dan array PHP pada seeder, lalu baca seluruh data langsung dari `database/data/spatial.json`.
+- **Halaman Berita (`posts/index`)**: Rapikan responsivitas mobile (`min-w-0 truncate`, `shrink-0 whitespace-nowrap` pada feed desa/kelurahan), kontras dark mode (`dark:text-primary-400`, `text-white` pada kartu pengumuman), `focus-visible:ring-2`, `min-h-11`, `aria-current="page"`, `tabular-nums`, ikon tab baru dengan `sr-only`, placeholder pencarian, teks tautan `Baca berita`/`Baca selengkapnya`, serta deskripsi empty state.
+
+### Diperbaiki
+- **Agregasi RSS Desa & Kelurahan (`SyncVillageFeedsCommand`)**: Ganti `mb_substr` dengan `Str::limit(180)`, wajibkan `<pubDate>` non-kosong, saring berita lebih dari 180 hari atau tanggal masa depan, ubah `Cache::forever` menjadi TTL 2 hari dengan `Cache::forget` saat kosong, dan batasi redirect HTTP maksimal 3 kali hanya untuk `http`/`https`.
+- **Hitungan `Semua Berita` (`posts/index`)**: Ganti `$posts->total()` menjadi `$categories->sum('posts_count')` agar jumlah total tidak menyusut saat kategori difilter.
+
 ## [1.12.0] - 2027-01-02
 
 ### Ditambahkan
